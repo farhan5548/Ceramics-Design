@@ -196,20 +196,20 @@ export default function BookMeetingPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-azure-glaze">
           Private Consultation
         </p>
-        <h1 className="mt-2 font-serif text-4xl font-bold text-espresso sm:text-5xl">
+        <h1 className="mt-2 font-serif text-4xl font-bold text-cobalt-ink sm:text-5xl">
           Book a Studio or Virtual Meeting
         </h1>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-espresso-muted sm:text-base">
+        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-cobalt-ink-muted sm:text-base">
           Reserve time with our ceramic specialists to review glaze samples, explore custom
           dining dimensions, or discuss architectural commissions.
         </p>
       </div>
 
       {confirmedRecord && (
-        <div className="mt-8 rounded-3xl border border-oak bg-oatmeal p-6 text-espresso">
+        <div className="mt-8 rounded-3xl border border-slate-rim bg-porcelain p-6 text-cobalt-ink">
           <p className="font-serif text-2xl font-semibold">Meeting Request Submitted</p>
           <p className="mt-1 text-sm">
             Thank you, <strong>{confirmedRecord.customerName}</strong>. Your consultation for{' '}
@@ -257,7 +257,7 @@ export default function BookMeetingPage() {
       <form onSubmit={handleSubmit} className="panel-card mt-10 space-y-5 sm:p-10">
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-espresso">
+            <label className="mb-1.5 block text-xs font-semibold text-cobalt-ink">
               Customer Name *
             </label>
             <input
@@ -272,7 +272,7 @@ export default function BookMeetingPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-espresso">
+            <label className="mb-1.5 block text-xs font-semibold text-cobalt-ink">
               Email Address *
             </label>
             <input
@@ -286,7 +286,7 @@ export default function BookMeetingPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-espresso">
+            <label className="mb-1.5 block text-xs font-semibold text-cobalt-ink">
               Phone Number *
             </label>
             <input
@@ -301,7 +301,7 @@ export default function BookMeetingPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-espresso">
+            <label className="mb-1.5 block text-xs font-semibold text-cobalt-ink">
               Collection or Product of Interest
             </label>
             <select
@@ -320,7 +320,7 @@ export default function BookMeetingPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-espresso">
+            <label className="mb-1.5 block text-xs font-semibold text-cobalt-ink">
               Preferred Meeting Date *
             </label>
             <input
@@ -334,14 +334,14 @@ export default function BookMeetingPage() {
             {dateError ? (
               <p className="mt-1 text-xs font-medium text-red-600">{dateError}</p>
             ) : (
-              <p className="mt-1 text-[11px] text-espresso-muted">
+              <p className="mt-1 text-[11px] text-cobalt-ink-muted">
                 Select today or an upcoming date.
               </p>
             )}
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-espresso">
+            <label className="mb-1.5 block text-xs font-semibold text-cobalt-ink">
               Preferred Meeting Time *
             </label>
             <input
@@ -355,7 +355,7 @@ export default function BookMeetingPage() {
             {timeError ? (
               <p className="mt-1 text-xs font-medium text-red-600">{timeError}</p>
             ) : (
-              <p className="mt-1 text-[11px] text-espresso-muted">
+              <p className="mt-1 text-[11px] text-cobalt-ink-muted">
                 Studio hours: Mon–Sat, 10:00 AM – 7:00 PM PKT.
               </p>
             )}
@@ -363,7 +363,7 @@ export default function BookMeetingPage() {
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-semibold text-espresso">
+          <label className="mb-1.5 block text-xs font-semibold text-cobalt-ink">
             Additional Message
           </label>
           <textarea

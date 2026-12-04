@@ -57,7 +57,7 @@ function compressImageToBlob(file, maxWidth = 1080, quality = 0.82) {
         const outputType = supportsAlpha ? 'image/webp' : 'image/jpeg';
 
         if (!supportsAlpha) {
-          ctx.fillStyle = '#F4F3EF';
+          ctx.fillStyle = '#F7FAFC';
           ctx.fillRect(0, 0, width, height);
         }
         ctx.drawImage(img, 0, 0, width, height);

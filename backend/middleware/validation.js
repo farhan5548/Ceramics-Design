@@ -26,6 +26,9 @@ export function validateProductPayload(body, isPartial = false) {
   }
 
   const hasImages = Array.isArray(body.images) && body.images.length > 0;
+  if (Array.isArray(body.images) && body.images.length > 10) {
+    errors.push('A product can have at most 10 photos.');
+  }
   const has3d =
     (typeof body.model3dUrl === 'string' && body.model3dUrl.trim().length > 0) ||
     (typeof body.image3dUrl === 'string' && body.image3dUrl.trim().length > 0);

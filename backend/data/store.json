@@ -19,7 +19,20 @@
       "id": "shining-mug-mx7q2duv"
     }
   ],
-  "meetings": [],
+  "meetings": [
+    {
+      "id": "mtg-mx8noxud",
+      "customerName": "Farhan",
+      "email": "farhan123@gmail.com",
+      "phone": "03123456789",
+      "preferredDate": "2026-12-05",
+      "preferredTime": "12:00",
+      "productInterest": "Shining Mug",
+      "message": "Sir i want to meet you kindly response me",
+      "status": "Pending",
+      "createdAt": "2026-12-04T07:22:31.381Z"
+    }
+  ],
   "inquiries": [],
   "settings": {
     "companyName": "Mehmood Ceramics",

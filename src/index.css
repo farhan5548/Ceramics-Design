@@ -5,8 +5,8 @@
 @layer base {
   html,
   body {
-    background-color: #F4F3EF;
-    color: #2A2421;
+    background-color: #F7FAFC;
+    color: #132638;
     overflow-x: clip;
     scroll-behavior: smooth;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -20,19 +20,19 @@
 
 @layer components {
   .input-box {
-    @apply w-full rounded-xl border border-oak bg-oatmeal-light px-4 py-2.5 text-sm text-espresso outline-none transition focus:border-terracotta;
+    @apply w-full rounded-xl border border-slate-rim bg-porcelain-light px-4 py-2.5 text-sm text-cobalt-ink outline-none transition focus:border-azure-glaze;
   }
 
   .btn-primary {
-    @apply rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-oatmeal-light shadow-sm transition hover:bg-terracotta-hover disabled:opacity-60;
+    @apply rounded-full bg-azure-glaze px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-azure-glaze-hover disabled:opacity-60;
   }
 
   .btn-secondary {
-    @apply rounded-full border border-oak bg-oatmeal px-6 py-3 text-sm font-semibold text-espresso transition hover:border-terracotta;
+    @apply rounded-full border border-slate-rim bg-porcelain px-6 py-3 text-sm font-semibold text-cobalt-ink transition hover:border-azure-glaze;
   }
 
   .panel-card {
-    @apply rounded-3xl border border-oak bg-oatmeal p-6 shadow-warm;
+    @apply rounded-3xl border border-slate-rim bg-porcelain p-6 shadow-warm;
   }
 }
 
@@ -42,14 +42,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #F4F3EF;
+  background: #F7FAFC;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C7B193;
+  background: #A8C2D6;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9C5735;
+  background: #1C99ED;
 }

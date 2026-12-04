@@ -36,14 +36,14 @@ export default function ProductsPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="border-b border-oak pb-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
+      <div className="border-b border-slate-rim pb-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-azure-glaze">
           Small-Batch Studio Catalog
         </p>
-        <h1 className="mt-2 font-serif text-4xl font-bold text-espresso sm:text-5xl">
+        <h1 className="mt-2 font-serif text-4xl font-bold text-cobalt-ink sm:text-5xl">
           {favoritesOnly ? 'Favorite Ceramics' : 'Handcrafted Ceramic Collections'}
         </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-espresso-muted sm:text-base">
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-cobalt-ink-muted sm:text-base">
           Explore wheel-thrown stoneware, sculptural vessels, and architectural planters—each
           piece photographed from multiple studio angles.
         </p>
@@ -57,8 +57,8 @@ export default function ProductsPage() {
                 onClick={() => dispatch(setSelectedCategory(category))}
                 className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
                   selectedCategory === category
-                    ? 'bg-terracotta text-oatmeal-light shadow-sm'
-                    : 'border border-oak bg-oatmeal text-espresso-soft hover:border-terracotta'
+                    ? 'bg-azure-glaze text-white shadow-sm'
+                    : 'border border-slate-rim bg-porcelain text-cobalt-ink-soft hover:border-azure-glaze'
                 }`}
               >
                 {category}
@@ -78,8 +78,8 @@ export default function ProductsPage() {
               }}
               className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
                 favoritesOnly
-                  ? 'bg-terracotta text-oatmeal-light'
-                  : 'border border-oak bg-oatmeal text-espresso-soft hover:border-terracotta'
+                  ? 'bg-azure-glaze text-white'
+                  : 'border border-slate-rim bg-porcelain text-cobalt-ink-soft hover:border-azure-glaze'
               }`}
             >
               ♥ Favorites ({favoriteIds.length})
@@ -92,18 +92,18 @@ export default function ProductsPage() {
               value={searchQuery}
               onChange={(e) => dispatch(setSearchQuery(e.target.value))}
               placeholder="Search vases, glazes, tableware..."
-              className="w-full rounded-full border border-oak bg-oatmeal px-4 py-2.5 text-sm text-espresso outline-none focus:border-terracotta"
+              className="w-full rounded-full border border-slate-rim bg-porcelain px-4 py-2.5 text-sm text-cobalt-ink outline-none focus:border-azure-glaze"
             />
           </div>
         </div>
       </div>
 
       {filteredProducts.length === 0 ? (
-        <div className="my-14 rounded-3xl border border-dashed border-oak bg-oatmeal p-10 text-center">
-          <p className="font-serif text-2xl text-espresso">
+        <div className="my-14 rounded-3xl border border-dashed border-slate-rim bg-porcelain p-10 text-center">
+          <p className="font-serif text-2xl text-cobalt-ink">
             {products.length === 0 ? 'No products uploaded yet' : 'No matching ceramic pieces found'}
           </p>
-          <p className="mt-2 text-sm text-espresso-muted">
+          <p className="mt-2 text-sm text-cobalt-ink-muted">
             {products.length === 0
               ? 'Products added by the Admin at /admin will appear here.'
               : 'Try clearing your search filter or viewing the full studio collection.'}
@@ -116,7 +116,7 @@ export default function ProductsPage() {
                 dispatch(setSearchQuery(''));
                 setSearchParams({});
               }}
-              className="mt-5 rounded-full bg-terracotta px-6 py-2.5 text-xs font-semibold text-oatmeal-light hover:bg-terracotta-hover"
+              className="mt-5 rounded-full bg-azure-glaze px-6 py-2.5 text-xs font-semibold text-white hover:bg-azure-glaze-hover"
             >
               Show All Products
             </button>

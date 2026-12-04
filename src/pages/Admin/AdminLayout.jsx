@@ -28,14 +28,14 @@ export default function AdminLayout() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-oatmeal-light text-espresso">
-      <header className="border-b border-oak bg-sage-wall text-espresso">
+    <div className="min-h-screen overflow-x-hidden bg-porcelain-light text-cobalt-ink">
+      <header className="border-b border-slate-rim bg-mist-wall text-cobalt-ink">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => setMobileNavOpen((prev) => !prev)}
-              className="shrink-0 rounded-lg border border-oak bg-oatmeal-light p-2 text-espresso lg:hidden"
+              className="shrink-0 rounded-lg border border-slate-rim bg-porcelain-light p-2 text-cobalt-ink lg:hidden"
               aria-label="Toggle admin navigation"
             >
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -51,9 +51,9 @@ export default function AdminLayout() {
               <img
                 src={logoImg}
                 alt={`${companyName} logo`}
-                className="h-9 w-9 shrink-0 rounded-full border border-oak bg-oatmeal-light object-cover"
+                className="h-9 w-9 shrink-0 rounded-full border border-slate-rim bg-porcelain-light object-cover"
               />
-              <span className="truncate font-serif text-lg font-bold text-espresso sm:text-2xl">
+              <span className="truncate font-serif text-lg font-bold text-cobalt-ink sm:text-2xl">
                 {companyName} Admin
               </span>
             </Link>
@@ -62,8 +62,8 @@ export default function AdminLayout() {
               <span
                 className={`hidden rounded-full border px-2.5 py-0.5 text-[11px] font-semibold md:inline-block ${
                   apiOnline
-                    ? 'border-oak bg-oatmeal-light text-terracotta'
-                    : 'border-oak bg-oatmeal text-espresso-soft'
+                    ? 'border-slate-rim bg-porcelain-light text-azure-glaze'
+                    : 'border-slate-rim bg-porcelain text-cobalt-ink-soft'
                 }`}
               >
                 {apiOnline ? 'Node API Connected' : 'Browser Storage Mode'}
@@ -72,12 +72,12 @@ export default function AdminLayout() {
           </div>
 
           <div className="flex shrink-0 items-center gap-2 text-xs sm:gap-3">
-            <span className="hidden text-espresso-soft lg:inline">
-              Signed in as <strong className="text-espresso">{user?.email || 'Admin'}</strong>
+            <span className="hidden text-cobalt-ink-soft lg:inline">
+              Signed in as <strong className="text-cobalt-ink">{user?.email || 'Admin'}</strong>
             </span>
             <Link
               to="/"
-              className="whitespace-nowrap rounded-full border border-oak bg-oatmeal-light px-3 py-1.5 font-medium text-espresso hover:border-terracotta sm:px-3.5"
+              className="whitespace-nowrap rounded-full border border-slate-rim bg-porcelain-light px-3 py-1.5 font-medium text-cobalt-ink hover:border-azure-glaze sm:px-3.5"
             >
               <span className="sm:hidden">Site ↗</span>
               <span className="hidden sm:inline">View Website ↗</span>
@@ -85,7 +85,7 @@ export default function AdminLayout() {
             <button
               type="button"
               onClick={handleLogout}
-              className="whitespace-nowrap rounded-full bg-terracotta px-3 py-1.5 font-semibold text-oatmeal-light hover:bg-terracotta-hover sm:px-3.5"
+              className="whitespace-nowrap rounded-full bg-azure-glaze px-3 py-1.5 font-semibold text-white hover:bg-azure-glaze-hover sm:px-3.5"
             >
               Log Out
             </button>
@@ -94,7 +94,7 @@ export default function AdminLayout() {
 
         {/* Mobile Admin Drawer */}
         {mobileNavOpen && (
-          <nav className="border-t border-oak bg-oatmeal-light px-4 py-3 lg:hidden">
+          <nav className="border-t border-slate-rim bg-porcelain-light px-4 py-3 lg:hidden">
             <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
               {ADMIN_NAV.map((item) => (
                 <NavLink
@@ -105,8 +105,8 @@ export default function AdminLayout() {
                   className={({ isActive }) =>
                     `rounded-xl px-3.5 py-2 text-center text-xs font-semibold transition sm:text-sm ${
                       isActive
-                        ? 'bg-terracotta text-oatmeal-light'
-                        : 'border border-oak bg-oatmeal text-espresso-soft hover:border-terracotta'
+                        ? 'bg-azure-glaze text-white'
+                        : 'border border-slate-rim bg-porcelain text-cobalt-ink-soft hover:border-azure-glaze'
                     }`
                   }
                 >
@@ -120,7 +120,7 @@ export default function AdminLayout() {
 
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-12 lg:px-8">
         <aside className="hidden min-w-0 lg:col-span-3 lg:block">
-          <nav className="flex flex-col gap-2 rounded-2xl border border-oak bg-oatmeal p-3 lg:sticky lg:top-6">
+          <nav className="flex flex-col gap-2 rounded-2xl border border-slate-rim bg-porcelain p-3 lg:sticky lg:top-6">
             {ADMIN_NAV.map((item) => (
               <NavLink
                 key={item.to}
@@ -129,8 +129,8 @@ export default function AdminLayout() {
                 className={({ isActive }) =>
                   `rounded-xl px-4 py-2.5 text-sm font-medium transition ${
                     isActive
-                      ? 'bg-terracotta text-oatmeal-light'
-                      : 'text-espresso-soft hover:bg-oatmeal-light'
+                      ? 'bg-azure-glaze text-white'
+                      : 'text-cobalt-ink-soft hover:bg-porcelain-light'
                   }`
                 }
               >

@@ -9,14 +9,12 @@ export default function CeoVideoPlayer({ videoUrl, posterUrl, ceoName, ceoTitle 
 
   if (!hasVideo && hasPoster) {
     return (
-      <div className="overflow-hidden rounded-2xl border border-oak bg-oatmeal-light text-espresso shadow-warm">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-oak bg-oatmeal px-4 py-2.5 text-xs">
-          <span className="font-semibold text-espresso">
-            Founder &amp; Studio · {ceoName}
-          </span>
-          <span className="text-espresso-muted">{ceoTitle}</span>
+      <div className="overflow-hidden rounded-2xl border border-slate-rim bg-porcelain-light text-cobalt-ink shadow-warm">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-rim bg-porcelain px-4 py-2.5 text-xs">
+          <span className="font-semibold text-cobalt-ink">{ceoName}</span>
+          <span className="text-cobalt-ink-muted">{ceoTitle}</span>
         </div>
-        <div className="flex aspect-[4/3] w-full items-center justify-center bg-oatmeal-light p-3 sm:aspect-video">
+        <div className="flex aspect-[4/3] w-full items-center justify-center bg-porcelain-light p-3 sm:aspect-video">
           <img
             src={posterUrl}
             alt={`${ceoName} — ${ceoTitle}`}
@@ -29,8 +27,8 @@ export default function CeoVideoPlayer({ videoUrl, posterUrl, ceoName, ceoTitle 
 
   if (!hasVideo) {
     return (
-      <div className="flex aspect-video w-full flex-col items-center justify-center rounded-2xl border border-dashed border-oak bg-oatmeal p-6 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-oatmeal-light text-terracotta shadow-sm ring-1 ring-oak">
+      <div className="flex aspect-video w-full flex-col items-center justify-center rounded-2xl border border-dashed border-slate-rim bg-porcelain p-6 text-center">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-porcelain-light text-azure-glaze shadow-sm ring-1 ring-slate-rim">
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.7}>
             <path
               strokeLinecap="round"
@@ -39,10 +37,10 @@ export default function CeoVideoPlayer({ videoUrl, posterUrl, ceoName, ceoTitle 
             />
           </svg>
         </div>
-        <p className="mt-3 font-serif text-xl font-semibold text-espresso">
+        <p className="mt-3 font-serif text-xl font-semibold text-cobalt-ink">
           No Studio Video Uploaded Yet
         </p>
-        <p className="mt-1 max-w-sm text-xs leading-relaxed text-espresso-muted">
+        <p className="mt-1 max-w-sm text-xs leading-relaxed text-cobalt-ink-muted">
           The Admin can upload a CEO introduction video in <strong>/admin/settings</strong>.
         </p>
       </div>
@@ -50,19 +48,17 @@ export default function CeoVideoPlayer({ videoUrl, posterUrl, ceoName, ceoTitle 
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-oak bg-oatmeal-light text-espresso shadow-warm">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-oak bg-oatmeal px-4 py-2.5 text-xs">
-        <span className="font-semibold text-espresso">
-          Studio Film · {ceoName}
-        </span>
-        <span className="text-espresso-muted">{ceoTitle}</span>
+    <div className="overflow-hidden rounded-2xl border border-slate-rim bg-porcelain-light text-cobalt-ink shadow-warm">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-rim bg-porcelain px-4 py-2.5 text-xs">
+        <span className="font-semibold text-cobalt-ink">{ceoName}</span>
+        <span className="text-cobalt-ink-muted">{ceoTitle}</span>
       </div>
       <video
         src={videoUrl}
         poster={posterUrl || undefined}
         controls
         playsInline
-        className="aspect-video w-full bg-espresso object-contain"
+        className="aspect-video w-full bg-cobalt-ink object-contain"
       />
     </div>
   );

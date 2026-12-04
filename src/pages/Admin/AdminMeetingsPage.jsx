@@ -20,9 +20,9 @@ const STATUS_OPTIONS = ['Pending', 'Confirmed', 'Completed', 'Cancelled'];
 const STATUS_FILTERS = ['All', ...STATUS_OPTIONS];
 
 const STATUS_STYLES = {
-  Pending: 'bg-oatmeal-light text-espresso border-oak',
-  Confirmed: 'bg-terracotta/15 text-terracotta-hover border-terracotta/40',
-  Completed: 'bg-oatmeal-light text-espresso border-oak',
+  Pending: 'bg-porcelain-light text-cobalt-ink border-slate-rim',
+  Confirmed: 'bg-azure-glaze/15 text-azure-glaze-hover border-azure-glaze/40',
+  Completed: 'bg-porcelain-light text-cobalt-ink border-slate-rim',
   Cancelled: 'bg-red-50 text-red-700 border-red-200',
 };
 
@@ -132,23 +132,23 @@ export default function AdminMeetingsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="space-y-4 rounded-2xl border border-oak bg-oatmeal p-4 sm:p-6">
+      <div className="space-y-4 rounded-2xl border border-slate-rim bg-porcelain p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="font-serif text-2xl font-bold text-espresso sm:text-3xl">
+            <h1 className="font-serif text-2xl font-bold text-cobalt-ink sm:text-3xl">
               Meeting Requests
             </h1>
-            <p className="mt-1 text-xs text-espresso-muted sm:text-sm">
+            <p className="mt-1 text-xs text-cobalt-ink-muted sm:text-sm">
               Filter by status or search by name, category, or date.
             </p>
           </div>
-          <span className="rounded-full border border-oak bg-oatmeal-light px-3.5 py-1 text-xs font-semibold text-espresso">
+          <span className="rounded-full border border-slate-rim bg-porcelain-light px-3.5 py-1 text-xs font-semibold text-cobalt-ink">
             {filteredMeetings.length} of {meetings.length} shown
           </span>
         </div>
 
         {/* Status Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2 border-t border-oak pt-4">
+        <div className="flex flex-wrap items-center gap-2 border-t border-slate-rim pt-4">
           {STATUS_FILTERS.map((status) => (
             <button
               key={status}
@@ -156,8 +156,8 @@ export default function AdminMeetingsPage() {
               onClick={() => setStatusParam(status)}
               className={`rounded-full px-3 py-1 text-xs font-semibold transition sm:px-3.5 ${
                 statusFilter === status
-                  ? 'bg-terracotta text-oatmeal-light'
-                  : 'border border-oak bg-oatmeal-light text-espresso hover:border-terracotta'
+                  ? 'bg-azure-glaze text-white'
+                  : 'border border-slate-rim bg-porcelain-light text-cobalt-ink hover:border-azure-glaze'
               }`}
             >
               {status} ({statusCounts[status] ?? 0})
@@ -202,7 +202,7 @@ export default function AdminMeetingsPage() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="shrink-0 rounded-xl border border-oak bg-oatmeal-light px-3 py-2 text-xs font-semibold text-terracotta hover:border-terracotta"
+                className="shrink-0 rounded-xl border border-slate-rim bg-porcelain-light px-3 py-2 text-xs font-semibold text-azure-glaze hover:border-azure-glaze"
               >
                 Reset
               </button>
@@ -217,42 +217,42 @@ export default function AdminMeetingsPage() {
           return (
             <div
               key={mtg.id}
-              className="flex flex-col justify-between gap-4 rounded-2xl border border-oak bg-oatmeal p-4 sm:flex-row sm:items-center sm:p-5"
+              className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-rim bg-porcelain p-4 sm:flex-row sm:items-center sm:p-5"
             >
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="font-serif text-lg font-semibold text-espresso sm:text-xl">
+                  <h2 className="font-serif text-lg font-semibold text-cobalt-ink sm:text-xl">
                     {mtg.customerName}
                   </h2>
-                  <span className="rounded-full border border-oak bg-oatmeal-light px-2.5 py-0.5 text-xs font-medium text-espresso">
+                  <span className="rounded-full border border-slate-rim bg-porcelain-light px-2.5 py-0.5 text-xs font-medium text-cobalt-ink">
                     {mtg.preferredDate}
                     {mtg.preferredTime ? ` · ${formatTime12h(mtg.preferredTime)}` : ''}
                   </span>
                   <span
                     className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
-                      STATUS_STYLES[mtg.status] || 'bg-oatmeal-light text-espresso border-oak'
+                      STATUS_STYLES[mtg.status] || 'bg-porcelain-light text-cobalt-ink border-slate-rim'
                     }`}
                   >
                     {mtg.status}
                   </span>
                 </div>
-                <p className="break-all text-xs text-espresso-muted">
+                <p className="break-all text-xs text-cobalt-ink-muted">
                   {mtg.email} · {mtg.phone}
                 </p>
-                <p className="text-xs font-medium text-terracotta">
+                <p className="text-xs font-medium text-azure-glaze">
                   Interest: {mtg.productInterest || 'General Consultation'}
                   {resolvedCat ? ` (${resolvedCat})` : ''}
                 </p>
                 {mtg.message && (
-                  <p className="break-words pt-1 text-sm text-espresso-soft">“{mtg.message}”</p>
+                  <p className="break-words pt-1 text-sm text-cobalt-ink-soft">“{mtg.message}”</p>
                 )}
               </div>
 
-              <div className="flex w-full shrink-0 items-center justify-between gap-2 border-t border-oak/60 pt-3 sm:w-auto sm:justify-end sm:border-t-0 sm:pt-0">
+              <div className="flex w-full shrink-0 items-center justify-between gap-2 border-t border-slate-rim/60 pt-3 sm:w-auto sm:justify-end sm:border-t-0 sm:pt-0">
                 <select
                   value={mtg.status}
                   onChange={(e) => handleStatusChange(mtg.id, e.target.value)}
-                  className="flex-1 rounded-full border border-oak bg-oatmeal-light px-3.5 py-1.5 text-xs font-semibold text-espresso outline-none focus:border-terracotta sm:flex-initial"
+                  className="flex-1 rounded-full border border-slate-rim bg-porcelain-light px-3.5 py-1.5 text-xs font-semibold text-cobalt-ink outline-none focus:border-azure-glaze sm:flex-initial"
                 >
                   {STATUS_OPTIONS.map((option) => (
                     <option key={option} value={option}>
@@ -272,7 +272,7 @@ export default function AdminMeetingsPage() {
                     dispatch(deleteMeeting(mtg.id));
                     dispatch(showToast({ message: 'Meeting request removed' }));
                   }}
-                  className="rounded-full border border-red-200 bg-oatmeal-light px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50"
+                  className="rounded-full border border-red-200 bg-porcelain-light px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50"
                 >
                   Remove
                 </button>
@@ -282,7 +282,7 @@ export default function AdminMeetingsPage() {
         })}
 
         {filteredMeetings.length === 0 && (
-          <div className="rounded-2xl border border-oak bg-oatmeal p-8 text-center text-sm text-espresso-muted">
+          <div className="rounded-2xl border border-slate-rim bg-porcelain p-8 text-center text-sm text-cobalt-ink-muted">
             {meetings.length === 0
               ? 'No meeting requests submitted yet.'
               : 'No meeting requests match your current filters.'}

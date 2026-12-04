@@ -42,26 +42,26 @@ export default function PwaStatusBar() {
   return (
     <>
       {isOffline && (
-        <div className="bg-terracotta-hover px-4 py-2 text-center text-xs font-medium text-oatmeal-light">
+        <div className="bg-azure-glaze-hover px-4 py-2 text-center text-xs font-medium text-white">
           Offline Mode — Browsing cached {companyName} catalog &amp; LocalStorage data.
         </div>
       )}
 
       {installPrompt && !dismissed && (
-        <div className="fixed bottom-16 left-4 z-40 flex max-w-xs items-center gap-3 rounded-2xl border border-oak bg-oatmeal-light px-4 py-3 text-xs text-espresso shadow-warm sm:bottom-5">
+        <div className="fixed bottom-16 left-4 z-40 flex max-w-xs items-center gap-3 rounded-2xl border border-slate-rim bg-porcelain-light px-4 py-3 text-xs text-cobalt-ink shadow-warm sm:bottom-5">
           <img
             src="/icons/icon-192.png"
             alt={`${companyName} App`}
             className="h-9 w-9 shrink-0 rounded-xl"
           />
           <div className="min-w-0 flex-1">
-            <p className="font-semibold text-espresso">Install {companyName}</p>
-            <p className="text-[11px] text-espresso-muted">Quick access &amp; offline catalog</p>
+            <p className="font-semibold text-cobalt-ink">Install {companyName}</p>
+            <p className="text-[11px] text-cobalt-ink-muted">Quick access &amp; offline catalog</p>
           </div>
           <button
             type="button"
             onClick={handleInstall}
-            className="shrink-0 rounded-full bg-terracotta px-3 py-1.5 font-semibold text-oatmeal-light hover:bg-terracotta-hover"
+            className="shrink-0 rounded-full bg-azure-glaze px-3 py-1.5 font-semibold text-white hover:bg-azure-glaze-hover"
           >
             Install
           </button>
@@ -69,7 +69,7 @@ export default function PwaStatusBar() {
             type="button"
             onClick={() => setDismissed(true)}
             aria-label="Dismiss install prompt"
-            className="text-espresso-muted hover:text-espresso"
+            className="text-cobalt-ink-muted hover:text-cobalt-ink"
           >
             ✕
           </button>

@@ -20,7 +20,7 @@ export default function ToastBanner() {
     <div className="fixed left-1/2 top-20 z-50 -translate-x-1/2 px-4">
       <div
         className={`flex items-center gap-3 rounded-full px-5 py-2.5 text-sm font-medium shadow-xl ${
-          isError ? 'bg-red-700 text-oatmeal-light' : 'bg-espresso text-oatmeal-light'
+          isError ? 'bg-red-700 text-porcelain-light' : 'bg-cobalt-ink text-porcelain-light'
         }`}
       >
         <span>{toast.message}</span>

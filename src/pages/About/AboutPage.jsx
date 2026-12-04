@@ -31,16 +31,16 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-azure-glaze">
           Company Story
         </p>
-        <h1 className="mt-2 font-serif text-4xl font-bold text-espresso sm:text-5xl">
+        <h1 className="mt-2 font-serif text-4xl font-bold text-cobalt-ink sm:text-5xl">
           Born from Earth, Shaped by Light
         </h1>
-        <p className="mt-5 text-base leading-relaxed text-espresso-soft sm:text-lg">
+        <p className="mt-5 text-base leading-relaxed text-cobalt-ink-soft sm:text-lg">
           {settings.storyIntro}
         </p>
-        <p className="mt-4 text-sm leading-relaxed text-espresso-muted sm:text-base">
+        <p className="mt-4 text-sm leading-relaxed text-cobalt-ink-muted sm:text-base">
           {settings.storyExtended}
         </p>
       </div>
@@ -55,31 +55,31 @@ export default function AboutPage() {
             ceoTitle={settings.ceoTitle}
           />
         </div>
-        <div className="min-w-0 rounded-3xl border border-oak bg-oatmeal p-6 shadow-warm sm:p-7 lg:col-span-5">
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta">
+        <div className="min-w-0 rounded-3xl border border-slate-rim bg-porcelain p-6 shadow-warm sm:p-7 lg:col-span-5">
+          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-azure-glaze">
             Message From Our Founder
           </span>
-          <h2 className="mt-2 font-serif text-3xl font-semibold text-espresso">
+          <h2 className="mt-2 font-serif text-3xl font-semibold text-cobalt-ink">
             {settings.ceoName}
           </h2>
-          <p className="text-xs font-medium text-espresso-muted">{settings.ceoTitle}</p>
-          <blockquote className="mt-5 border-l-2 border-terracotta pl-4 font-serif text-xl italic leading-relaxed text-espresso">
+          <p className="text-xs font-medium text-cobalt-ink-muted">{settings.ceoTitle}</p>
+          <blockquote className="mt-5 border-l-2 border-azure-glaze pl-4 font-serif text-xl italic leading-relaxed text-cobalt-ink">
             {settings.ceoQuote}
           </blockquote>
-          <p className="mt-5 text-sm leading-relaxed text-espresso-soft">
+          <p className="mt-5 text-sm leading-relaxed text-cobalt-ink-soft">
             Watch the studio introduction to learn how each batch of clay is thrown, glazed, and
             kiln-fired in our workshop.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               to="/book-meeting"
-              className="rounded-full bg-terracotta px-5 py-2.5 text-xs font-semibold text-oatmeal-light hover:bg-terracotta-hover"
+              className="rounded-full bg-azure-glaze px-5 py-2.5 text-xs font-semibold text-white hover:bg-azure-glaze-hover"
             >
               Meet Our Studio Team
             </Link>
             <Link
               to="/products"
-              className="rounded-full border border-oak bg-oatmeal-light px-5 py-2.5 text-xs font-semibold text-espresso hover:border-terracotta"
+              className="rounded-full border border-slate-rim bg-porcelain-light px-5 py-2.5 text-xs font-semibold text-cobalt-ink hover:border-azure-glaze"
             >
               Browse Collections
             </Link>
@@ -89,13 +89,13 @@ export default function AboutPage() {
 
       {/* Heritage Timeline */}
       <section className="mt-16">
-        <h2 className="font-serif text-3xl font-semibold text-espresso">Our Studio Timeline</h2>
+        <h2 className="font-serif text-3xl font-semibold text-cobalt-ink">Our Studio Timeline</h2>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           {milestones.map((item) => (
-            <div key={item.year} className="rounded-2xl border border-oak bg-oatmeal p-6">
-              <span className="font-serif text-3xl font-bold text-terracotta">{item.year}</span>
-              <h3 className="mt-2 font-serif text-xl font-semibold text-espresso">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-espresso-muted">{item.text}</p>
+            <div key={item.year} className="rounded-2xl border border-slate-rim bg-porcelain p-6">
+              <span className="font-serif text-3xl font-bold text-azure-glaze">{item.year}</span>
+              <h3 className="mt-2 font-serif text-xl font-semibold text-cobalt-ink">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-cobalt-ink-muted">{item.text}</p>
             </div>
           ))}
         </div>
@@ -104,14 +104,14 @@ export default function AboutPage() {
       {/* Dynamic Gallery from Admin Uploads */}
       {uploadedGallery.length > 0 && (
         <section className="mt-16">
-          <h2 className="font-serif text-3xl font-semibold text-espresso">
+          <h2 className="font-serif text-3xl font-semibold text-cobalt-ink">
             Inside {settings.companyName}
           </h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-3">
             {uploadedGallery.map((imgUrl, idx) => (
               <div
                 key={`${imgUrl.slice(0, 40)}-${idx}`}
-                className="aspect-[4/3] overflow-hidden rounded-2xl border border-oak bg-oatmeal p-2"
+                className="aspect-[4/3] overflow-hidden rounded-2xl border border-slate-rim bg-porcelain p-2"
               >
                 <img
                   src={imgUrl}

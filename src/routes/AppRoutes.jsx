@@ -23,7 +23,7 @@ const AdminSettingsPage = lazy(() => import('../pages/Admin/AdminSettingsPage'))
 
 function RouteLoader() {
   return (
-    <div className="flex min-h-[45vh] items-center justify-center bg-oatmeal-light px-4 text-sm text-espresso-muted">
+    <div className="flex min-h-[45vh] items-center justify-center bg-porcelain-light px-4 text-sm text-cobalt-ink-muted">
       Loading studio view...
     </div>
   );
@@ -50,7 +50,7 @@ function DocumentTitleSync() {
 
 function CustomerLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-oatmeal-light text-espresso">
+    <div className="flex min-h-screen flex-col bg-porcelain-light text-cobalt-ink">
       <Navbar />
       <main className="flex-1 pt-[68px] sm:pt-[72px]">
         <PwaStatusBar />

@@ -117,20 +117,41 @@ export default function ChatbotWidget() {
   return (
     <div
       role="dialog"
-      aria-label={`${settings.companyName} AI Guide`}
-      className="fixed inset-x-4 top-[76px] z-50 flex h-[430px] max-h-[calc(100vh-96px)] flex-col overflow-hidden rounded-2xl border border-oak bg-oatmeal-light shadow-2xl sm:left-auto sm:right-6 sm:top-[80px] sm:w-[370px] lg:right-8"
+      aria-label={`${settings.companyName} Ai Chat`}
+      className="fixed inset-x-4 top-[76px] z-50 flex h-[430px] max-h-[calc(100vh-96px)] flex-col overflow-hidden rounded-2xl border border-slate-rim bg-porcelain-light shadow-2xl sm:left-auto sm:right-6 sm:top-[80px] sm:w-[370px] lg:right-8"
     >
-      <div className="flex items-center justify-between bg-terracotta px-4 py-3 text-oatmeal-light">
-        <div>
-          <p className="font-serif text-lg font-semibold leading-tight">
-            {settings.companyName} AI Guide
-          </p>
-          <p className="text-[11px] text-oatmeal-light/85">Ceramic Concierge · Online</p>
+      <div className="flex items-center justify-between bg-azure-glaze px-4 py-3 text-white">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-porcelain-light/15">
+            <svg
+              className="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.9}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 2.5v3" />
+              <circle cx="12" cy="2" r="1" fill="currentColor" stroke="none" />
+              <rect x="4.5" y="6.5" width="15" height="12" rx="4" />
+              <circle cx="9.25" cy="11.75" r="1.25" fill="currentColor" stroke="none" />
+              <circle cx="14.75" cy="11.75" r="1.25" fill="currentColor" stroke="none" />
+              <path d="M9.25 15.25c.75.7 1.7.95 2.75.95s2-.25 2.75-.95" />
+            </svg>
+          </div>
+          <div>
+            <p className="font-serif text-lg font-semibold leading-tight">
+              {settings.companyName} Ai Chat
+            </p>
+            <p className="text-[11px] text-porcelain-light/90">Ceramic Concierge · Online</p>
+          </div>
         </div>
         <button
           type="button"
           onClick={() => dispatch(setChatOpen(false))}
-          className="rounded-lg p-1 text-oatmeal-light/85 hover:bg-oatmeal-light/15 hover:text-oatmeal-light"
+          className="rounded-lg p-1 text-porcelain-light/90 hover:bg-porcelain-light/15 hover:text-white"
           aria-label="Close AI Chatbot"
         >
           ✕
@@ -143,8 +164,8 @@ export default function ChatbotWidget() {
             <div
               className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 leading-relaxed ${
                 msg.role === 'user'
-                  ? 'bg-terracotta text-oatmeal-light'
-                  : 'border border-oak bg-oatmeal text-espresso'
+                  ? 'bg-azure-glaze text-white'
+                  : 'border border-slate-rim bg-porcelain text-cobalt-ink'
               }`}
             >
               {msg.text}
@@ -159,7 +180,7 @@ export default function ChatbotWidget() {
                       navigate(route);
                       dispatch(setChatOpen(false));
                     }}
-                    className="rounded-full border border-oak bg-oatmeal-light px-2.5 py-0.5 text-[11px] font-medium text-terracotta transition hover:bg-terracotta hover:text-oatmeal-light"
+                    className="rounded-full border border-slate-rim bg-porcelain-light px-2.5 py-0.5 text-[11px] font-medium text-azure-glaze transition hover:bg-azure-glaze hover:text-white"
                   >
                     Go to {route === '/products' ? 'Products' : route === '/book-meeting' ? 'Book Meeting' : route === '/about' ? 'Company Story' : 'Page'} →
                   </button>
@@ -169,19 +190,19 @@ export default function ChatbotWidget() {
           </div>
         ))}
         {isLoading && (
-          <div className="inline-block rounded-2xl border border-oak bg-oatmeal px-3.5 py-2 text-xs text-espresso-muted">
+          <div className="inline-block rounded-2xl border border-slate-rim bg-porcelain px-3.5 py-2 text-xs text-cobalt-ink-muted">
             Thinking...
           </div>
         )}
       </div>
 
-      <div className="flex gap-1.5 overflow-x-auto border-t border-oak/60 bg-oatmeal/70 px-3 py-2">
+      <div className="flex gap-1.5 overflow-x-auto border-t border-slate-rim/60 bg-porcelain/70 px-3 py-2">
         {QUICK_PROMPTS.map((prompt) => (
           <button
             key={prompt}
             type="button"
             onClick={() => handleSend(prompt)}
-            className="shrink-0 rounded-full border border-oak bg-oatmeal-light px-2.5 py-1 text-[11px] text-espresso-soft transition hover:border-terracotta hover:text-terracotta"
+            className="shrink-0 rounded-full border border-slate-rim bg-porcelain-light px-2.5 py-1 text-[11px] text-cobalt-ink-soft transition hover:border-azure-glaze hover:text-azure-glaze"
           >
             {prompt}
           </button>
@@ -193,19 +214,19 @@ export default function ChatbotWidget() {
           e.preventDefault();
           handleSend();
         }}
-        className="flex items-center gap-2 border-t border-oak bg-oatmeal-light p-3"
+        className="flex items-center gap-2 border-t border-slate-rim bg-porcelain-light p-3"
       >
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask about ceramics, glazes..."
-          className="flex-1 rounded-full border border-oak bg-oatmeal px-3.5 py-2 text-sm text-espresso outline-none focus:border-terracotta"
+          className="flex-1 rounded-full border border-slate-rim bg-porcelain px-3.5 py-2 text-sm text-cobalt-ink outline-none focus:border-azure-glaze"
         />
         <button
           type="submit"
           disabled={isLoading}
-          className="rounded-full bg-terracotta px-4 py-2 text-xs font-semibold text-oatmeal-light transition hover:bg-terracotta-hover disabled:opacity-60"
+          className="rounded-full bg-azure-glaze px-4 py-2 text-xs font-semibold text-white transition hover:bg-azure-glaze-hover disabled:opacity-60"
         >
           Send
         </button>

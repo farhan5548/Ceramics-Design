@@ -19,14 +19,14 @@ export default function Navbar() {
   const companyName = useSelector((state) => state.ui.siteSettings.companyName);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-oak bg-sage-wall/95 shadow-sm backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-slate-rim bg-mist-wall/95 shadow-sm backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8">
         {/* Left: Mobile Menu Button + Brand Logo */}
         <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="shrink-0 rounded-lg border border-oak bg-oatmeal-light p-2 text-espresso md:hidden"
+            className="shrink-0 rounded-lg border border-slate-rim bg-porcelain-light p-2 text-cobalt-ink md:hidden"
             aria-label="Toggle menu"
           >
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -42,13 +42,13 @@ export default function Navbar() {
             <img
               src={logoImg}
               alt={`${companyName} logo`}
-              className="h-9 w-9 shrink-0 rounded-full border border-oak bg-oatmeal-light object-cover shadow-sm sm:h-11 sm:w-11"
+              className="h-9 w-9 shrink-0 rounded-full border border-slate-rim bg-porcelain-light object-cover shadow-sm sm:h-11 sm:w-11"
             />
             <div className="min-w-0">
-              <span className="block truncate font-serif text-base font-bold tracking-tight text-espresso sm:text-2xl">
+              <span className="block truncate font-serif text-base font-bold tracking-tight text-cobalt-ink sm:text-2xl">
                 {companyName}
               </span>
-              <span className="block text-[9px] font-semibold uppercase tracking-[0.18em] text-terracotta-hover sm:text-[10px] sm:tracking-[0.2em]">
+              <span className="block text-[9px] font-semibold uppercase tracking-[0.18em] text-azure-glaze-hover sm:text-[10px] sm:tracking-[0.2em]">
                 Kiln &amp; Clay
               </span>
             </div>
@@ -65,8 +65,8 @@ export default function Navbar() {
               className={({ isActive }) =>
                 `relative whitespace-nowrap py-1 text-sm font-medium transition ${
                   isActive
-                    ? 'font-semibold text-terracotta after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-terracotta'
-                    : 'text-espresso hover:text-terracotta-hover'
+                    ? 'font-semibold text-azure-glaze after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-azure-glaze'
+                    : 'text-cobalt-ink hover:text-azure-glaze-hover'
                 }`
               }
             >
@@ -79,7 +79,7 @@ export default function Navbar() {
         <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
           <Link
             to="/products?favorites=1"
-            className="relative flex h-9 w-9 items-center justify-center rounded-full border border-oak bg-oatmeal-light text-terracotta transition hover:border-terracotta hover:bg-oatmeal"
+            className="relative flex h-9 w-9 items-center justify-center rounded-full border border-slate-rim bg-porcelain-light text-azure-glaze transition hover:border-azure-glaze hover:bg-porcelain"
             title={`Favorites (${favoritesCount})`}
             aria-label={`Favorites (${favoritesCount})`}
           >
@@ -97,7 +97,7 @@ export default function Navbar() {
               />
             </svg>
             {favoritesCount > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-terracotta px-1 text-[10px] font-bold text-oatmeal-light">
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-azure-glaze px-1 text-[10px] font-bold text-white">
                 {favoritesCount}
               </span>
             )}
@@ -110,29 +110,57 @@ export default function Navbar() {
               setMobileOpen(false);
             }}
             aria-expanded={isChatOpen}
-            aria-label="Toggle AI Chatbot"
-            title="Chat with AI Studio Guide"
-            className={`flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-semibold text-oatmeal-light transition sm:px-3.5 lg:px-4 ${
+            aria-label="Toggle Ai Chat"
+            title="Ai Chat"
+            className={`group flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-semibold text-white shadow-sm transition sm:px-3.5 lg:px-4 ${
               isChatOpen
-                ? 'bg-terracotta-hover ring-2 ring-oak'
-                : 'bg-terracotta hover:bg-terracotta-hover'
+                ? 'bg-azure-glaze-hover ring-2 ring-slate-rim'
+                : 'bg-azure-glaze hover:bg-azure-glaze-hover'
             }`}
+          >
+            <svg
+              className="h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-110"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.85}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 2.5v3" />
+              <circle cx="12" cy="2" r="1" fill="currentColor" stroke="none" />
+              <rect x="4.5" y="6.5" width="15" height="12" rx="4" />
+              <path d="M2.5 11.5v2M21.5 11.5v2" />
+              <circle cx="9.25" cy="11.75" r="1.25" fill="currentColor" stroke="none" />
+              <circle cx="14.75" cy="11.75" r="1.25" fill="currentColor" stroke="none" />
+              <path d="M9.25 15.25c.75.7 1.7.95 2.75.95s2-.25 2.75-.95" />
+            </svg>
+            <span className="hidden sm:inline">Ai Chat</span>
+          </button>
+
+          <Link
+            to="/book-meeting"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Lets Meet"
+            title="Lets Meet"
+            className="flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-slate-rim bg-porcelain-light px-2.5 text-xs font-semibold text-cobalt-ink transition hover:border-azure-glaze hover:bg-porcelain hover:text-azure-glaze sm:px-3.5 lg:px-4"
           >
             <svg className="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
               />
             </svg>
-            <span className="hidden sm:inline">AI Guide</span>
-          </button>
+            <span className="hidden sm:inline">Lets Meet</span>
+          </Link>
         </div>
       </div>
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="border-t border-oak bg-oatmeal-light px-4 py-4 md:hidden">
+        <div className="border-t border-slate-rim bg-porcelain-light px-4 py-4 md:hidden">
           <div className="flex flex-col gap-2">
             {NAV_LINKS.map((item) => (
               <NavLink
@@ -142,7 +170,7 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
                   `rounded-xl px-3.5 py-2.5 text-sm font-medium ${
-                    isActive ? 'bg-oatmeal font-semibold text-terracotta' : 'text-espresso-soft'
+                    isActive ? 'bg-porcelain font-semibold text-azure-glaze' : 'text-cobalt-ink-soft'
                   }`
                 }
               >

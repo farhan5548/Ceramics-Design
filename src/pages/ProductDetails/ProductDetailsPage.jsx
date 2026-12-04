@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import CeramicScene3D from '../../components/common/CeramicScene3D';
+import ProductCard from '../../components/products/ProductCard';
 import { toggleFavorite } from '../../features/favorites/favoritesSlice';
 import { showToast } from '../../features/ui/uiSlice';
 import { formatPKR, hasProductPrice } from '../../utils/currency';
@@ -25,8 +26,7 @@ function buildProductWhatsAppUrl(product, settings) {
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
 
-export default function ProductDetailsPage() {
-  const { id } = useParams();
+function ProductDetailsContent({ id }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -48,13 +48,13 @@ export default function ProductDetailsPage() {
   if (!product) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-20 text-center">
-        <h1 className="font-serif text-4xl font-semibold text-espresso">Piece Not Found</h1>
-        <p className="mt-3 text-sm text-espresso-muted">
+        <h1 className="font-serif text-4xl font-semibold text-cobalt-ink">Piece Not Found</h1>
+        <p className="mt-3 text-sm text-cobalt-ink-muted">
           This ceramic piece may have been retired from the current kiln catalog.
         </p>
         <Link
           to="/products"
-          className="mt-6 inline-flex rounded-full bg-terracotta px-6 py-3 text-xs font-semibold text-oatmeal-light hover:bg-terracotta-hover"
+          className="mt-6 inline-flex rounded-full bg-azure-glaze px-6 py-3 text-xs font-semibold text-white hover:bg-azure-glaze-hover"
         >
           Back to Products
         </Link>
@@ -69,72 +69,84 @@ export default function ProductDetailsPage() {
 
   return (
     <div className="mx-auto max-w-7xl overflow-x-hidden px-4 py-10 sm:px-6 lg:px-8">
-      <nav className="mb-6 flex flex-wrap items-center gap-2 text-xs text-espresso-muted">
-        <Link to="/" className="hover:text-terracotta">
+      <nav className="mb-6 flex flex-wrap items-center gap-2 text-xs text-cobalt-ink-muted">
+        <Link to="/" className="hover:text-azure-glaze">
           Home
         </Link>
         <span>/</span>
-        <Link to="/products" className="hover:text-terracotta">
+        <Link to="/products" className="hover:text-azure-glaze">
           Products
         </Link>
         <span>/</span>
-        <span className="text-espresso font-medium">{product.name}</span>
+        <span className="font-medium text-cobalt-ink">{product.name}</span>
       </nav>
 
       <div className="grid gap-10 lg:grid-cols-12">
         {/* Left: Multi-Image Gallery & 3D Viewer */}
         <div className="min-w-0 lg:col-span-7">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <button
-              type="button"
-              onClick={() => setViewMode('gallery')}
-              className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
-                viewMode === 'gallery'
-                  ? 'border-terracotta bg-terracotta text-oatmeal-light shadow-sm'
-                  : 'border-oak bg-oatmeal text-espresso-soft hover:border-terracotta'
-              }`}
-            >
-              Studio Photos ({images.length})
-            </button>
-
             <div className="flex flex-wrap items-center gap-2">
-              {has3dAsset && (
+              {images.length > 0 && (
                 <button
                   type="button"
-                  onClick={() => setViewMode((prev) => (prev === '3d' ? 'gallery' : '3d'))}
+                  onClick={() => setViewMode('gallery')}
                   className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
-                    viewMode === '3d'
-                      ? 'border-terracotta bg-terracotta text-oatmeal-light shadow-sm'
-                      : 'border-oak bg-oatmeal text-espresso hover:border-terracotta'
+                    viewMode === 'gallery'
+                      ? 'border-azure-glaze bg-azure-glaze text-white shadow-sm'
+                      : 'border-slate-rim bg-porcelain text-cobalt-ink-soft hover:border-azure-glaze'
                   }`}
                 >
-                  {viewMode === '3d' ? 'Viewing 3D Image' : 'View 3D Image'}
+                  Studio Photos ({images.length})
                 </button>
               )}
 
-              <button
-                type="button"
-                onClick={() => {
-                  dispatch(toggleFavorite(product.id));
-                  dispatch(
-                    showToast({
-                      message: isFavorite ? 'Removed from favorites' : 'Added to favorites',
-                    })
-                  );
-                }}
-                className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
-                  isFavorite
-                    ? 'border-terracotta bg-terracotta text-oatmeal-light'
-                    : 'border-oak bg-oatmeal text-espresso hover:border-terracotta'
-                }`}
-              >
-                {isFavorite ? '♥ Favorited' : '♡ Favorite'}
-              </button>
+              {has3dAsset && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setViewMode((prev) =>
+                      prev === '3d' && images.length > 0 ? 'gallery' : '3d'
+                    )
+                  }
+                  className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
+                    viewMode === '3d'
+                      ? 'border-azure-glaze bg-azure-glaze text-white shadow-sm'
+                      : 'border-slate-rim bg-porcelain text-cobalt-ink hover:border-azure-glaze'
+                  }`}
+                >
+                  {hasGlbModel
+                    ? viewMode === '3d'
+                      ? 'Viewing 3D Model'
+                      : 'View 3D Model'
+                    : viewMode === '3d'
+                      ? 'Viewing 3D Image'
+                      : 'View 3D Image'}
+                </button>
+              )}
             </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                dispatch(toggleFavorite(product.id));
+                dispatch(
+                  showToast({
+                    message: isFavorite ? 'Removed from favorites' : 'Added to favorites',
+                  })
+                );
+              }}
+              className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
+                isFavorite
+                  ? 'border-azure-glaze bg-azure-glaze text-white'
+                  : 'border-slate-rim bg-porcelain text-cobalt-ink hover:border-azure-glaze'
+              }`}
+            >
+              {isFavorite ? '♥ Favorited' : '♡ Favorite'}
+            </button>
           </div>
 
           {viewMode === '3d' && has3dAsset ? (
-            <div className="rounded-3xl border border-oak bg-oatmeal p-2.5 sm:p-3">
+            <div className="rounded-3xl border border-slate-rim bg-porcelain p-2.5 sm:p-3">
               <CeramicScene3D
                 mode="single"
                 model3dType={hasGlbModel ? 'glb' : 'image3d'}
@@ -146,7 +158,7 @@ export default function ProductDetailsPage() {
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-3xl border border-oak bg-oatmeal p-3 shadow-warm">
+              <div className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-3xl border border-slate-rim bg-porcelain p-3 shadow-warm">
                 {activeImage ? (
                   <img
                     src={activeImage}
@@ -154,7 +166,7 @@ export default function ProductDetailsPage() {
                     className="h-full w-full rounded-2xl object-contain"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center rounded-2xl bg-oatmeal-light text-sm text-espresso-muted">
+                  <div className="flex h-full w-full items-center justify-center rounded-2xl bg-porcelain-light text-sm text-cobalt-ink-muted">
                     No product photos uploaded yet
                   </div>
                 )}
@@ -167,10 +179,10 @@ export default function ProductDetailsPage() {
                       key={`${imgUrl}-${idx}`}
                       type="button"
                       onClick={() => setSelectedImageIdx(idx)}
-                      className={`aspect-[4/3] overflow-hidden rounded-2xl border-2 bg-oatmeal p-1 transition ${
+                      className={`aspect-[4/3] overflow-hidden rounded-2xl border-2 bg-porcelain p-1 transition ${
                         idx === selectedImageIdx
-                          ? 'border-terracotta shadow'
-                          : 'border-oak/60 opacity-80 hover:opacity-100'
+                          ? 'border-azure-glaze shadow'
+                          : 'border-slate-rim/60 opacity-80 hover:opacity-100'
                       }`}
                     >
                       <img
@@ -188,50 +200,50 @@ export default function ProductDetailsPage() {
 
         {/* Right: Product Info & Actions */}
         <div className="min-w-0 lg:col-span-5">
-          <span className="inline-block rounded-full border border-oak bg-oatmeal px-3.5 py-1 text-xs font-semibold text-terracotta">
+          <span className="inline-block rounded-full border border-slate-rim bg-porcelain px-3.5 py-1 text-xs font-semibold text-azure-glaze">
             {product.category}
           </span>
-          <h1 className="mt-3 break-words font-serif text-3xl font-bold text-espresso sm:text-4xl">
+          <h1 className="mt-3 break-words font-serif text-3xl font-bold text-cobalt-ink sm:text-4xl">
             {product.name}
           </h1>
           <div className="mt-3 flex flex-wrap items-center gap-4">
             {hasProductPrice(product.price) && (
-              <span className="text-2xl font-bold text-espresso">{formatPKR(product.price)}</span>
+              <span className="text-2xl font-bold text-cobalt-ink">{formatPKR(product.price)}</span>
             )}
-            <span className="text-xs text-espresso-muted">
+            <span className="text-xs text-cobalt-ink-muted">
               SKU: {product.sku || 'SC-STUDIO'} · {product.inStock !== false ? 'Available in Studio' : 'Made to Order'}
             </span>
           </div>
 
-          <p className="mt-5 break-words text-sm leading-relaxed text-espresso-soft sm:text-base">
+          <p className="mt-5 break-words text-sm leading-relaxed text-cobalt-ink-soft sm:text-base">
             {product.description}
           </p>
 
           {product.details && (
-            <div className="mt-5 rounded-2xl border border-oak bg-oatmeal p-4 text-sm leading-relaxed text-espresso-soft">
-              <p className="text-xs font-semibold uppercase tracking-wider text-espresso">
+            <div className="mt-5 rounded-2xl border border-slate-rim bg-porcelain p-4 text-sm leading-relaxed text-cobalt-ink-soft">
+              <p className="text-xs font-semibold uppercase tracking-wider text-cobalt-ink">
                 Kiln &amp; Care Notes
               </p>
               <p className="mt-1.5">{product.details}</p>
             </div>
           )}
 
-          <dl className="mt-6 divide-y divide-oak border-y border-oak text-sm">
+          <dl className="mt-6 divide-y divide-slate-rim border-y border-slate-rim text-sm">
             <div className="flex justify-between gap-4 py-3">
-              <dt className="shrink-0 text-espresso-muted">Dimensions</dt>
-              <dd className="text-right font-medium text-espresso">
+              <dt className="shrink-0 text-cobalt-ink-muted">Dimensions</dt>
+              <dd className="text-right font-medium text-cobalt-ink">
                 {product.dimensions || 'Handcrafted Studio Size'}
               </dd>
             </div>
             <div className="flex justify-between gap-4 py-3">
-              <dt className="shrink-0 text-espresso-muted">Clay Body</dt>
-              <dd className="text-right font-medium text-espresso">
+              <dt className="shrink-0 text-cobalt-ink-muted">Clay Body</dt>
+              <dd className="text-right font-medium text-cobalt-ink">
                 {product.material || 'High-Fire Stoneware'}
               </dd>
             </div>
             <div className="flex justify-between gap-4 py-3">
-              <dt className="shrink-0 text-espresso-muted">Glaze Finish</dt>
-              <dd className="text-right font-medium text-espresso">
+              <dt className="shrink-0 text-cobalt-ink-muted">Glaze Finish</dt>
+              <dd className="text-right font-medium text-cobalt-ink">
                 {product.glaze || 'Mineral Satin'}
               </dd>
             </div>
@@ -241,7 +253,7 @@ export default function ProductDetailsPage() {
             <button
               type="button"
               onClick={() => navigate(`/book-meeting?product=${encodeURIComponent(product.name)}`)}
-              className="flex-1 rounded-full bg-terracotta px-6 py-3.5 text-center text-sm font-semibold text-oatmeal-light shadow transition hover:bg-terracotta-hover"
+              className="flex-1 rounded-full bg-azure-glaze px-6 py-3.5 text-center text-sm font-semibold text-white shadow transition hover:bg-azure-glaze-hover"
             >
               Book a Meeting
             </button>
@@ -249,7 +261,7 @@ export default function ProductDetailsPage() {
               href={whatsappInquiryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#15803D] px-6 py-3.5 text-center text-sm font-semibold text-oatmeal-light shadow transition hover:bg-[#166534]"
+              className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#15803D] px-6 py-3.5 text-center text-sm font-semibold text-porcelain-light shadow transition hover:bg-[#166534]"
             >
               <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.609-.391.813-.391.203 0 .406 0 .594.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.469.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.141.484.219.563.344.078.125.078.734-.172 1.438z" />
@@ -262,47 +274,20 @@ export default function ProductDetailsPage() {
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (
-        <section className="mt-16 border-t border-oak pt-12">
-          <h2 className="font-serif text-3xl font-semibold text-espresso">Complementary Pieces</h2>
+        <section className="mt-16 border-t border-slate-rim pt-12">
+          <h2 className="font-serif text-3xl font-semibold text-cobalt-ink">Complementary Pieces</h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-3">
             {relatedProducts.map((item) => (
-              <Link
-                key={item.id}
-                to={`/products/${item.id}`}
-                onClick={() => {
-                  setSelectedImageIdx(0);
-                  const nextImgs = Array.isArray(item.images) ? item.images : [];
-                  const nextHas3d = Boolean(item.model3dUrl?.trim() || item.image3dUrl?.trim());
-                  setViewMode(nextImgs.length === 0 && nextHas3d ? '3d' : 'gallery');
-                }}
-                className="group overflow-hidden rounded-2xl border border-oak bg-oatmeal transition hover:-translate-y-1 hover:border-terracotta hover:shadow-warm"
-              >
-                {item.images?.[0] ? (
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-oatmeal-light p-2">
-                    <img
-                      src={item.images[0]}
-                      alt={item.name}
-                      className="h-full w-full object-contain transition duration-300 group-hover:scale-105"
-                    />
-                  </div>
-                ) : (
-                  <div className="flex aspect-[4/3] w-full items-center justify-center bg-oatmeal-light text-xs text-espresso-muted">
-                    No photo
-                  </div>
-                )}
-                <div className="p-4">
-                  <h3 className="font-serif text-lg font-semibold text-espresso group-hover:text-terracotta">
-                    {item.name}
-                  </h3>
-                  {hasProductPrice(item.price) && (
-                    <p className="mt-1 text-sm font-semibold text-espresso">{formatPKR(item.price)}</p>
-                  )}
-                </div>
-              </Link>
+              <ProductCard key={item.id} product={item} />
             ))}
           </div>
         </section>
       )}
     </div>
   );
+}
+
+export default function ProductDetailsPage() {
+  const { id } = useParams();
+  return <ProductDetailsContent key={id} id={id} />;
 }

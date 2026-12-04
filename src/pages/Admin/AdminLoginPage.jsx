@@ -59,16 +59,16 @@ export default function AdminLoginPage() {
           <img
             src={logoImg}
             alt={`${companyName} logo`}
-            className="h-12 w-12 shrink-0 rounded-full border border-oak bg-oatmeal-light object-cover"
+            className="h-12 w-12 shrink-0 rounded-full border border-slate-rim bg-porcelain-light object-cover"
           />
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-azure-glaze">
               Studio Management
             </p>
-            <h1 className="font-serif text-3xl font-bold text-espresso">Admin Login</h1>
+            <h1 className="font-serif text-3xl font-bold text-cobalt-ink">Admin Login</h1>
           </div>
         </div>
-        <p className="mt-3 text-sm text-espresso-muted">
+        <p className="mt-3 text-sm text-cobalt-ink-muted">
           Sign in to manage ceramic products, images, company details, and meeting requests.
         </p>
 
@@ -80,7 +80,7 @@ export default function AdminLoginPage() {
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-espresso">Email</label>
+            <label className="mb-1.5 block text-xs font-semibold text-cobalt-ink">Email</label>
             <input
               type="email"
               required
@@ -92,7 +92,7 @@ export default function AdminLoginPage() {
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-espresso">Password</label>
+            <label className="mb-1.5 block text-xs font-semibold text-cobalt-ink">Password</label>
             <input
               type="password"
               required
@@ -110,7 +110,7 @@ export default function AdminLoginPage() {
         </form>
 
         <div className="mt-6 text-center">
-          <Link to="/" className="text-xs font-medium text-espresso-muted hover:text-terracotta">
+          <Link to="/" className="text-xs font-medium text-cobalt-ink-muted hover:text-azure-glaze">
             ← Back to {companyName} Website
           </Link>
         </div>
