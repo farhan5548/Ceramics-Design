@@ -1,0 +1,87 @@
+{
+  "products": [
+    {
+      "name": "Shining Mug",
+      "category": "Tea & Coffee",
+      "price": null,
+      "sku": "SC-NEW-100",
+      "dimensions": "22 cm H × 14 cm Ø",
+      "material": "High-Fire Stoneware",
+      "glaze": "Warm Satin Clay",
+      "model3dUrl": "/uploads/models/classic_red_coffee_mug-mx7q28l1-x81s.glb",
+      "image3dUrl": "",
+      "featured": true,
+      "inStock": true,
+      "description": "Created with high quality material including shining clay that makes it more beautiful.",
+      "details": "",
+      "images": [],
+      "model3dType": "glb",
+      "id": "shining-mug-mx7q2duv"
+    }
+  ],
+  "meetings": [],
+  "inquiries": [],
+  "settings": {
+    "companyName": "Mehmood Ceramics",
+    "tagline": "Earth, Fire & Quiet Form",
+    "heroHeadline": "Sculptural Stoneware Fired by Morning Light",
+    "heroSubheadline": "Small-batch architectural vases, heirloom tableware, and bespoke ceramic installations handcrafted in our Lahore kiln studio.",
+    "storyIntro": "Founded in 2014 in Lahore, Sunrise Ceramics began with two kick wheels, locally sourced Salt Range and Multan clay, and a belief that everyday vessels should hold warmth and permanence.",
+    "storyExtended": "Every collection moves through seven pairs of hands—from raw clay wedging and wheel throwing to mineral glaze formulation and a 36-hour high-fire kiln cycle.",
+    "email": "hello@sunriseceramics.pk",
+    "phone": "+923477046025",
+    "whatsapp": "923477046025",
+    "address": "G.T Road, Gujrat, Punjab, Pakistan",
+    "hours": "Mon–Sat: 10:00 AM – 7:00 PM PKT",
+    "ceoName": "Ch. Mehmood",
+    "ceoTitle": "Founder & Master Ceramicist",
+    "ceoQuote": "Clay remembers every touch. When you hold a handcrafted vessel, you feel the patience of the wheel and the stillness of fire.",
+    "ceoVideoUrl": "",
+    "ceoPosterUrl": "/uploads/images/whatsapp-image-2026-12-03-at-12-50-04-pm-mx7q3ofp-fbhd.jpg",
+    "heroSlides": [
+      {
+        "id": "slide-mx7q3amq-0",
+        "type": "glb",
+        "title": "classic_red_coffee_mug",
+        "model3dUrl": "/uploads/models/classic_red_coffee_mug-mx7q3amm-18al.glb",
+        "image": ""
+      },
+      {
+        "id": "slide-mx7q3ang-1",
+        "type": "glb",
+        "title": "coffee_cup",
+        "model3dUrl": "/uploads/models/coffee_cup-mx7q3anb-jgqe.glb",
+        "image": ""
+      },
+      {
+        "id": "slide-mx7q3as2-2",
+        "type": "glb",
+        "title": "cup",
+        "model3dUrl": "/uploads/models/cup-mx7q3arq-2ly8.glb",
+        "image": ""
+      },
+      {
+        "id": "slide-mx7q3aom-3",
+        "type": "glb",
+        "title": "hydria_apothecary_vase",
+        "model3dUrl": "/uploads/models/hydria_apothecary_vase-mx7q3aoi-827r.glb",
+        "image": ""
+      },
+      {
+        "id": "slide-mx7q3ant-4",
+        "type": "glb",
+        "title": "soviet_mug",
+        "model3dUrl": "/uploads/models/soviet_mug-mx7q3ano-gmko.glb",
+        "image": ""
+      },
+      {
+        "id": "slide-mx7q3ao3-5",
+        "type": "glb",
+        "title": "spode_-_christmas_mug",
+        "model3dUrl": "/uploads/models/spode_-_christmas_mug-mx7q3ao0-18qr.glb",
+        "image": ""
+      }
+    ],
+    "heroSlideIntervalSec": 4
+  }
+}

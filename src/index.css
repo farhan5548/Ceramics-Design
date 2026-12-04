@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #F4F3EF;
+    color: #2A2421;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .input-box {
+    @apply w-full rounded-xl border border-oak bg-oatmeal-light px-4 py-2.5 text-sm text-espresso outline-none transition focus:border-terracotta;
+  }
+
+  .btn-primary {
+    @apply rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-oatmeal-light shadow-sm transition hover:bg-terracotta-hover disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply rounded-full border border-oak bg-oatmeal px-6 py-3 text-sm font-semibold text-espresso transition hover:border-terracotta;
+  }
+
+  .panel-card {
+    @apply rounded-3xl border border-oak bg-oatmeal p-6 shadow-warm;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4F3EF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C7B193;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9C5735;
+}
