@@ -46,6 +46,14 @@ function generateLocalTrackingId(existingMeetings = []) {
 
 const TRACK_STEPS = ['Pending', 'Confirmed', 'Completed'];
 
+const MEETING_TOPICS = [
+  'General Studio Consultation',
+  'Glaze Samples & Finishes Review',
+  'Custom Dining & Tableware Dimensions',
+  'Bespoke Architectural & Interior Commissions',
+  'Bulk, Cafe & Event Orders',
+];
+
 const STATUS_BADGE_CLASSES = {
   Pending: 'border-slate-rim bg-porcelain-light text-cobalt-ink',
   Confirmed: 'border-emerald-300 bg-emerald-50 text-emerald-900',
@@ -60,7 +68,6 @@ export default function BookMeetingPage() {
   const initialTrackParam = searchParams.get('track') || '';
   const todayStr = getTodayLocalDateString();
 
-  const products = useSelector((state) => state.products.items);
   const meetings = useSelector((state) => state.meetings.items);
   const { data: remoteMeetings, refetch: refetchMeetings } = useGetMeetingsQuery(undefined, {
     refetchOnMountOrArgChange: true,
@@ -80,8 +87,8 @@ export default function BookMeetingPage() {
     phone: '',
     preferredDate: '',
     preferredTime: '',
-    productInterest: preselectedProduct || 'General Consultation',
-    message: '',
+    productInterest: 'General Studio Consultation',
+    message: preselectedProduct ? `Interested in: ${preselectedProduct}` : '',
   });
   const [dateError, setDateError] = useState('');
   const [timeError, setTimeError] = useState('');
@@ -155,7 +162,7 @@ export default function BookMeetingPage() {
       phone: '',
       preferredDate: '',
       preferredTime: '',
-      productInterest: 'General Consultation',
+      productInterest: 'General Studio Consultation',
       message: '',
     });
     setDateError('');
@@ -282,7 +289,7 @@ export default function BookMeetingPage() {
       phone: '',
       preferredDate: '',
       preferredTime: '',
-      productInterest: 'General Consultation',
+      productInterest: 'General Studio Consultation',
       message: '',
     });
   };
@@ -558,11 +565,9 @@ export default function BookMeetingPage() {
               onChange={handleChange('productInterest')}
               className="input-box"
             >
-              <option value="General Consultation">General Studio Consultation</option>
-              <option value="Custom Hospitality Order">Custom Hospitality / Architectural Order</option>
-              {products.map((product) => (
-                <option key={product.id} value={product.name}>
-                  {product.name}
+              {MEETING_TOPICS.map((topic) => (
+                <option key={topic} value={topic}>
+                  {topic}
                 </option>
               ))}
             </select>

@@ -88,12 +88,20 @@ function ProductFormContent({ id, existing }) {
   const [uploadingMedia, setUploadingMedia] = useState(false);
   const [isDraggingMedia, setIsDraggingMedia] = useState(false);
   const [categoryMenuOpen, setCategoryMenuOpen] = useState(false);
+  const [isFilteringCategory, setIsFilteringCategory] = useState(false);
   const categoryBoxRef = useRef(null);
+
+  const visibleCategories = useMemo(() => {
+    const query = (form.category || '').trim().toLowerCase();
+    if (!isFilteringCategory || !query) return categoryOptions;
+    return categoryOptions.filter((cat) => cat.toLowerCase().startsWith(query));
+  }, [categoryOptions, form.category, isFilteringCategory]);
 
   useEffect(() => {
     const handleOutsideClick = (event) => {
       if (categoryBoxRef.current && !categoryBoxRef.current.contains(event.target)) {
         setCategoryMenuOpen(false);
+        setIsFilteringCategory(false);
       }
     };
     document.addEventListener('mousedown', handleOutsideClick);
@@ -382,6 +390,7 @@ function ProductFormContent({ id, existing }) {
                   onFocus={() => setCategoryMenuOpen(true)}
                   onChange={(e) => {
                     handleField('category')(e);
+                    setIsFilteringCategory(true);
                     setCategoryMenuOpen(true);
                   }}
                   placeholder="Select or type category..."
@@ -392,7 +401,10 @@ function ProductFormContent({ id, existing }) {
                 />
                 <button
                   type="button"
-                  onClick={() => setCategoryMenuOpen((prev) => !prev)}
+                  onClick={() => {
+                    setIsFilteringCategory(false);
+                    setCategoryMenuOpen((prev) => !prev);
+                  }}
                   aria-label="Toggle category dropdown"
                   className="absolute inset-y-0 right-0 flex items-center px-3 text-cobalt-ink-muted transition hover:text-azure-glaze"
                 >
@@ -412,12 +424,14 @@ function ProductFormContent({ id, existing }) {
 
               {categoryMenuOpen && (
                 <div className="absolute left-0 right-0 top-full z-20 mt-1.5 max-h-56 overflow-y-auto rounded-xl border border-slate-rim bg-porcelain-light py-1 shadow-warm">
-                  {categoryOptions.length === 0 ? (
+                  {visibleCategories.length === 0 ? (
                     <p className="px-4 py-2.5 text-xs text-cobalt-ink-muted">
-                      No saved categories. Type a new category above.
+                      {categoryOptions.length === 0
+                        ? 'No saved categories. Type a new category above.'
+                        : `No category starting with "${form.category.trim()}" — publish to add it.`}
                     </p>
                   ) : (
-                    categoryOptions.map((cat) => {
+                    visibleCategories.map((cat) => {
                       const isSelected =
                         (form.category || '').trim().toLowerCase() === cat.toLowerCase();
                       return (
@@ -431,6 +445,7 @@ function ProductFormContent({ id, existing }) {
                             type="button"
                             onClick={() => {
                               setForm((prev) => ({ ...prev, category: cat }));
+                              setIsFilteringCategory(false);
                               setCategoryMenuOpen(false);
                             }}
                             className={`flex flex-1 items-center justify-between px-4 py-2 text-left text-sm ${

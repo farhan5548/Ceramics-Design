@@ -1,4 +1,4 @@
-export const MAX_PRODUCT_MEDIA = 10;
+export const MAX_PRODUCT_MEDIA = 12;
 
 export function isGlbModelUrl(url = '') {
   const clean = String(url || '').trim();
@@ -6,7 +6,7 @@ export function isGlbModelUrl(url = '') {
 }
 
 /**
- * Returns an ordered list of product media items (max 10 total across
+ * Returns an ordered list of product media items (max 12 total across
  * images, .glb/.gltf 3D models, and 3D tilt images).
  */
 export function getProductMediaList(product) {

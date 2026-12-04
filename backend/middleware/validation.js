@@ -31,8 +31,8 @@ export function validateProductPayload(body, isPartial = false) {
       (typeof body.model3dUrl === 'string' && body.model3dUrl.trim() ? 1 : 0) +
       (typeof body.image3dUrl === 'string' && body.image3dUrl.trim() ? 1 : 0);
 
-  if (mediaCount > 10) {
-    errors.push('A product can have at most 10 media items (images and 3D models combined).');
+  if (mediaCount > 12) {
+    errors.push('A product can have at most 12 media items (images and 3D models combined).');
   }
 
   if (!isPartial && mediaCount === 0) {

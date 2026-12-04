@@ -64,7 +64,7 @@ function normalizeProductMedia(payload, fallbackName = 'product') {
   if (Array.isArray(payload.media)) {
     const media = payload.media
       .filter((m) => m && typeof m.url === 'string' && m.url.trim())
-      .slice(0, 10)
+      .slice(0, 12)
       .map((m, i) => {
         const type = m.type === 'glb' || m.type === 'image3d' ? m.type : 'image';
         const folder = type === 'glb' ? 'models' : 'images';
@@ -294,7 +294,7 @@ export const dataService = {
       phone: payload.phone.trim(),
       preferredDate: payload.preferredDate,
       preferredTime: payload.preferredTime || '',
-      productInterest: payload.productInterest || 'General Consultation',
+      productInterest: payload.productInterest || 'General Studio Consultation',
       message: payload.message ? payload.message.trim() : '',
       status: 'Pending',
       createdAt: new Date().toISOString(),

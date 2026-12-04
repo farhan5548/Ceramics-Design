@@ -492,11 +492,11 @@
       "name": "Shining Mug",
       "category": "Tea & Coffee",
       "price": null,
-      "sku": "SC-NEW-100",
+      "sku": "SC-SM-100",
       "dimensions": "22 cm H × 14 cm Ø",
       "material": "High-Fire Stoneware",
       "glaze": "Warm Satin Clay",
-      "model3dUrl": "/uploads/models/classic_red_coffee_mug-mx7q28l1-x81s.glb",
+      "model3dUrl": "/uploads/models/soviet_mug-mx8x3czf-t7gd.glb",
       "image3dUrl": "",
       "inStock": true,
       "description": "Created with high quality material including shining clay that makes it more beautiful.",
@@ -506,14 +506,19 @@
       "id": "shining-mug-mx7q2duv",
       "media": [
         {
-          "id": "model-0",
+          "id": "glb-mx8x3czi-axa8",
           "type": "glb",
-          "url": "/uploads/models/classic_red_coffee_mug-mx7q28l1-x81s.glb"
+          "url": "/uploads/models/soviet_mug-mx8x3czf-t7gd.glb"
         },
         {
-          "id": "glb-mx8worus-ymgt",
+          "id": "glb-mx8x439b-aqfo",
           "type": "glb",
-          "url": "/uploads/models/cup-mx8woruc-26kf.glb"
+          "url": "/uploads/models/classic_red_coffee_mug-mx8x4397-leqo.glb"
+        },
+        {
+          "id": "glb-mx8x43ae-t59d",
+          "type": "glb",
+          "url": "/uploads/models/coffee_cup-mx8x43a9-0o5r.glb"
         }
       ]
     }
@@ -561,7 +566,7 @@
     "ceoName": "Ch. Mehmood",
     "ceoTitle": "Founder & Master Ceramicist",
     "ceoQuote": "Clay remembers every touch. When you hold a handcrafted vessel, you feel the patience of the wheel and the stillness of fire.",
-    "ceoVideoUrl": "/uploads/videos/whatsapp-video-2026-12-03-at-12-23-21-pm-mx8p1tuw-2xdo.mp4",
+    "ceoVideoUrl": "/uploads/videos/video-mx909pp8-fotb.mp4",
     "ceoPosterUrl": "/uploads/images/whatsapp-image-2026-12-03-at-12-50-04-pm-mx7q3ofp-fbhd.jpg",
     "heroSlides": [
       {
