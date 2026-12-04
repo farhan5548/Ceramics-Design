@@ -1,10 +1,10 @@
-const CACHE_NAME = 'sunrise-ceramics-v1';
+const CACHE_NAME = 'azure-porcelain-v2';
 
 const APP_SHELL_FILES = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
-  '/favicon.svg',
+  '/logo.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
 ];

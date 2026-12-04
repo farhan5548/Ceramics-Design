@@ -1,6 +1,36 @@
 {
   "products": [
     {
+      "name": "Solstice Azure Pitcher",
+      "category": "Vases & Vessels",
+      "price": null,
+      "sku": "SC-VV-101",
+      "dimensions": "22 cm H × 14 cm Ø",
+      "material": "High-Fire Stoneware",
+      "glaze": "White Porcelain Clay with Glossy Azure Glaze",
+      "model3dUrl": "/uploads/models/soviet_mug-mx8ono41-2vpm.glb",
+      "image3dUrl": "",
+      "featured": true,
+      "inStock": true,
+      "description": "Hand-thrown porcelain pitcher dipped in our signature vibrant azure glaze with a raw stoneware base. Features a balanced ergonomic handle and precision pour spout, ideal for serving iced drinks or displaying fresh botanicals.",
+      "details": "High-fired at 1240°C for complete vitrification and a watertight interior seal. Dishwasher and microwave safe; hand washing recommended to preserve glaze luster.",
+      "images": [],
+      "model3dType": "glb",
+      "id": "solstice-azure-pitcher-mx8o2p3z",
+      "media": [
+        {
+          "id": "glb-mx8ono47-feb6",
+          "type": "glb",
+          "url": "/uploads/models/soviet_mug-mx8ono41-2vpm.glb"
+        },
+        {
+          "id": "glb-mx8ono5c-ntx7",
+          "type": "glb",
+          "url": "/uploads/models/spode_-_christmas_mug-mx8ono57-al9t.glb"
+        }
+      ]
+    },
+    {
       "name": "Shining Mug",
       "category": "Tea & Coffee",
       "price": null,
@@ -20,6 +50,19 @@
     }
   ],
   "meetings": [
+    {
+      "id": "MTG-P4T9N3",
+      "trackingId": "MTG-P4T9N3",
+      "customerName": "BATMAN",
+      "email": "thedeveloper840@gmail.com",
+      "phone": "03123456788",
+      "preferredDate": "2026-12-05",
+      "preferredTime": "12:00",
+      "productInterest": "Solstice Azure Pitcher",
+      "message": "",
+      "status": "Pending",
+      "createdAt": "2026-12-04T07:58:47.421Z"
+    },
     {
       "id": "mtg-mx8noxud",
       "customerName": "Farhan",
@@ -49,7 +92,7 @@
     "ceoName": "Ch. Mehmood",
     "ceoTitle": "Founder & Master Ceramicist",
     "ceoQuote": "Clay remembers every touch. When you hold a handcrafted vessel, you feel the patience of the wheel and the stillness of fire.",
-    "ceoVideoUrl": "",
+    "ceoVideoUrl": "/uploads/videos/whatsapp-video-2026-12-03-at-12-23-21-pm-mx8p1tuw-2xdo.mp4",
     "ceoPosterUrl": "/uploads/images/whatsapp-image-2026-12-03-at-12-50-04-pm-mx7q3ofp-fbhd.jpg",
     "heroSlides": [
       {

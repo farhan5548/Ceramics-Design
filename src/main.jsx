@@ -102,14 +102,14 @@ async function hydrateInitialStores() {
   }
 }
 
-hydrateInitialStores().finally(() => {
-  createRoot(document.getElementById('root')).render(
-    <StrictMode>
-      <Provider store={store}>
-        <BrowserRouter>
-          <App />
-        </BrowserRouter>
-      </Provider>
-    </StrictMode>
-  );
-});
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <Provider store={store}>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </Provider>
+  </StrictMode>
+);
+
+void hydrateInitialStores();

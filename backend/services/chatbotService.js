@@ -64,23 +64,29 @@ export function generateChatbotReply(message = '') {
 
   if (query.includes('care') || query.includes('dishwasher') || query.includes('microwave') || query.includes('material') || query.includes('glaze')) {
     return {
-      reply: `Most Sunrise Ceramics tableware is high-fired at 1220°C using lead-free mineral glazes and is dishwasher & microwave safe. Architectural planters and raw bisque vessels are best wiped clean with a damp cloth.`,
+      reply: `Most ${settings.companyName} tableware is high-fired at 1220°C using lead-free mineral glazes and is dishwasher & microwave safe. Architectural planters and raw bisque vessels are best wiped clean with a damp cloth.`,
       suggestedRoutes: ['/products'],
     };
   }
 
-  const matchedProduct = products.find(
-    (p) =>
-      query.includes(p.name.toLowerCase()) ||
-      p.category.toLowerCase().split(/\s+/).some((word) => word.length > 3 && query.includes(word)) ||
-      p.name.toLowerCase().split(/\s+/).some((word) => word.length > 3 && query.includes(word))
-  );
+  const matchedProduct = products.find((p) => {
+    const pName = (p.name || '').toLowerCase();
+    const pCat = (p.category || '').toLowerCase();
+    return (
+      (pName && query.includes(pName)) ||
+      pCat.split(/\s+/).some((word) => word.length > 3 && query.includes(word)) ||
+      pName.split(/\s+/).some((word) => word.length > 3 && query.includes(word))
+    );
+  });
 
   if (matchedProduct) {
     const formattedPrice = formatPkr(matchedProduct.price);
     const priceSegment = formattedPrice ? ` (${formattedPrice})` : '';
+    const material = matchedProduct.material || 'High-Fire Stoneware';
+    const glaze = matchedProduct.glaze || 'Mineral Satin';
+    const dimensions = matchedProduct.dimensions ? ` (${matchedProduct.dimensions})` : '';
     return {
-      reply: `${matchedProduct.name}${priceSegment} is crafted from ${matchedProduct.material} with a ${matchedProduct.glaze} finish (${matchedProduct.dimensions}). ${matchedProduct.description}`,
+      reply: `${matchedProduct.name}${priceSegment} is crafted from ${material} with a ${glaze} finish${dimensions}. ${matchedProduct.description || ''}`,
       suggestedRoutes: [`/products/${matchedProduct.id}`, '/book-meeting'],
     };
   }

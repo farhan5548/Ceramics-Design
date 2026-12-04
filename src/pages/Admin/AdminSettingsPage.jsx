@@ -368,7 +368,7 @@ export default function AdminSettingsPage() {
           <div className="rounded-2xl border border-slate-rim bg-porcelain-light p-4">
             <p className="text-xs font-semibold text-cobalt-ink">CEO Introduction Video (MP4 / WebM)</p>
             <p className="mt-1 text-[11px] text-cobalt-ink-muted">
-              Upload a compressed video (under 3 MB for LocalStorage) or paste a hosted video URL below.
+              Upload an MP4 or WebM video or paste a hosted video URL below.
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               <label className="cursor-pointer rounded-full bg-azure-glaze px-4 py-2 text-xs font-semibold text-white hover:bg-azure-glaze-hover">

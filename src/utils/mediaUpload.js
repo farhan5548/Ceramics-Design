@@ -143,16 +143,9 @@ export async function read3dModelToDataUrl(file, maxBytes = 25 * 1024 * 1024) {
  * Validates and uploads a CEO/studio video to backend/uploads/videos/
  * (falling back to Data URL in IndexedDB if offline).
  */
-export async function readVideoToDataUrl(file, maxBytes = 50 * 1024 * 1024) {
+export async function readVideoToDataUrl(file) {
   if (!file || !file.type.startsWith('video/')) {
     throw new Error('Please select a valid MP4 or WebM video file.');
-  }
-
-  if (file.size > maxBytes) {
-    const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
-    throw new Error(
-      `Video is ${sizeMb} MB (max 50 MB). Please compress it or paste an MP4/WebM URL.`
-    );
   }
 
   const uploadedUrl = await tryUploadToBackend(file, 'videos', file.name, file.type);

@@ -78,11 +78,30 @@ export function loadPersistedStore(defaultStore) {
   }
 }
 
+export function getStoreFileMtimeMs() {
+  try {
+    return fs.existsSync(STORE_FILE) ? fs.statSync(STORE_FILE).mtimeMs : 0;
+  } catch {
+    return 0;
+  }
+}
+
 export function savePersistedStore(store) {
   ensureBackendDirectories();
+  const payload = JSON.stringify(store, null, 2);
   const tmpFile = `${STORE_FILE}.tmp`;
-  fs.writeFileSync(tmpFile, JSON.stringify(store, null, 2), 'utf8');
-  fs.renameSync(tmpFile, STORE_FILE);
+  try {
+    fs.writeFileSync(tmpFile, payload, 'utf8');
+    fs.renameSync(tmpFile, STORE_FILE);
+  } catch {
+    // Fallback for Windows EPERM/EBUSY file lock when antivirus/watcher inspects tmp file
+    try {
+      if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
+    } catch {
+      // Ignore cleanup error
+    }
+    fs.writeFileSync(STORE_FILE, payload, 'utf8');
+  }
 }
 
 function resolveUploadFolder(requestedFolder, ext, mimeType = '') {
@@ -173,6 +192,24 @@ export function saveDataUrlIfNeeded(value, fallbackName = 'asset', folder = '') 
 /**
  * Serves a file from backend/uploads/* safely with MIME type & HTTP Range support for videos.
  */
+export function removeUploadedFileIfUnused(urlPath, store) {
+  if (typeof urlPath !== 'string' || !urlPath.startsWith('/uploads/')) return;
+  try {
+    const serialized = JSON.stringify({
+      products: store?.products || [],
+      settings: store?.settings || {},
+    });
+    if (serialized.includes(urlPath)) return;
+    const relative = decodeURIComponent(urlPath.replace(/^\/uploads\//, ''));
+    const resolved = path.resolve(UPLOADS_ROOT, relative);
+    if (resolved.startsWith(UPLOADS_ROOT + path.sep) && fs.existsSync(resolved)) {
+      fs.unlinkSync(resolved);
+    }
+  } catch {
+    // Best-effort cleanup
+  }
+}
+
 export function serveUploadedFile(req, res, urlPath) {
   const relative = decodeURIComponent(urlPath.replace(/^\/uploads\//, ''));
   const resolved = path.resolve(UPLOADS_ROOT, relative);
@@ -192,6 +229,22 @@ export function serveUploadedFile(req, res, urlPath) {
   const contentType = MIME_BY_EXT[ext] || 'application/octet-stream';
   const range = req.headers.range;
 
+  const pipeSafely = (stream) => {
+    stream.on('error', (err) => {
+      console.error('[Storage] File stream error:', err?.message || err);
+      if (!res.headersSent) {
+        res.writeHead(500);
+      }
+      if (!res.writableEnded) {
+        res.end();
+      }
+    });
+    res.on('close', () => {
+      if (!stream.destroyed) stream.destroy();
+    });
+    stream.pipe(res);
+  };
+
   if (range) {
     const match = /bytes=(\d+)-(\d*)/.exec(range);
     if (match) {
@@ -205,7 +258,7 @@ export function serveUploadedFile(req, res, urlPath) {
           'Content-Type': contentType,
           'Cache-Control': 'public, max-age=31536000, immutable',
         });
-        fs.createReadStream(resolved, { start, end }).pipe(res);
+        pipeSafely(fs.createReadStream(resolved, { start, end }));
         return true;
       }
     }
@@ -217,6 +270,6 @@ export function serveUploadedFile(req, res, urlPath) {
     'Accept-Ranges': 'bytes',
     'Cache-Control': 'public, max-age=31536000, immutable',
   });
-  fs.createReadStream(resolved).pipe(res);
+  pipeSafely(fs.createReadStream(resolved));
   return true;
 }

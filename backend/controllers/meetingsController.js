@@ -7,6 +7,15 @@ export const meetingsController = {
     sendJson(res, 200, { success: true, data: dataService.getMeetings() });
   },
 
+  getById(_req, res, { id }) {
+    const meeting = dataService.getMeetingByTrackingId(id);
+    if (!meeting) {
+      sendJson(res, 404, { success: false, error: 'No meeting found with that Tracking ID.' });
+      return;
+    }
+    sendJson(res, 200, { success: true, data: meeting });
+  },
+
   async create(req, res) {
     const body = await parseJsonBody(req);
     const errors = validateMeetingPayload(body);
@@ -28,6 +37,21 @@ export const meetingsController = {
           ? `A meeting is already confirmed with these credentials (${slot}).`
           : `A meeting request is already pending with these credentials (${slot}). Please wait until it is completed or cancelled.`,
         existing,
+      });
+      return;
+    }
+
+    const slotTaken = dataService.findActiveMeetingBySlot(body.preferredDate, body.preferredTime);
+    if (slotTaken) {
+      sendJson(res, 409, {
+        success: false,
+        code: 'SLOT_BOOKED',
+        error: `This slot (${body.preferredDate} at ${body.preferredTime}) is already booked. Please choose another time or date.`,
+        bookedSlot: {
+          preferredDate: slotTaken.preferredDate,
+          preferredTime: slotTaken.preferredTime,
+          status: slotTaken.status,
+        },
       });
       return;
     }

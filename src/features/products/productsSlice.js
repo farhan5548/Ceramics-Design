@@ -2,6 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 import { DEFAULT_PRODUCTS } from '../../data/seedData';
 import publishedStore from '../../data/publishedStore.json';
 import { idbSet } from '../../utils/idbStore';
+import { buildProductMediaPayload, getProductMediaList } from '../../utils/productMedia';
 import {
   loadVersionedStorage,
   saveToStorage,
@@ -44,6 +45,7 @@ const productsSlice = createSlice({
       if (Array.isArray(action.payload)) {
         state.items = action.payload;
         state.storageError = null;
+        persistProducts(state.items);
       }
     },
     setProducts(state, action) {
@@ -57,18 +59,19 @@ const productsSlice = createSlice({
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/(^-|-$)/g, '');
-      const cleanModelUrl = (incoming.model3dUrl || '').trim();
-      const cleanImage3dUrl = (incoming.image3dUrl || '').trim();
+      const mediaFields = buildProductMediaPayload(
+        Array.isArray(incoming.media) && incoming.media.length > 0
+          ? incoming.media
+          : getProductMediaList(incoming)
+      );
+      const restIncoming = { ...incoming };
+      delete restIncoming.featured;
       const newProduct = {
-        ...incoming,
+        ...restIncoming,
+        ...mediaFields,
         id: incoming.id || `${slug}-${Date.now().toString(36)}`,
         price: normalizePrice(incoming.price),
-        featured: Boolean(incoming.featured),
         inStock: incoming.inStock !== false,
-        images: Array.isArray(incoming.images) ? incoming.images : [],
-        model3dType: cleanModelUrl ? 'glb' : cleanImage3dUrl ? 'image3d' : 'none',
-        model3dUrl: cleanModelUrl,
-        image3dUrl: cleanImage3dUrl,
       };
       const nextItems = [newProduct, ...state.items];
       state.items = nextItems;
@@ -80,19 +83,19 @@ const productsSlice = createSlice({
       const idx = state.items.findIndex((p) => p.id === updated.id);
       if (idx !== -1) {
         const nextItems = [...state.items];
-        const cleanModelUrl = (
-          updated.model3dUrl !== undefined ? updated.model3dUrl : nextItems[idx].model3dUrl || ''
-        ).trim();
-        const cleanImage3dUrl = (
-          updated.image3dUrl !== undefined ? updated.image3dUrl : nextItems[idx].image3dUrl || ''
-        ).trim();
-        nextItems[idx] = {
+        const mergedRaw = {
           ...nextItems[idx],
           ...updated,
+        };
+        delete mergedRaw.featured;
+        const mediaSource = Array.isArray(updated.media)
+          ? updated.media
+          : getProductMediaList(mergedRaw);
+        const mediaFields = buildProductMediaPayload(mediaSource);
+        nextItems[idx] = {
+          ...mergedRaw,
+          ...mediaFields,
           price: normalizePrice(updated.price !== undefined ? updated.price : nextItems[idx].price),
-          model3dType: cleanModelUrl ? 'glb' : cleanImage3dUrl ? 'image3d' : 'none',
-          model3dUrl: cleanModelUrl,
-          image3dUrl: cleanImage3dUrl,
         };
         state.items = nextItems;
         state.storageError = null;

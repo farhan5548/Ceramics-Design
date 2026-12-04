@@ -47,14 +47,6 @@ export const sunriseApi = createApi({
       }),
       invalidatesTags: ['Products'],
     }),
-    replaceAllProducts: builder.mutation({
-      query: (products) => ({
-        url: '/products/bulk',
-        method: 'PUT',
-        body: { products },
-      }),
-      invalidatesTags: ['Products'],
-    }),
     clearRemoteProducts: builder.mutation({
       query: () => ({
         url: '/products',
@@ -66,6 +58,10 @@ export const sunriseApi = createApi({
       query: () => '/meetings',
       transformResponse: (res) => res?.data || [],
       providesTags: ['Meetings'],
+    }),
+    trackMeeting: builder.query({
+      query: (trackingId) => `/meetings/${encodeURIComponent(trackingId.trim())}`,
+      transformResponse: (res) => res?.data || null,
     }),
     submitMeeting: builder.mutation({
       query: (body) => ({
@@ -89,13 +85,6 @@ export const sunriseApi = createApi({
         method: 'DELETE',
       }),
       invalidatesTags: ['Meetings'],
-    }),
-    submitContact: builder.mutation({
-      query: (body) => ({
-        url: '/contact',
-        method: 'POST',
-        body,
-      }),
     }),
     sendChatMessage: builder.mutation({
       query: (message) => ({
@@ -128,13 +117,12 @@ export const {
   useCreateProductMutation,
   useUpdateProductMutation,
   useDeleteProductMutation,
-  useReplaceAllProductsMutation,
   useClearRemoteProductsMutation,
   useGetMeetingsQuery,
+  useLazyTrackMeetingQuery,
   useSubmitMeetingMutation,
   useUpdateMeetingStatusMutation,
   useDeleteRemoteMeetingMutation,
-  useSubmitContactMutation,
   useSendChatMessageMutation,
   useLoginAdminMutation,
   useUpdateRemoteSettingsMutation,

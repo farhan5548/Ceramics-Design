@@ -1,15 +1,15 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
-import CeramicScene3D from '../../components/common/CeramicScene3D';
 import ProductCard from '../../components/products/ProductCard';
+
+const CeramicScene3D = lazy(() => import('../../components/common/CeramicScene3D'));
 
 export default function HomePage() {
   const products = useSelector((state) => state.products.items);
   const settings = useSelector((state) => state.ui.siteSettings);
 
-  const featuredProducts = products.filter((p) => p.featured).slice(0, 4);
-  const displayProducts = featuredProducts.length > 0 ? featuredProducts : products.slice(0, 4);
+  const displayProducts = products.slice(0, 4);
   const slides = Array.isArray(settings.heroSlides) ? settings.heroSlides.slice(0, 10) : [];
   const intervalMs = Math.max(1500, (Number(settings.heroSlideIntervalSec) || 4) * 1000);
 
@@ -19,7 +19,9 @@ export default function HomePage() {
   useEffect(() => {
     if (paused || slides.length <= 1) return undefined;
     const timer = window.setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % slides.length);
+      if (!document.hidden) {
+        setActiveSlide((prev) => (prev + 1) % slides.length);
+      }
     }, intervalMs);
     return () => window.clearInterval(timer);
   }, [paused, slides.length, intervalMs]);
@@ -90,15 +92,23 @@ export default function HomePage() {
                         : '');
                     const isGlbSlide = currentSlide.type === 'glb' || Boolean(glbSrc);
                     return (
-                      <CeramicScene3D
-                        key={currentSlide.id || safeSlideIdx}
-                        mode="single"
-                        model3dType={isGlbSlide ? 'glb' : 'image3d'}
-                        model3dUrl={isGlbSlide ? glbSrc : ''}
-                        image3dUrl={isGlbSlide ? '' : currentSlide.image}
-                        productName={currentSlide.title || settings.companyName}
-                        className="h-[300px] w-full sm:h-[400px]"
-                      />
+                      <Suspense
+                        fallback={
+                          <div className="flex h-[300px] w-full items-center justify-center rounded-2xl bg-porcelain-light text-xs text-cobalt-ink-muted sm:h-[400px]">
+                            Loading 3D studio view...
+                          </div>
+                        }
+                      >
+                        <CeramicScene3D
+                          key={currentSlide.id || safeSlideIdx}
+                          mode="single"
+                          model3dType={isGlbSlide ? 'glb' : 'image3d'}
+                          model3dUrl={isGlbSlide ? glbSrc : ''}
+                          image3dUrl={isGlbSlide ? '' : currentSlide.image}
+                          productName={currentSlide.title || settings.companyName}
+                          className="h-[300px] w-full sm:h-[400px]"
+                        />
+                      </Suspense>
                     );
                   })()}
 
@@ -151,14 +161,22 @@ export default function HomePage() {
                   )}
                 </div>
               ) : (
-                <CeramicScene3D mode="trio" className="h-[300px] w-full sm:h-[400px]" />
+                <Suspense
+                  fallback={
+                    <div className="flex h-[300px] w-full items-center justify-center rounded-2xl bg-porcelain-light text-xs text-cobalt-ink-muted sm:h-[400px]">
+                      Loading 3D studio view...
+                    </div>
+                  }
+                >
+                  <CeramicScene3D mode="trio" className="h-[300px] w-full sm:h-[400px]" />
+                </Suspense>
               )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Featured Products */}
+      {/* Ceramic Collection */}
       <section className="border-b border-slate-rim bg-porcelain-light py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -167,7 +185,7 @@ export default function HomePage() {
                 Signature Pieces
               </p>
               <h2 className="mt-1 font-serif text-3xl font-semibold text-cobalt-ink sm:text-4xl">
-                Featured Ceramics
+                Our Ceramics
               </h2>
             </div>
             {products.length > 0 && (

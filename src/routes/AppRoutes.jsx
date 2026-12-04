@@ -7,7 +7,8 @@ import ToastBanner from '../components/common/ToastBanner';
 import WhatsAppButton from '../components/common/WhatsAppButton';
 import Footer from '../components/footer/Footer';
 import Navbar from '../components/navbar/Navbar';
-import HomePage from '../pages/Home/HomePage';
+
+const HomePage = lazy(() => import('../pages/Home/HomePage'));
 
 const ProductsPage = lazy(() => import('../pages/Products/ProductsPage'));
 const ProductDetailsPage = lazy(() => import('../pages/ProductDetails/ProductDetailsPage'));

@@ -1,10 +1,15 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useSearchParams } from 'react-router-dom';
-import { deleteMeeting, updateMeetingStatus } from '../../features/meetings/meetingsSlice';
+import {
+  deleteMeeting,
+  hydrateMeetings,
+  updateMeetingStatus,
+} from '../../features/meetings/meetingsSlice';
 import { showToast } from '../../features/ui/uiSlice';
 import {
   useDeleteRemoteMeetingMutation,
+  useGetMeetingsQuery,
   useUpdateMeetingStatusMutation,
 } from '../../services/api';
 
@@ -34,8 +39,17 @@ export default function AdminMeetingsPage() {
 
   const meetings = useSelector((state) => state.meetings.items);
   const products = useSelector((state) => state.products.items);
+  const { data: remoteMeetings } = useGetMeetingsQuery(undefined, {
+    refetchOnMountOrArgChange: true,
+  });
   const [updateRemoteStatus] = useUpdateMeetingStatusMutation();
   const [deleteRemoteMeeting] = useDeleteRemoteMeetingMutation();
+
+  useEffect(() => {
+    if (Array.isArray(remoteMeetings)) {
+      dispatch(hydrateMeetings(remoteMeetings));
+    }
+  }, [remoteMeetings, dispatch]);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All');
@@ -89,6 +103,7 @@ export default function AdminMeetingsPage() {
 
       if (!q) return true;
       return (
+        (mtg.trackingId || mtg.id || '').toLowerCase().includes(q) ||
         (mtg.customerName || '').toLowerCase().includes(q) ||
         (mtg.email || '').toLowerCase().includes(q) ||
         (mtg.phone || '').toLowerCase().includes(q) ||
@@ -172,7 +187,7 @@ export default function AdminMeetingsPage() {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search name, category, email, or date..."
+              placeholder="Search ID, name, category, email, or date..."
               className="input-box py-2 text-xs"
             />
           </div>
@@ -224,6 +239,9 @@ export default function AdminMeetingsPage() {
                   <h2 className="font-serif text-lg font-semibold text-cobalt-ink sm:text-xl">
                     {mtg.customerName}
                   </h2>
+                  <span className="rounded-full border border-slate-rim bg-porcelain-light px-2.5 py-0.5 font-mono text-[11px] font-bold text-azure-glaze">
+                    {mtg.trackingId || mtg.id}
+                  </span>
                   <span className="rounded-full border border-slate-rim bg-porcelain-light px-2.5 py-0.5 text-xs font-medium text-cobalt-ink">
                     {mtg.preferredDate}
                     {mtg.preferredTime ? ` · ${formatTime12h(mtg.preferredTime)}` : ''}

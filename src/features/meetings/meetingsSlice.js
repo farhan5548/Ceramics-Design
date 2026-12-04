@@ -13,18 +13,10 @@ const initialMeetings = loadVersionedStorage(
   DEFAULT_MEETINGS
 );
 
-const initialInquiries = loadVersionedStorage(
-  STORAGE_KEYS.INQUIRIES,
-  'sunriseInquiriesVersion',
-  '1',
-  []
-);
-
 const meetingsSlice = createSlice({
   name: 'meetings',
   initialState: {
     items: Array.isArray(initialMeetings) ? initialMeetings : [],
-    inquiries: Array.isArray(initialInquiries) ? initialInquiries : [],
   },
   reducers: {
     hydrateMeetings(state, action) {
@@ -34,14 +26,21 @@ const meetingsSlice = createSlice({
       }
     },
     addMeeting(state, action) {
+      const incomingId =
+        action.payload.id ||
+        action.payload.trackingId ||
+        `MTG-${Date.now().toString(36).toUpperCase()}`;
       const meeting = {
-        id: action.payload.id || `mtg-${Date.now().toString(36)}`,
+        id: incomingId,
+        trackingId: action.payload.trackingId || incomingId,
         status: action.payload.status || 'Pending',
         createdAt: action.payload.createdAt || new Date().toISOString(),
         ...action.payload,
       };
-      state.items = [meeting, ...state.items];
-      saveToStorage(STORAGE_KEYS.MEETINGS, state.items);
+      if (!state.items.some((m) => m.id === meeting.id)) {
+        state.items = [meeting, ...state.items];
+        saveToStorage(STORAGE_KEYS.MEETINGS, state.items);
+      }
     },
     updateMeetingStatus(state, action) {
       const target = state.items.find((m) => m.id === action.payload.id);
@@ -54,19 +53,6 @@ const meetingsSlice = createSlice({
       state.items = state.items.filter((m) => m.id !== action.payload);
       saveToStorage(STORAGE_KEYS.MEETINGS, state.items);
     },
-    addInquiry(state, action) {
-      const inquiry = {
-        id: action.payload.id || `inq-${Date.now().toString(36)}`,
-        createdAt: action.payload.createdAt || new Date().toISOString(),
-        ...action.payload,
-      };
-      state.inquiries = [inquiry, ...state.inquiries];
-      saveToStorage(STORAGE_KEYS.INQUIRIES, state.inquiries);
-    },
-    deleteInquiry(state, action) {
-      state.inquiries = state.inquiries.filter((inq) => inq.id !== action.payload);
-      saveToStorage(STORAGE_KEYS.INQUIRIES, state.inquiries);
-    },
   },
 });
 
@@ -75,7 +61,5 @@ export const {
   addMeeting,
   updateMeetingStatus,
   deleteMeeting,
-  addInquiry,
-  deleteInquiry,
 } = meetingsSlice.actions;
 export default meetingsSlice.reducer;

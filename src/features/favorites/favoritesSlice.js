@@ -18,12 +18,8 @@ const favoritesSlice = createSlice({
       }
       saveToStorage(STORAGE_KEYS.FAVORITES, state.ids);
     },
-    clearFavorites(state) {
-      state.ids = [];
-      saveToStorage(STORAGE_KEYS.FAVORITES, []);
-    },
   },
 });
 
-export const { toggleFavorite, clearFavorites } = favoritesSlice.actions;
+export const { toggleFavorite } = favoritesSlice.actions;
 export default favoritesSlice.reducer;

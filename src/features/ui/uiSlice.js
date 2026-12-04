@@ -40,6 +40,7 @@ const uiSlice = createSlice({
       if (action.payload && typeof action.payload === 'object') {
         state.siteSettings = { ...baseSettings, ...action.payload };
         state.settingsError = null;
+        persistSettings(state.siteSettings);
       }
     },
     updateSiteSettings(state, action) {
@@ -69,9 +70,6 @@ const uiSlice = createSlice({
     clearToast(state) {
       state.toast = null;
     },
-    clearSettingsError(state) {
-      state.settingsError = null;
-    },
   },
 });
 
@@ -83,7 +81,6 @@ export const {
   toggleChat,
   showToast,
   clearToast,
-  clearSettingsError,
 } = uiSlice.actions;
 
 export default uiSlice.reducer;

@@ -60,20 +60,3 @@ export function loadVersionedStorage(key, versionKey, version, fallback) {
     return fallback;
   }
 }
-
-/**
- * Estimates total LocalStorage space currently used by this site (in KB).
- */
-export function getLocalStorageUsageKB() {
-  try {
-    let totalChars = 0;
-    for (let i = 0; i < window.localStorage.length; i += 1) {
-      const k = window.localStorage.key(i);
-      const v = k ? window.localStorage.getItem(k) || '' : '';
-      totalChars += (k?.length || 0) + v.length;
-    }
-    return Math.round((totalChars * 2) / 1024);
-  } catch {
-    return 0;
-  }
-}

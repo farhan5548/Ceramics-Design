@@ -1,6 +1,7 @@
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { formatPKR, hasProductPrice } from '../../utils/currency';
+import { getProductMediaList } from '../../utils/productMedia';
 
 export default function AdminDashboardPage() {
   const products = useSelector((state) => state.products.items);
@@ -8,7 +9,6 @@ export default function AdminDashboardPage() {
   const favoritesCount = useSelector((state) => state.favorites.ids.length);
 
   const pendingMeetings = meetings.filter((m) => m.status === 'Pending').length;
-  const featuredCount = products.filter((p) => p.featured).length;
 
   const stats = [
     {
@@ -17,13 +17,6 @@ export default function AdminDashboardPage() {
       to: '/admin/products',
       hint: 'View all products →',
       accent: 'text-cobalt-ink',
-    },
-    {
-      label: 'Featured Pieces',
-      value: featuredCount,
-      to: '/admin/products?featured=1',
-      hint: 'View featured →',
-      accent: 'text-azure-glaze',
     },
     {
       label: 'Meeting Requests',
@@ -61,7 +54,7 @@ export default function AdminDashboardPage() {
         </Link>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
         {stats.map((stat) => (
           <Link
             key={stat.label}
@@ -136,39 +129,48 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="mt-4 space-y-3">
-            {products.slice(0, 4).map((product) => (
-              <div
-                key={product.id}
-                className="flex items-center justify-between gap-3 rounded-xl border border-slate-rim/70 bg-porcelain-light p-2.5"
-              >
-                <div className="flex min-w-0 items-center gap-3">
-                  {product.images?.[0] ? (
-                    <img
-                      src={product.images[0]}
-                      alt={product.name}
-                      className="h-12 w-16 shrink-0 rounded-lg border border-slate-rim bg-porcelain p-0.5 object-contain"
-                    />
-                  ) : (
-                    <div className="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg border border-slate-rim bg-porcelain text-[10px] text-cobalt-ink-muted">
-                      No img
-                    </div>
-                  )}
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-cobalt-ink">{product.name}</p>
-                    <p className="truncate text-xs text-cobalt-ink-muted">
-                      {product.category}
-                      {hasProductPrice(product.price) ? ` · ${formatPKR(product.price)}` : ''}
-                    </p>
-                  </div>
-                </div>
-                <Link
-                  to={`/admin/products/edit/${product.id}`}
-                  className="shrink-0 rounded-full border border-slate-rim bg-porcelain px-3 py-1 text-xs font-medium text-cobalt-ink hover:border-azure-glaze"
+            {products.slice(0, 4).map((product) => {
+              const mediaList = getProductMediaList(product);
+              const firstImg = mediaList.find((m) => m.type === 'image' || m.type === 'image3d');
+              const hasGlb = mediaList.some((m) => m.type === 'glb');
+              return (
+                <div
+                  key={product.id}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-rim/70 bg-porcelain-light p-2.5"
                 >
-                  Edit
-                </Link>
-              </div>
-            ))}
+                  <div className="flex min-w-0 items-center gap-3">
+                    {firstImg ? (
+                      <img
+                        src={firstImg.url}
+                        alt={product.name}
+                        className="h-12 w-16 shrink-0 rounded-lg border border-slate-rim bg-porcelain p-0.5 object-contain"
+                      />
+                    ) : hasGlb ? (
+                      <div className="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg border border-slate-rim bg-porcelain text-[10px] font-bold text-azure-glaze">
+                        3D GLB
+                      </div>
+                    ) : (
+                      <div className="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg border border-slate-rim bg-porcelain text-[10px] text-cobalt-ink-muted">
+                        No media
+                      </div>
+                    )}
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-cobalt-ink">{product.name}</p>
+                      <p className="truncate text-xs text-cobalt-ink-muted">
+                        {product.category}
+                        {hasProductPrice(product.price) ? ` · ${formatPKR(product.price)}` : ''}
+                      </p>
+                    </div>
+                  </div>
+                  <Link
+                    to={`/admin/products/edit/${product.id}`}
+                    className="shrink-0 rounded-full border border-slate-rim bg-porcelain px-3 py-1 text-xs font-medium text-cobalt-ink hover:border-azure-glaze"
+                  >
+                    Edit
+                  </Link>
+                </div>
+              );
+            })}
             {products.length === 0 && (
               <p className="text-sm text-cobalt-ink-muted">No products uploaded yet.</p>
             )}

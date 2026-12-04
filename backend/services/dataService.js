@@ -1,6 +1,8 @@
 import { config } from '../config/env.js';
 import {
+  getStoreFileMtimeMs,
   loadPersistedStore,
+  removeUploadedFileIfUnused,
   saveDataUrlIfNeeded,
   savePersistedStore,
 } from './storageService.js';
@@ -35,7 +37,22 @@ const DEFAULT_STORE = {
   },
 };
 
-const store = loadPersistedStore(DEFAULT_STORE);
+let store = loadPersistedStore(DEFAULT_STORE);
+let lastLoadedMtime = getStoreFileMtimeMs();
+
+function getStore() {
+  const currentMtime = getStoreFileMtimeMs();
+  if (currentMtime && currentMtime !== lastLoadedMtime) {
+    store = loadPersistedStore(DEFAULT_STORE);
+    lastLoadedMtime = currentMtime;
+  }
+  return store;
+}
+
+function persistStore() {
+  savePersistedStore(store);
+  lastLoadedMtime = getStoreFileMtimeMs();
+}
 
 function normalizePrice(value) {
   if (value === null || value === undefined || value === '') return null;
@@ -44,6 +61,28 @@ function normalizePrice(value) {
 }
 
 function normalizeProductMedia(payload, fallbackName = 'product') {
+  if (Array.isArray(payload.media)) {
+    const media = payload.media
+      .filter((m) => m && typeof m.url === 'string' && m.url.trim())
+      .slice(0, 10)
+      .map((m, i) => {
+        const type = m.type === 'glb' || m.type === 'image3d' ? m.type : 'image';
+        const folder = type === 'glb' ? 'models' : 'images';
+        const url = saveDataUrlIfNeeded(m.url, `${fallbackName}-${type}-${i + 1}`, folder);
+        return { id: m.id || `m-${i}`, type, url };
+      });
+    const images = media.filter((m) => m.type === 'image').map((m) => m.url);
+    const model3dUrl = media.find((m) => m.type === 'glb')?.url || '';
+    const image3dUrl = media.find((m) => m.type === 'image3d')?.url || '';
+    return {
+      media,
+      images,
+      model3dUrl,
+      image3dUrl,
+      model3dType: model3dUrl ? 'glb' : image3dUrl ? 'image3d' : 'none',
+    };
+  }
+
   const images = Array.isArray(payload.images)
     ? payload.images.map((img, i) => saveDataUrlIfNeeded(img, `${fallbackName}-photo-${i + 1}`, 'images'))
     : undefined;
@@ -83,27 +122,55 @@ function normalizeSettingsMedia(payload) {
   return next;
 }
 
+function generateUniqueMeetingId(existingMeetings = []) {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const existingIds = new Set(
+    existingMeetings.map((m) => String(m.trackingId || m.id || '').toUpperCase())
+  );
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    let code = 'MTG-';
+    for (let i = 0; i < 6; i += 1) {
+      code += chars[Math.floor(Math.random() * chars.length)];
+    }
+    if (!existingIds.has(code)) return code;
+  }
+  return `MTG-${Date.now().toString(36).toUpperCase()}`;
+}
+
 export const dataService = {
-  getProducts: () => store.products,
-  getProductById: (id) => store.products.find((item) => item.id === id) || null,
+  getProducts: () => getStore().products,
+  getProductById: (id) => getStore().products.find((item) => item.id === id) || null,
   replaceAllProducts: (items) => {
+    const s = getStore();
     const list = Array.isArray(items) ? items : [];
-    store.products = list.map((p, idx) => ({
-      ...p,
-      ...normalizeProductMedia(p, p.id || `product-${idx + 1}`),
-      price: normalizePrice(p.price),
-      featured: Boolean(p.featured),
-      inStock: p.inStock !== false,
-    }));
-    savePersistedStore(store);
-    return store.products;
+    s.products = list.map((p, idx) => {
+      const rest = { ...p };
+      delete rest.featured;
+      return {
+        ...rest,
+        ...normalizeProductMedia(p, p.id || `product-${idx + 1}`),
+        price: normalizePrice(p.price),
+        inStock: p.inStock !== false,
+      };
+    });
+    persistStore();
+    return s.products;
   },
   clearProducts: () => {
-    store.products = [];
-    savePersistedStore(store);
+    const s = getStore();
+    const removedUrls = s.products.flatMap((p) => [
+      ...(Array.isArray(p.images) ? p.images : []),
+      ...(Array.isArray(p.media) ? p.media.map((m) => m?.url) : []),
+      p.model3dUrl,
+      p.image3dUrl,
+    ]);
+    s.products = [];
+    persistStore();
+    removedUrls.forEach((url) => removeUploadedFileIfUnused(url, s));
     return [];
   },
   createProduct: (payload) => {
+    const s = getStore();
     const slug = (payload.name || 'product')
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
@@ -112,70 +179,108 @@ export const dataService = {
     const media = normalizeProductMedia(payload, slug || 'product');
     const cleanModelUrl = (media.model3dUrl ?? payload.model3dUrl ?? '').trim();
     const cleanImage3dUrl = (media.image3dUrl ?? payload.image3dUrl ?? '').trim();
+    const restPayload = { ...payload };
+    delete restPayload.featured;
     const newProduct = {
-      ...payload,
+      ...restPayload,
       ...media,
       id,
       price: normalizePrice(payload.price),
-      featured: Boolean(payload.featured),
       inStock: payload.inStock !== false,
       images: media.images || [],
       model3dType: cleanModelUrl ? 'glb' : cleanImage3dUrl ? 'image3d' : 'none',
       model3dUrl: cleanModelUrl,
       image3dUrl: cleanImage3dUrl,
     };
-    store.products = [newProduct, ...store.products];
-    savePersistedStore(store);
+    s.products = [newProduct, ...s.products];
+    persistStore();
     return newProduct;
   },
   updateProduct: (id, payload) => {
-    const index = store.products.findIndex((item) => item.id === id);
+    const s = getStore();
+    const index = s.products.findIndex((item) => item.id === id);
     if (index === -1) return null;
     const media = normalizeProductMedia(payload, id);
     const merged = {
-      ...store.products[index],
+      ...s.products[index],
       ...payload,
       ...media,
       id,
       price:
         payload.price !== undefined
           ? normalizePrice(payload.price)
-          : store.products[index].price,
+          : s.products[index].price,
     };
+    delete merged.featured;
     const cleanModelUrl = (merged.model3dUrl || '').trim();
     const cleanImage3dUrl = (merged.image3dUrl || '').trim();
     merged.model3dType = cleanModelUrl ? 'glb' : cleanImage3dUrl ? 'image3d' : 'none';
     merged.model3dUrl = cleanModelUrl;
     merged.image3dUrl = cleanImage3dUrl;
-    store.products[index] = merged;
-    savePersistedStore(store);
-    return store.products[index];
+    s.products[index] = merged;
+    persistStore();
+    return s.products[index];
   },
   deleteProduct: (id) => {
-    const before = store.products.length;
-    store.products = store.products.filter((item) => item.id !== id);
-    if (store.products.length < before) {
-      savePersistedStore(store);
-      return true;
-    }
-    return false;
+    const s = getStore();
+    const target = s.products.find((item) => item.id === id);
+    if (!target) return false;
+    const candidateUrls = [
+      ...(Array.isArray(target.images) ? target.images : []),
+      ...(Array.isArray(target.media) ? target.media.map((m) => m?.url) : []),
+      target.model3dUrl,
+      target.image3dUrl,
+    ];
+    s.products = s.products.filter((item) => item.id !== id);
+    persistStore();
+    candidateUrls.forEach((url) => removeUploadedFileIfUnused(url, s));
+    return true;
   },
-  getMeetings: () => store.meetings,
+  getMeetings: () => getStore().meetings,
+  getMeetingByTrackingId: (rawId) => {
+    const clean = String(rawId || '').trim().toUpperCase();
+    if (!clean) return null;
+    return (
+      getStore().meetings.find(
+        (m) =>
+          String(m.id || '').trim().toUpperCase() === clean ||
+          String(m.trackingId || '').trim().toUpperCase() === clean
+      ) || null
+    );
+  },
   findActiveMeetingByCredentials: (email, phone) => {
     const cleanEmail = String(email || '').trim().toLowerCase();
     const cleanPhone = String(phone || '').replace(/[^\d]/g, '');
+    if (!cleanEmail || cleanPhone.length < 6) return null;
     return (
-      store.meetings.find((m) => {
+      getStore().meetings.find((m) => {
         if (m.status === 'Cancelled' || m.status === 'Completed') return false;
         const mEmail = String(m.email || '').trim().toLowerCase();
         const mPhone = String(m.phone || '').replace(/[^\d]/g, '');
-        return (cleanEmail && mEmail === cleanEmail) || (cleanPhone && mPhone === cleanPhone);
+        return mEmail === cleanEmail && mPhone === cleanPhone;
+      }) || null
+    );
+  },
+  findActiveMeetingBySlot: (preferredDate, preferredTime) => {
+    const cleanDate = String(preferredDate || '').trim();
+    const cleanTime = String(preferredTime || '').trim();
+    if (!cleanDate || !cleanTime) return null;
+    return (
+      getStore().meetings.find((m) => {
+        if (m.status === 'Cancelled' || m.status === 'Completed') return false;
+        return (
+          String(m.preferredDate || '').trim() === cleanDate &&
+          String(m.preferredTime || '').trim() === cleanTime
+        );
       }) || null
     );
   },
   createMeeting: (payload) => {
+    const s = getStore();
+    const trackingId = generateUniqueMeetingId(s.meetings);
     const record = {
-      id: `mtg-${Date.now().toString(36)}`,
+      id: trackingId,
+      trackingId,
       customerName: payload.customerName.trim(),
       email: payload.email.trim(),
       phone: payload.phone.trim(),
@@ -186,28 +291,31 @@ export const dataService = {
       status: 'Pending',
       createdAt: new Date().toISOString(),
     };
-    store.meetings = [record, ...store.meetings];
-    savePersistedStore(store);
+    s.meetings = [record, ...s.meetings];
+    persistStore();
     return record;
   },
   updateMeetingStatus: (id, status) => {
-    const item = store.meetings.find((m) => m.id === id);
+    const s = getStore();
+    const item = s.meetings.find((m) => m.id === id);
     if (!item) return null;
     item.status = status;
-    savePersistedStore(store);
+    persistStore();
     return item;
   },
   deleteMeeting: (id) => {
-    const before = store.meetings.length;
-    store.meetings = store.meetings.filter((m) => m.id !== id);
-    if (store.meetings.length < before) {
-      savePersistedStore(store);
+    const s = getStore();
+    const before = s.meetings.length;
+    s.meetings = s.meetings.filter((m) => m.id !== id);
+    if (s.meetings.length < before) {
+      persistStore();
       return true;
     }
     return false;
   },
-  getInquiries: () => store.inquiries,
+  getInquiries: () => getStore().inquiries,
   createInquiry: (payload) => {
+    const s = getStore();
     const inquiry = {
       id: `inq-${Date.now().toString(36)}`,
       name: payload.name.trim(),
@@ -218,24 +326,26 @@ export const dataService = {
       message: payload.message.trim(),
       createdAt: new Date().toISOString(),
     };
-    store.inquiries = [inquiry, ...store.inquiries];
-    savePersistedStore(store);
+    s.inquiries = [inquiry, ...s.inquiries];
+    persistStore();
     return inquiry;
   },
   deleteInquiry: (id) => {
-    const before = store.inquiries.length;
-    store.inquiries = store.inquiries.filter((item) => item.id !== id);
-    if (store.inquiries.length < before) {
-      savePersistedStore(store);
+    const s = getStore();
+    const before = s.inquiries.length;
+    s.inquiries = s.inquiries.filter((item) => item.id !== id);
+    if (s.inquiries.length < before) {
+      persistStore();
       return true;
     }
     return false;
   },
-  getSettings: () => store.settings,
+  getSettings: () => getStore().settings,
   updateSettings: (payload) => {
+    const s = getStore();
     const normalized = normalizeSettingsMedia(payload);
-    store.settings = { ...store.settings, ...normalized };
-    savePersistedStore(store);
-    return store.settings;
+    s.settings = { ...s.settings, ...normalized };
+    persistStore();
+    return s.settings;
   },
 };

@@ -116,6 +116,8 @@ export default function AboutPage() {
                 <img
                   src={imgUrl}
                   alt={`${settings.companyName} upload ${idx + 1}`}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full rounded-xl object-contain"
                 />
               </div>

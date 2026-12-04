@@ -7,6 +7,23 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 
 let sharedDracoLoader = null;
+const glbBufferCache = new Map();
+const MAX_CACHED_MODELS = 12;
+
+function cacheGlbBuffer(url, buffer) {
+  if (glbBufferCache.has(url)) {
+    glbBufferCache.delete(url);
+  } else if (glbBufferCache.size >= MAX_CACHED_MODELS) {
+    const oldestKey = glbBufferCache.keys().next().value;
+    glbBufferCache.delete(oldestKey);
+  }
+  glbBufferCache.set(url, buffer);
+}
+
+function getResourceBasePath(url) {
+  const idx = url.lastIndexOf('/');
+  return idx !== -1 ? url.slice(0, idx + 1) : '';
+}
 
 function createConfiguredGltfLoader() {
   if (!sharedDracoLoader) {
@@ -145,6 +162,12 @@ function CeramicVessel({
     return lathe;
   }, [shape]);
 
+  useEffect(() => {
+    return () => {
+      geometry.dispose();
+    };
+  }, [geometry]);
+
   useFrame((_, delta) => {
     if (autoSpin && groupRef.current) {
       groupRef.current.rotation.y += delta * 0.28;
@@ -239,6 +262,21 @@ function ParsedModelMesh({ scene, autoSpin = true, onMeasure }) {
       onMeasure(-h / 2 + 0.04);
     }
   }, [scene, scaleFactor, onMeasure]);
+
+  useEffect(() => {
+    return () => {
+      scene.traverse((child) => {
+        if (child.isMesh) {
+          child.geometry?.dispose?.();
+          if (Array.isArray(child.material)) {
+            child.material.forEach((m) => m?.dispose?.());
+          } else {
+            child.material?.dispose?.();
+          }
+        }
+      });
+    };
+  }, [scene]);
 
   useFrame((_, delta) => {
     if (autoSpin && groupRef.current) {
@@ -359,13 +397,29 @@ export default function CeramicScene3D({
   const trimmedModelUrl = model3dUrl?.trim() || '';
   const useUploadedGlb = mode !== 'trio' && model3dType === 'glb' && Boolean(trimmedModelUrl);
 
+  const containerRef = useRef(null);
+  const [isInViewport, setIsInViewport] = useState(true);
   const [glbState, setGlbState] = useState({ url: '', scene: null, error: '' });
   const [shadowY, setShadowY] = useState(-0.82);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInViewport(Boolean(entry?.isIntersecting));
+      },
+      { rootMargin: '80px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!useUploadedGlb || !canUseWebGL) return undefined;
 
     let cancelled = false;
+    const abortController = new AbortController();
 
     async function loadGlb() {
       try {
@@ -403,10 +457,25 @@ export default function CeramicScene3D({
           const buffer = decodeDataUrlToArrayBuffer(trimmedModelUrl);
           loader.parse(buffer, '', handleLoaded, handleFailure);
         } else {
-          loader.load(trimmedModelUrl, handleLoaded, undefined, handleFailure);
+          let buffer = glbBufferCache.get(trimmedModelUrl);
+          if (!buffer) {
+            const response = await fetch(trimmedModelUrl, { signal: abortController.signal });
+            if (!response.ok) {
+              throw new Error(`HTTP ${response.status} while loading 3D model.`);
+            }
+            buffer = await response.arrayBuffer();
+            if (cancelled) return;
+            cacheGlbBuffer(trimmedModelUrl, buffer);
+          }
+          loader.parse(
+            buffer.slice(0),
+            getResourceBasePath(trimmedModelUrl),
+            handleLoaded,
+            handleFailure
+          );
         }
       } catch (err) {
-        if (!cancelled) {
+        if (!cancelled && err?.name !== 'AbortError') {
           setGlbState({
             url: trimmedModelUrl,
             scene: null,
@@ -420,6 +489,7 @@ export default function CeramicScene3D({
 
     return () => {
       cancelled = true;
+      abortController.abort();
     };
   }, [useUploadedGlb, trimmedModelUrl, canUseWebGL]);
 
@@ -468,10 +538,12 @@ export default function CeramicScene3D({
   return (
     <WebGLErrorBoundary key={`${model3dType}-${trimmedModelUrl.slice(-32) || shape}`}>
       <div
+        ref={containerRef}
         className={`${className} relative w-full max-w-full min-w-0 overflow-hidden rounded-2xl bg-gradient-to-b from-porcelain-light via-porcelain/40 to-porcelain`}
       >
         <Canvas
           shadows
+          frameloop={isInViewport ? 'always' : 'demand'}
           dpr={compact ? [1, 1.5] : [1, 2]}
           gl={{ antialias: true, alpha: true }}
           camera={cameraConfig}

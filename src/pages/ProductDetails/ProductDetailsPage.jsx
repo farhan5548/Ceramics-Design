@@ -1,11 +1,13 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import CeramicScene3D from '../../components/common/CeramicScene3D';
 import ProductCard from '../../components/products/ProductCard';
 import { toggleFavorite } from '../../features/favorites/favoritesSlice';
 import { showToast } from '../../features/ui/uiSlice';
 import { formatPKR, hasProductPrice } from '../../utils/currency';
+import { getProductMediaList } from '../../utils/productMedia';
+
+const CeramicScene3D = lazy(() => import('../../components/common/CeramicScene3D'));
 
 function buildProductWhatsAppUrl(product, settings) {
   const cleanNumber = (settings?.whatsapp || '923005550194').replace(/[^\d]/g, '');
@@ -35,15 +37,8 @@ function ProductDetailsContent({ id }) {
   const siteSettings = useSelector((state) => state.ui.siteSettings);
   const product = products.find((item) => item.id === id);
 
-  const images = Array.isArray(product?.images) ? product.images : [];
-  const hasGlbModel = Boolean(product?.model3dUrl && product.model3dUrl.trim());
-  const has3dImage = Boolean(product?.image3dUrl && product.image3dUrl.trim());
-  const has3dAsset = hasGlbModel || has3dImage;
-
-  const [selectedImageIdx, setSelectedImageIdx] = useState(0);
-  const [viewMode, setViewMode] = useState(() =>
-    images.length === 0 && has3dAsset ? '3d' : 'gallery'
-  ); // 'gallery' | '3d'
+  const mediaList = getProductMediaList(product);
+  const [selectedIdx, setSelectedIdx] = useState(0);
 
   if (!product) {
     return (
@@ -62,7 +57,11 @@ function ProductDetailsContent({ id }) {
     );
   }
 
-  const activeImage = images[selectedImageIdx] || images[0] || '';
+  const safeIdx = mediaList.length > 0 ? selectedIdx % mediaList.length : 0;
+  const activeMedia = mediaList[safeIdx] || null;
+  const first3dIdx = mediaList.findIndex((m) => m.type === 'glb' || m.type === 'image3d');
+  const has3dAsset = first3dIdx !== -1;
+  const isViewing3d = activeMedia?.type === 'glb' || activeMedia?.type === 'image3d';
   const isFavorite = favoriteIds.includes(product.id);
   const relatedProducts = products.filter((p) => p.id !== product.id).slice(0, 3);
   const whatsappInquiryUrl = buildProductWhatsAppUrl(product, siteSettings);
@@ -82,45 +81,32 @@ function ProductDetailsContent({ id }) {
       </nav>
 
       <div className="grid gap-10 lg:grid-cols-12">
-        {/* Left: Multi-Image Gallery & 3D Viewer */}
+        {/* Left: Unified Multi-Media Gallery (Images + .GLB/.GLTF + 3D Viewer) */}
         <div className="min-w-0 lg:col-span-7">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              {images.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setViewMode('gallery')}
-                  className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
-                    viewMode === 'gallery'
-                      ? 'border-azure-glaze bg-azure-glaze text-white shadow-sm'
-                      : 'border-slate-rim bg-porcelain text-cobalt-ink-soft hover:border-azure-glaze'
-                  }`}
-                >
-                  Studio Photos ({images.length})
-                </button>
-              )}
+              <span className="rounded-full border border-slate-rim bg-porcelain px-3.5 py-1.5 text-xs font-semibold text-cobalt-ink">
+                Studio Gallery ({mediaList.length})
+              </span>
 
               {has3dAsset && (
                 <button
                   type="button"
-                  onClick={() =>
-                    setViewMode((prev) =>
-                      prev === '3d' && images.length > 0 ? 'gallery' : '3d'
-                    )
-                  }
+                  onClick={() => {
+                    if (isViewing3d) {
+                      const firstImgIdx = mediaList.findIndex((m) => m.type === 'image');
+                      if (firstImgIdx !== -1) setSelectedIdx(firstImgIdx);
+                    } else {
+                      setSelectedIdx(first3dIdx);
+                    }
+                  }}
                   className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
-                    viewMode === '3d'
+                    isViewing3d
                       ? 'border-azure-glaze bg-azure-glaze text-white shadow-sm'
                       : 'border-slate-rim bg-porcelain text-cobalt-ink hover:border-azure-glaze'
                   }`}
                 >
-                  {hasGlbModel
-                    ? viewMode === '3d'
-                      ? 'Viewing 3D Model'
-                      : 'View 3D Model'
-                    : viewMode === '3d'
-                      ? 'Viewing 3D Image'
-                      : 'View 3D Image'}
+                  {isViewing3d ? 'Viewing 3D' : 'View 3D'}
                 </button>
               )}
             </div>
@@ -145,57 +131,87 @@ function ProductDetailsContent({ id }) {
             </button>
           </div>
 
-          {viewMode === '3d' && has3dAsset ? (
-            <div className="rounded-3xl border border-slate-rim bg-porcelain p-2.5 sm:p-3">
-              <CeramicScene3D
-                mode="single"
-                model3dType={hasGlbModel ? 'glb' : 'image3d'}
-                model3dUrl={hasGlbModel ? product.model3dUrl : ''}
-                image3dUrl={hasGlbModel ? '' : product.image3dUrl}
-                productName={product.name}
-                className="h-[320px] w-full sm:h-[440px]"
-              />
-            </div>
-          ) : (
-            <div className="space-y-4">
+          <div className="space-y-4">
+            {isViewing3d && activeMedia ? (
+              <div className="rounded-3xl border border-slate-rim bg-porcelain p-2.5 sm:p-3">
+                <Suspense
+                  fallback={
+                    <div className="flex h-[320px] w-full items-center justify-center rounded-2xl bg-porcelain-light text-xs text-cobalt-ink-muted sm:h-[440px]">
+                      Loading 3D studio view...
+                    </div>
+                  }
+                >
+                  <CeramicScene3D
+                    key={activeMedia.url}
+                    mode="single"
+                    model3dType={activeMedia.type === 'glb' ? 'glb' : 'image3d'}
+                    model3dUrl={activeMedia.type === 'glb' ? activeMedia.url : ''}
+                    image3dUrl={activeMedia.type === 'image3d' ? activeMedia.url : ''}
+                    productName={product.name}
+                    className="h-[320px] w-full sm:h-[440px]"
+                  />
+                </Suspense>
+              </div>
+            ) : (
               <div className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-3xl border border-slate-rim bg-porcelain p-3 shadow-warm">
-                {activeImage ? (
+                {activeMedia?.url ? (
                   <img
-                    src={activeImage}
-                    alt={`${product.name} view ${selectedImageIdx + 1}`}
+                    src={activeMedia.url}
+                    alt={`${product.name} view ${safeIdx + 1}`}
+                    decoding="async"
                     className="h-full w-full rounded-2xl object-contain"
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center rounded-2xl bg-porcelain-light text-sm text-cobalt-ink-muted">
-                    No product photos uploaded yet
+                    No product media uploaded yet
                   </div>
                 )}
               </div>
+            )}
 
-              {images.length > 1 && (
-                <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
-                  {images.map((imgUrl, idx) => (
-                    <button
-                      key={`${imgUrl}-${idx}`}
-                      type="button"
-                      onClick={() => setSelectedImageIdx(idx)}
-                      className={`aspect-[4/3] overflow-hidden rounded-2xl border-2 bg-porcelain p-1 transition ${
-                        idx === selectedImageIdx
-                          ? 'border-azure-glaze shadow'
-                          : 'border-slate-rim/60 opacity-80 hover:opacity-100'
-                      }`}
-                    >
-                      <img
-                        src={imgUrl}
-                        alt={`${product.name} thumbnail ${idx + 1}`}
-                        className="h-full w-full rounded-xl object-contain"
-                      />
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
+            {mediaList.length > 1 && (
+              <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
+                {mediaList.map((item, idx) => (
+                  <button
+                    key={item.id || `${item.url}-${idx}`}
+                    type="button"
+                    onClick={() => setSelectedIdx(idx)}
+                    className={`relative aspect-[4/3] overflow-hidden rounded-2xl border-2 bg-porcelain p-1 transition ${
+                      idx === safeIdx
+                        ? 'border-azure-glaze shadow'
+                        : 'border-slate-rim/60 opacity-80 hover:opacity-100'
+                    }`}
+                  >
+                    {item.type === 'glb' ? (
+                      <div className="flex h-full w-full flex-col items-center justify-center rounded-xl bg-porcelain-light px-1 text-center">
+                        <span className="rounded-full bg-azure-glaze px-2 py-0.5 text-[10px] font-bold text-white">
+                          3D GLB
+                        </span>
+                        <span className="mt-1 text-[10px] font-medium text-cobalt-ink-muted">
+                          Model #{idx + 1}
+                        </span>
+                      </div>
+                    ) : (
+                      <>
+                        <img
+                          src={item.url}
+                          alt={`${product.name} thumbnail ${idx + 1}`}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full rounded-xl object-contain"
+                        />
+                        {item.type === 'image3d' && (
+                          <span className="absolute left-1.5 top-1.5 rounded-full bg-azure-glaze px-1.5 py-0.5 text-[9px] font-bold text-white">
+                            3D
+                          </span>
+                        )}
+                      </>
+                    )}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Right: Product Info & Actions */}

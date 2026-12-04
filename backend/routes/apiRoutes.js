@@ -49,6 +49,12 @@ export async function handleApiRequest(req, res) {
     if (method === 'POST' && path === '/api/meetings') {
       return await meetingsController.create(req, res);
     }
+    if (method === 'GET' && path.startsWith('/api/meetings/')) {
+      const id = decodeURIComponent(path.replace('/api/meetings/', ''));
+      if (id && !id.includes('/')) {
+        return meetingsController.getById(req, res, { id });
+      }
+    }
     if (method === 'DELETE' && path.startsWith('/api/meetings/')) {
       const id = decodeURIComponent(path.replace('/api/meetings/', ''));
       if (id && !id.includes('/')) {

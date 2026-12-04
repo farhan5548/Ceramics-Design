@@ -25,16 +25,18 @@ export function validateProductPayload(body, isPartial = false) {
     }
   }
 
-  const hasImages = Array.isArray(body.images) && body.images.length > 0;
-  if (Array.isArray(body.images) && body.images.length > 10) {
-    errors.push('A product can have at most 10 photos.');
-  }
-  const has3d =
-    (typeof body.model3dUrl === 'string' && body.model3dUrl.trim().length > 0) ||
-    (typeof body.image3dUrl === 'string' && body.image3dUrl.trim().length > 0);
+  const mediaCount = Array.isArray(body.media)
+    ? body.media.filter((m) => m && typeof m.url === 'string' && m.url.trim()).length
+    : (Array.isArray(body.images) ? body.images.length : 0) +
+      (typeof body.model3dUrl === 'string' && body.model3dUrl.trim() ? 1 : 0) +
+      (typeof body.image3dUrl === 'string' && body.image3dUrl.trim() ? 1 : 0);
 
-  if (!isPartial && !hasImages && !has3d) {
-    errors.push('At least one product photo or 3D asset is required.');
+  if (mediaCount > 10) {
+    errors.push('A product can have at most 10 media items (images and 3D models combined).');
+  }
+
+  if (!isPartial && mediaCount === 0) {
+    errors.push('At least one product photo or 3D model is required.');
   }
 
   return errors;

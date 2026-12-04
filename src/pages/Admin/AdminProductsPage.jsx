@@ -1,24 +1,36 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Link, useSearchParams } from 'react-router-dom';
-import { clearAllProducts, deleteProduct } from '../../features/products/productsSlice';
+import { Link } from 'react-router-dom';
+import {
+  clearAllProducts,
+  deleteProduct,
+  hydrateProducts,
+} from '../../features/products/productsSlice';
 import { showToast } from '../../features/ui/uiSlice';
 import {
   useClearRemoteProductsMutation,
   useDeleteProductMutation,
+  useGetProductsQuery,
 } from '../../services/api';
 import { formatPKR, hasProductPrice } from '../../utils/currency';
+import { getProductMediaList } from '../../utils/productMedia';
 
 export default function AdminProductsPage() {
   const dispatch = useDispatch();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const featuredOnly = searchParams.get('featured') === '1';
-
   const products = useSelector((state) => state.products.items);
   const storageError = useSelector((state) => state.products.storageError);
   const compact = useSelector((state) => state.auth.preferences?.compactTables);
+  const { data: remoteProducts } = useGetProductsQuery(undefined, {
+    refetchOnMountOrArgChange: true,
+  });
   const [deleteRemoteProduct] = useDeleteProductMutation();
   const [clearRemoteProducts] = useClearRemoteProductsMutation();
+
+  useEffect(() => {
+    if (Array.isArray(remoteProducts)) {
+      dispatch(hydrateProducts(remoteProducts));
+    }
+  }, [remoteProducts, dispatch]);
   const [filter, setFilter] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All');
   const [confirmClear, setConfirmClear] = useState(false);
@@ -31,7 +43,6 @@ export default function AdminProductsPage() {
   const filtered = useMemo(() => {
     const query = filter.trim().toLowerCase();
     return products.filter((p) => {
-      if (featuredOnly && !p.featured) return false;
       if (categoryFilter !== 'All' && p.category !== categoryFilter) return false;
       if (!query) return true;
       return (
@@ -40,17 +51,7 @@ export default function AdminProductsPage() {
         (p.sku || '').toLowerCase().includes(query)
       );
     });
-  }, [products, featuredOnly, categoryFilter, filter]);
-
-  const setFeaturedMode = (onlyFeatured) => {
-    const next = new URLSearchParams(searchParams);
-    if (onlyFeatured) {
-      next.set('featured', '1');
-    } else {
-      next.delete('featured');
-    }
-    setSearchParams(next);
-  };
+  }, [products, categoryFilter, filter]);
 
   const handleDelete = async (product) => {
     try {
@@ -73,7 +74,7 @@ export default function AdminProductsPage() {
       <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-rim bg-porcelain p-4 sm:flex-row sm:items-center sm:p-6">
         <div className="min-w-0">
           <h1 className="font-serif text-2xl font-bold text-cobalt-ink sm:text-3xl">
-            {featuredOnly ? 'Featured Ceramic Products' : 'Product Management'}
+            Product Management
           </h1>
           <p className="mt-1 text-xs text-cobalt-ink-muted sm:text-sm">
             Upload, edit, or delete your ceramic products and 3D assets.
@@ -129,29 +130,6 @@ export default function AdminProductsPage() {
       <div className="rounded-2xl border border-slate-rim bg-porcelain p-4 sm:p-5">
         <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setFeaturedMode(false)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                !featuredOnly
-                  ? 'bg-azure-glaze text-white'
-                  : 'border border-slate-rim bg-porcelain-light text-cobalt-ink hover:border-azure-glaze'
-              }`}
-            >
-              All ({products.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setFeaturedMode(true)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                featuredOnly
-                  ? 'bg-azure-glaze text-white'
-                  : 'border border-slate-rim bg-porcelain-light text-cobalt-ink hover:border-azure-glaze'
-              }`}
-            >
-              Featured ({products.filter((p) => p.featured).length})
-            </button>
-
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
@@ -160,7 +138,7 @@ export default function AdminProductsPage() {
             >
               {categories.map((cat) => (
                 <option key={cat} value={cat}>
-                  {cat === 'All' ? 'All Categories' : cat}
+                  {cat === 'All' ? `All Categories (${products.length})` : cat}
                 </option>
               ))}
             </select>
@@ -183,7 +161,7 @@ export default function AdminProductsPage() {
             <p className="font-serif text-xl font-semibold text-cobalt-ink">No Products Found</p>
             <p className="mt-1 text-xs text-cobalt-ink-muted">
               {products.length === 0
-                ? 'Click + Add Product to upload your first ceramic product and photos.'
+                ? 'Click + Add Product to upload your first ceramic product and media.'
                 : 'Try clearing your search or category filter.'}
             </p>
           </div>
@@ -191,70 +169,72 @@ export default function AdminProductsPage() {
           <>
             {/* Mobile Card View (< md) */}
             <div className="space-y-3 md:hidden">
-              {filtered.map((product) => (
-                <div
-                  key={product.id}
-                  className="rounded-xl border border-slate-rim bg-porcelain-light p-3.5 space-y-3"
-                >
-                  <div className="flex items-start gap-3">
-                    {product.images?.[0] ? (
-                      <img
-                        src={product.images[0]}
-                        alt={product.name}
-                        className="h-16 w-20 shrink-0 rounded-lg border border-slate-rim bg-porcelain p-0.5 object-contain"
-                      />
-                    ) : (
-                      <div className="flex h-16 w-20 shrink-0 items-center justify-center rounded-lg border border-slate-rim bg-porcelain text-[10px] text-cobalt-ink-muted">
-                        No img
-                      </div>
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-start justify-between gap-2">
-                        <p className="truncate text-sm font-semibold text-cobalt-ink">{product.name}</p>
-                        {product.featured && (
-                          <span className="shrink-0 rounded-full border border-slate-rim bg-porcelain px-2 py-0.5 text-[10px] font-semibold text-azure-glaze">
-                            Featured
+              {filtered.map((product) => {
+                const mediaList = getProductMediaList(product);
+                const firstImg = mediaList.find((m) => m.type === 'image' || m.type === 'image3d');
+                const glbCount = mediaList.filter((m) => m.type === 'glb').length;
+                const photoCount = mediaList.length - glbCount;
+
+                return (
+                  <div
+                    key={product.id}
+                    className="space-y-3 rounded-xl border border-slate-rim bg-porcelain-light p-3.5"
+                  >
+                    <div className="flex items-start gap-3">
+                      {firstImg ? (
+                        <img
+                          src={firstImg.url}
+                          alt={product.name}
+                          className="h-16 w-20 shrink-0 rounded-lg border border-slate-rim bg-porcelain p-0.5 object-contain"
+                        />
+                      ) : glbCount > 0 ? (
+                        <div className="flex h-16 w-20 shrink-0 items-center justify-center rounded-lg border border-slate-rim bg-porcelain text-[11px] font-bold text-azure-glaze">
+                          3D GLB
+                        </div>
+                      ) : (
+                        <div className="flex h-16 w-20 shrink-0 items-center justify-center rounded-lg border border-slate-rim bg-porcelain text-[10px] text-cobalt-ink-muted">
+                          No media
+                        </div>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold text-cobalt-ink">
+                          {product.name}
+                        </p>
+                        <p className="text-xs text-cobalt-ink-muted">
+                          {product.category} · {product.sku}
+                        </p>
+                        <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
+                          {hasProductPrice(product.price) && (
+                            <span className="font-semibold text-cobalt-ink">
+                              {formatPKR(product.price)}
+                            </span>
+                          )}
+                          <span className="text-cobalt-ink-muted">
+                            {photoCount} photo(s)
+                            {glbCount > 0 ? ` · ${glbCount} 3D model(s)` : ''}
                           </span>
-                        )}
-                      </div>
-                      <p className="text-xs text-cobalt-ink-muted">
-                        {product.category} · {product.sku}
-                      </p>
-                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
-                        {hasProductPrice(product.price) && (
-                          <span className="font-semibold text-cobalt-ink">
-                            {formatPKR(product.price)}
-                          </span>
-                        )}
-                        <span className="text-cobalt-ink-muted">
-                          {product.images?.length || 0} photos
-                        </span>
-                        {(product.model3dUrl?.trim() || product.image3dUrl?.trim()) && (
-                          <span className="font-medium text-azure-glaze">
-                            · {product.model3dUrl?.trim() ? '3D Model' : '3D Image'}
-                          </span>
-                        )}
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div className="flex gap-2 border-t border-slate-rim/60 pt-2.5">
-                    <Link
-                      to={`/admin/products/edit/${product.id}`}
-                      className="flex-1 rounded-full border border-slate-rim bg-porcelain py-1.5 text-center text-xs font-semibold text-cobalt-ink hover:border-azure-glaze"
-                    >
-                      Edit
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => handleDelete(product)}
-                      className="flex-1 rounded-full border border-red-200 bg-porcelain py-1.5 text-center text-xs font-semibold text-red-700 hover:bg-red-50"
-                    >
-                      Delete
-                    </button>
+                    <div className="flex gap-2 border-t border-slate-rim/60 pt-2.5">
+                      <Link
+                        to={`/admin/products/edit/${product.id}`}
+                        className="flex-1 rounded-full border border-slate-rim bg-porcelain py-1.5 text-center text-xs font-semibold text-cobalt-ink hover:border-azure-glaze"
+                      >
+                        Edit
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(product)}
+                        className="flex-1 rounded-full border border-red-200 bg-porcelain py-1.5 text-center text-xs font-semibold text-red-700 hover:bg-red-50"
+                      >
+                        Delete
+                      </button>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             {/* Desktop Table View (md+) */}
@@ -265,79 +245,78 @@ export default function AdminProductsPage() {
                     <th className="py-3 pr-4">Product</th>
                     <th className="py-3 pr-4">Category</th>
                     <th className="py-3 pr-4">Price</th>
-                    <th className="py-3 pr-4">Media &amp; 3D</th>
-                    <th className="py-3 pr-4">Featured</th>
+                    <th className="py-3 pr-4">Media (max 10)</th>
                     <th className="py-3 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-rim/60">
-                  {filtered.map((product) => (
-                    <tr key={product.id} className={compact ? 'text-xs' : 'text-sm'}>
-                      <td className={compact ? 'py-2 pr-4' : 'py-3.5 pr-4'}>
-                        <div className="flex items-center gap-3">
-                          {product.images?.[0] ? (
-                            <img
-                              src={product.images[0]}
-                              alt={product.name}
-                              className="h-12 w-16 shrink-0 rounded-lg border border-slate-rim bg-porcelain-light p-0.5 object-contain"
-                            />
-                          ) : (
-                            <div className="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg border border-slate-rim bg-porcelain-light text-[10px] text-cobalt-ink-muted">
-                              No img
+                  {filtered.map((product) => {
+                    const mediaList = getProductMediaList(product);
+                    const firstImg = mediaList.find(
+                      (m) => m.type === 'image' || m.type === 'image3d'
+                    );
+                    const glbCount = mediaList.filter((m) => m.type === 'glb').length;
+                    const photoCount = mediaList.length - glbCount;
+
+                    return (
+                      <tr key={product.id} className={compact ? 'text-xs' : 'text-sm'}>
+                        <td className={compact ? 'py-2 pr-4' : 'py-3.5 pr-4'}>
+                          <div className="flex items-center gap-3">
+                            {firstImg ? (
+                              <img
+                                src={firstImg.url}
+                                alt={product.name}
+                                className="h-12 w-16 shrink-0 rounded-lg border border-slate-rim bg-porcelain-light p-0.5 object-contain"
+                              />
+                            ) : glbCount > 0 ? (
+                              <div className="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg border border-slate-rim bg-porcelain-light text-[10px] font-bold text-azure-glaze">
+                                3D GLB
+                              </div>
+                            ) : (
+                              <div className="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg border border-slate-rim bg-porcelain-light text-[10px] text-cobalt-ink-muted">
+                                No media
+                              </div>
+                            )}
+                            <div className="min-w-0">
+                              <p className="font-semibold text-cobalt-ink">{product.name}</p>
+                              <p className="text-xs text-cobalt-ink-muted">{product.sku}</p>
                             </div>
-                          )}
-                          <div className="min-w-0">
-                            <p className="font-semibold text-cobalt-ink">{product.name}</p>
-                            <p className="text-xs text-cobalt-ink-muted">{product.sku}</p>
                           </div>
-                        </div>
-                      </td>
-                      <td className="py-3 pr-4 text-cobalt-ink-soft">{product.category}</td>
-                      <td className="py-3 pr-4 font-semibold text-cobalt-ink">
-                        {hasProductPrice(product.price) ? (
-                          formatPKR(product.price)
-                        ) : (
-                          <span className="text-xs font-normal text-cobalt-ink-muted">—</span>
-                        )}
-                      </td>
-                      <td className="py-3 pr-4 text-cobalt-ink-muted">
-                        <div>{product.images?.length || 0} photos</div>
-                        <div className="text-[11px] font-medium text-azure-glaze">
-                          {product.model3dUrl?.trim()
-                            ? '3D Model (.glb/.gltf)'
-                            : product.image3dUrl?.trim()
-                              ? '3D Image'
-                              : 'Photos only'}
-                        </div>
-                      </td>
-                      <td className="py-3 pr-4">
-                        {product.featured ? (
-                          <span className="rounded-full border border-slate-rim bg-porcelain-light px-2.5 py-0.5 text-xs font-semibold text-azure-glaze">
-                            Featured
-                          </span>
-                        ) : (
-                          <span className="text-xs text-cobalt-ink-muted">Standard</span>
-                        )}
-                      </td>
-                      <td className="py-3 text-right">
-                        <div className="inline-flex gap-2">
-                          <Link
-                            to={`/admin/products/edit/${product.id}`}
-                            className="rounded-full border border-slate-rim bg-porcelain-light px-3 py-1 text-xs font-semibold text-cobalt-ink hover:border-azure-glaze hover:text-azure-glaze"
-                          >
-                            Edit
-                          </Link>
-                          <button
-                            type="button"
-                            onClick={() => handleDelete(product)}
-                            className="rounded-full border border-red-200 bg-porcelain-light px-3 py-1 text-xs font-semibold text-red-700 hover:bg-red-50"
-                          >
-                            Delete
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
+                        </td>
+                        <td className="py-3 pr-4 text-cobalt-ink-soft">{product.category}</td>
+                        <td className="py-3 pr-4 font-semibold text-cobalt-ink">
+                          {hasProductPrice(product.price) ? (
+                            formatPKR(product.price)
+                          ) : (
+                            <span className="text-xs font-normal text-cobalt-ink-muted">—</span>
+                          )}
+                        </td>
+                        <td className="py-3 pr-4 text-cobalt-ink-muted">
+                          <div>{mediaList.length} / 10 total</div>
+                          <div className="text-[11px] font-medium text-azure-glaze">
+                            {photoCount} photo(s){glbCount > 0 ? ` · ${glbCount} 3D (.glb/.gltf)` : ''}
+                          </div>
+                        </td>
+                        <td className="py-3 text-right">
+                          <div className="inline-flex gap-2">
+                            <Link
+                              to={`/admin/products/edit/${product.id}`}
+                              className="rounded-full border border-slate-rim bg-porcelain-light px-3 py-1 text-xs font-semibold text-cobalt-ink hover:border-azure-glaze hover:text-azure-glaze"
+                            >
+                              Edit
+                            </Link>
+                            <button
+                              type="button"
+                              onClick={() => handleDelete(product)}
+                              className="rounded-full border border-red-200 bg-porcelain-light px-3 py-1 text-xs font-semibold text-red-700 hover:bg-red-50"
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

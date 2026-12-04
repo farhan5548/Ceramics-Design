@@ -34,6 +34,33 @@
   .panel-card {
     @apply rounded-3xl border border-slate-rim bg-porcelain p-6 shadow-warm;
   }
+
+  .shimmer-porcelain {
+    background: linear-gradient(
+      105deg,
+      #D3E1EC 25%,
+      #F7FAFC 50%,
+      #D3E1EC 75%
+    );
+    background-size: 200% 100%;
+    animation: azure-shimmer 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes azure-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-porcelain {
+    animation: none;
+    background: #D3E1EC;
+  }
 }
 
 ::-webkit-scrollbar {
