@@ -1,6 +1,7 @@
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import CeoVideoPlayer from '../../components/common/CeoVideoPlayer';
+import ShimmerImage from '../../components/common/ShimmerImage';
 
 export default function AboutPage() {
   const settings = useSelector((state) => state.ui.siteSettings);
@@ -113,11 +114,12 @@ export default function AboutPage() {
                 key={`${imgUrl.slice(0, 40)}-${idx}`}
                 className="aspect-[4/3] overflow-hidden rounded-2xl border border-slate-rim bg-porcelain p-2"
               >
-                <img
+                <ShimmerImage
                   src={imgUrl}
                   alt={`${settings.companyName} upload ${idx + 1}`}
                   loading="lazy"
                   decoding="async"
+                  wrapperClassName="relative h-full w-full overflow-hidden rounded-xl"
                   className="h-full w-full rounded-xl object-contain"
                 />
               </div>

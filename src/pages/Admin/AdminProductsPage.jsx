@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
+import AdminPasswordModal from '../../components/common/AdminPasswordModal';
 import {
   clearAllProducts,
   deleteProduct,
@@ -82,7 +83,7 @@ export default function AdminProductsPage() {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {products.length > 0 && !confirmClear && (
+          {products.length > 0 && (
             <button
               type="button"
               onClick={() => setConfirmClear(true)}
@@ -90,33 +91,6 @@ export default function AdminProductsPage() {
             >
               Clear All
             </button>
-          )}
-          {products.length > 0 && confirmClear && (
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={async () => {
-                  try {
-                    await clearRemoteProducts().unwrap();
-                  } catch {
-                    // Offline fallback still clears local store
-                  }
-                  dispatch(clearAllProducts());
-                  setConfirmClear(false);
-                  dispatch(showToast({ message: 'All products cleared' }));
-                }}
-                className="rounded-full bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700"
-              >
-                Confirm Clear All
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirmClear(false)}
-                className="rounded-full border border-slate-rim bg-porcelain-light px-3 py-2 text-xs font-semibold text-cobalt-ink"
-              >
-                Cancel
-              </button>
-            </div>
           )}
           <Link
             to="/admin/products/add"
@@ -126,6 +100,24 @@ export default function AdminProductsPage() {
           </Link>
         </div>
       </div>
+
+      <AdminPasswordModal
+        isOpen={confirmClear}
+        onClose={() => setConfirmClear(false)}
+        onVerified={async () => {
+          try {
+            await clearRemoteProducts().unwrap();
+          } catch {
+            // Offline fallback still clears local store
+          }
+          dispatch(clearAllProducts());
+          setConfirmClear(false);
+          dispatch(showToast({ message: 'All products cleared' }));
+        }}
+        title="Clear Entire Product Catalog?"
+        description={`This permanently deletes all ${products.length} ceramic products and uploaded media from the studio catalog.`}
+        confirmLabel="Confirm Clear All"
+      />
 
       <div className="rounded-2xl border border-slate-rim bg-porcelain p-4 sm:p-5">
         <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">

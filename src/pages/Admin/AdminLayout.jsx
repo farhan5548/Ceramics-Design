@@ -28,8 +28,8 @@ export default function AdminLayout() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-porcelain-light text-cobalt-ink">
-      <header className="border-b border-slate-rim bg-mist-wall text-cobalt-ink">
+    <div className="min-h-screen overflow-x-clip bg-porcelain-light text-cobalt-ink">
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-slate-rim bg-mist-wall/95 text-cobalt-ink shadow-sm backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <button
@@ -118,31 +118,33 @@ export default function AdminLayout() {
         )}
       </header>
 
-      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-12 lg:px-8">
-        <aside className="hidden min-w-0 lg:col-span-3 lg:block">
-          <nav className="flex flex-col gap-2 rounded-2xl border border-slate-rim bg-porcelain p-3 lg:sticky lg:top-6">
-            {ADMIN_NAV.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/admin/products'}
-                className={({ isActive }) =>
-                  `rounded-xl px-4 py-2.5 text-sm font-medium transition ${
-                    isActive
-                      ? 'bg-azure-glaze text-white'
-                      : 'text-cobalt-ink-soft hover:bg-porcelain-light'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
-        </aside>
+      <div className="pt-[65px]">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-12 lg:px-8">
+          <aside className="hidden min-w-0 lg:sticky lg:top-[92px] lg:col-span-3 lg:block lg:self-start">
+            <nav className="flex max-h-[calc(100vh-112px)] flex-col gap-2 overflow-y-auto rounded-2xl border border-slate-rim bg-porcelain p-3 shadow-sm">
+              {ADMIN_NAV.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/admin/products'}
+                  className={({ isActive }) =>
+                    `rounded-xl px-4 py-2.5 text-sm font-medium transition ${
+                      isActive
+                        ? 'bg-azure-glaze text-white shadow-sm'
+                        : 'text-cobalt-ink-soft hover:bg-porcelain-light hover:text-azure-glaze'
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
+          </aside>
 
-        <main className="min-w-0 lg:col-span-9">
-          <Outlet />
-        </main>
+          <main className="min-w-0 lg:col-span-9">
+            <Outlet />
+          </main>
+        </div>
       </div>
     </div>
   );

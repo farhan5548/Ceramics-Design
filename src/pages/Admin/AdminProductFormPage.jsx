@@ -1,6 +1,7 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import Scene3DLoader from '../../components/common/Scene3DLoader';
 import {
   addProduct,
   clearProductStorageError,
@@ -8,6 +9,7 @@ import {
 } from '../../features/products/productsSlice';
 import { showToast } from '../../features/ui/uiSlice';
 import { useCreateProductMutation, useUpdateProductMutation } from '../../services/api';
+import { loadFromStorage, saveToStorage, STORAGE_KEYS } from '../../utils/localStorage';
 import { compressImageToDataUrl, read3dModelToDataUrl } from '../../utils/mediaUpload';
 import {
   buildProductMediaPayload,
@@ -17,6 +19,8 @@ import {
 } from '../../utils/productMedia';
 
 const CeramicScene3D = lazy(() => import('../../components/common/CeramicScene3D'));
+
+const DEFAULT_CATEGORIES = ['Vases & Vessels', 'Tableware', 'Tea & Coffee', 'Planters'];
 
 const INITIAL_FORM = {
   name: '',
@@ -41,6 +45,31 @@ function ProductFormContent({ id, existing }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const storageError = useSelector((state) => state.products.storageError);
+  const products = useSelector((state) => state.products.items);
+
+  const [savedCategories, setSavedCategories] = useState(() => {
+    const stored = loadFromStorage(STORAGE_KEYS.CUSTOM_CATEGORIES, []);
+    return Array.isArray(stored) ? stored : [];
+  });
+  const [hiddenCategories, setHiddenCategories] = useState(() => {
+    const stored = loadFromStorage(STORAGE_KEYS.HIDDEN_CATEGORIES, []);
+    return Array.isArray(stored) ? stored : [];
+  });
+
+  const categoryOptions = useMemo(() => {
+    const hiddenSet = new Set(hiddenCategories.map((c) => String(c || '').trim().toLowerCase()));
+    const map = new Map();
+    [...DEFAULT_CATEGORIES, ...savedCategories, ...products.map((p) => p.category)].forEach(
+      (raw) => {
+        const clean = String(raw || '').trim();
+        if (!clean) return;
+        const key = clean.toLowerCase();
+        if (hiddenSet.has(key)) return;
+        if (!map.has(key)) map.set(key, clean);
+      }
+    );
+    return Array.from(map.values());
+  }, [savedCategories, hiddenCategories, products]);
 
   const [createRemoteProduct] = useCreateProductMutation();
   const [updateRemoteProduct] = useUpdateProductMutation();
@@ -58,6 +87,18 @@ function ProductFormContent({ id, existing }) {
   const [mediaUrlInput, setMediaUrlInput] = useState('');
   const [uploadingMedia, setUploadingMedia] = useState(false);
   const [isDraggingMedia, setIsDraggingMedia] = useState(false);
+  const [categoryMenuOpen, setCategoryMenuOpen] = useState(false);
+  const categoryBoxRef = useRef(null);
+
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (categoryBoxRef.current && !categoryBoxRef.current.contains(event.target)) {
+        setCategoryMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, []);
 
   if (isEditing && !existing) {
     return (
@@ -214,6 +255,20 @@ function ProductFormContent({ id, existing }) {
     const normalizedPrice =
       rawPrice !== null && !Number.isNaN(rawPrice) && rawPrice > 0 ? rawPrice : null;
 
+    const cleanCategory = (form.category || '').trim() || 'Vases & Vessels';
+    const cleanCategoryKey = cleanCategory.toLowerCase();
+    if (hiddenCategories.includes(cleanCategoryKey)) {
+      const nextHidden = hiddenCategories.filter((c) => c !== cleanCategoryKey);
+      setHiddenCategories(nextHidden);
+      saveToStorage(STORAGE_KEYS.HIDDEN_CATEGORIES, nextHidden);
+    }
+    const existsInBar = categoryOptions.some((c) => c.toLowerCase() === cleanCategoryKey);
+    if (!existsInBar) {
+      const nextSaved = [...savedCategories, cleanCategory];
+      setSavedCategories(nextSaved);
+      saveToStorage(STORAGE_KEYS.CUSTOM_CATEGORIES, nextSaved);
+    }
+
     const mediaPayload = buildProductMediaPayload(form.media);
     const restForm = { ...form };
     delete restForm.featured;
@@ -222,6 +277,7 @@ function ProductFormContent({ id, existing }) {
       ...restForm,
       ...mediaPayload,
       name: (form.name || '').trim(),
+      category: cleanCategory,
       price: normalizedPrice,
     };
 
@@ -250,6 +306,31 @@ function ProductFormContent({ id, existing }) {
     navigate('/admin/products');
   };
 
+  const handleRemoveCategory = (cat, e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const targetKey = String(cat || '').trim().toLowerCase();
+    if (!targetKey) return;
+
+    const nextSaved = savedCategories.filter(
+      (item) => String(item || '').trim().toLowerCase() !== targetKey
+    );
+    setSavedCategories(nextSaved);
+    saveToStorage(STORAGE_KEYS.CUSTOM_CATEGORIES, nextSaved);
+
+    if (!hiddenCategories.includes(targetKey)) {
+      const nextHidden = [...hiddenCategories, targetKey];
+      setHiddenCategories(nextHidden);
+      saveToStorage(STORAGE_KEYS.HIDDEN_CATEGORIES, nextHidden);
+    }
+
+    if ((form.category || '').trim().toLowerCase() === targetKey) {
+      setForm((prev) => ({ ...prev, category: '' }));
+    }
+
+    dispatch(showToast({ message: `Removed "${cat}" from category list` }));
+  };
+
   const first3dItem = form.media.find((m) => m.type === 'glb' || m.type === 'image3d');
   const remainingSlots = Math.max(0, MAX_PRODUCT_MEDIA - form.media.length);
 
@@ -262,21 +343,13 @@ function ProductFormContent({ id, existing }) {
       )}
 
       <div className="rounded-2xl border border-slate-rim bg-porcelain p-4 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-rim pb-4">
-          <div>
-            <h1 className="font-serif text-2xl font-bold text-cobalt-ink sm:text-3xl">
-              {isEditing ? `Edit ${existing.name}` : 'Add New Ceramic Product'}
-            </h1>
-            <p className="mt-1 text-xs text-cobalt-ink-muted sm:text-sm">
-              Add product details and up to {MAX_PRODUCT_MEDIA} media items (images and .glb / .gltf models combined).
-            </p>
-          </div>
-          <Link
-            to="/admin/products"
-            className="rounded-full border border-slate-rim bg-porcelain-light px-4 py-2 text-xs font-semibold text-cobalt-ink hover:border-azure-glaze"
-          >
-            Cancel
-          </Link>
+        <div className="border-b border-slate-rim pb-4">
+          <h1 className="font-serif text-2xl font-bold text-cobalt-ink sm:text-3xl">
+            {isEditing ? `Edit ${existing.name}` : 'Add New Ceramic Product'}
+          </h1>
+          <p className="mt-1 text-xs text-cobalt-ink-muted sm:text-sm">
+            Add product details and up to {MAX_PRODUCT_MEDIA} media items (images and .glb / .gltf models combined).
+          </p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-6">
@@ -297,14 +370,95 @@ function ProductFormContent({ id, existing }) {
               />
             </div>
 
-            <div>
-              <label className="mb-1.5 block text-xs font-semibold text-cobalt-ink">Category</label>
-              <select value={form.category} onChange={handleField('category')} className="input-box">
-                <option value="Vases & Vessels">Vases &amp; Vessels</option>
-                <option value="Tableware">Tableware</option>
-                <option value="Tea & Coffee">Tea &amp; Coffee</option>
-                <option value="Planters">Planters</option>
-              </select>
+            <div ref={categoryBoxRef} className="relative">
+              <label className="mb-1.5 block text-xs font-semibold text-cobalt-ink">
+                Category *
+              </label>
+              <div className="relative">
+                <input
+                  type="text"
+                  required
+                  value={form.category}
+                  onFocus={() => setCategoryMenuOpen(true)}
+                  onChange={(e) => {
+                    handleField('category')(e);
+                    setCategoryMenuOpen(true);
+                  }}
+                  placeholder="Select or type category..."
+                  className="input-box pr-10"
+                  role="combobox"
+                  aria-expanded={categoryMenuOpen}
+                  aria-autocomplete="list"
+                />
+                <button
+                  type="button"
+                  onClick={() => setCategoryMenuOpen((prev) => !prev)}
+                  aria-label="Toggle category dropdown"
+                  className="absolute inset-y-0 right-0 flex items-center px-3 text-cobalt-ink-muted transition hover:text-azure-glaze"
+                >
+                  <svg
+                    className={`h-4 w-4 transition-transform duration-200 ${
+                      categoryMenuOpen ? 'rotate-180' : ''
+                    }`}
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+              </div>
+
+              {categoryMenuOpen && (
+                <div className="absolute left-0 right-0 top-full z-20 mt-1.5 max-h-56 overflow-y-auto rounded-xl border border-slate-rim bg-porcelain-light py-1 shadow-warm">
+                  {categoryOptions.length === 0 ? (
+                    <p className="px-4 py-2.5 text-xs text-cobalt-ink-muted">
+                      No saved categories. Type a new category above.
+                    </p>
+                  ) : (
+                    categoryOptions.map((cat) => {
+                      const isSelected =
+                        (form.category || '').trim().toLowerCase() === cat.toLowerCase();
+                      return (
+                        <div
+                          key={cat}
+                          className={`flex items-center justify-between transition ${
+                            isSelected ? 'bg-azure-glaze text-white' : 'text-cobalt-ink hover:bg-mist-wall'
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setForm((prev) => ({ ...prev, category: cat }));
+                              setCategoryMenuOpen(false);
+                            }}
+                            className={`flex flex-1 items-center justify-between px-4 py-2 text-left text-sm ${
+                              isSelected ? 'font-semibold text-white' : 'text-cobalt-ink'
+                            }`}
+                          >
+                            <span>{cat}</span>
+                            {isSelected && <span className="text-xs">✓</span>}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => handleRemoveCategory(cat, e)}
+                            title={`Remove ${cat}`}
+                            aria-label={`Remove ${cat} category`}
+                            className={`mr-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs transition ${
+                              isSelected
+                                ? 'text-white/85 hover:bg-white/20 hover:text-white'
+                                : 'text-cobalt-ink-muted hover:bg-red-100 hover:text-red-600'
+                            }`}
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+              )}
             </div>
 
             <div>
@@ -556,9 +710,10 @@ function ProductFormContent({ id, existing }) {
                 <div className="rounded-2xl border border-slate-rim bg-porcelain p-2">
                   <Suspense
                     fallback={
-                      <div className="flex h-[220px] w-full items-center justify-center rounded-2xl bg-porcelain-light text-xs text-cobalt-ink-muted">
-                        Loading 3D preview...
-                      </div>
+                      <Scene3DLoader
+                        className="h-[220px] w-full"
+                        label="Loading 3D preview..."
+                      />
                     }
                   >
                     <CeramicScene3D
@@ -588,9 +743,15 @@ function ProductFormContent({ id, existing }) {
             </label>
           </div>
 
-          <button type="submit" className="btn-primary w-full px-8 sm:w-auto">
-            {isEditing ? 'Save Changes' : 'Publish Product'}
-          </button>
+          <div className="flex flex-col-reverse gap-3 border-t border-slate-rim/60 pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <Link to="/admin/products" className="btn-secondary w-full text-center sm:w-auto">
+              Cancel
+            </Link>
+
+            <button type="submit" className="btn-primary w-full px-8 sm:w-auto">
+              {isEditing ? 'Save Changes' : 'Publish Product'}
+            </button>
+          </div>
         </form>
       </div>
     </div>

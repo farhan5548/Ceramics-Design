@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import Scene3DLoader from './Scene3DLoader';
 
 let sharedDracoLoader = null;
 const glbBufferCache = new Map();
@@ -293,19 +294,6 @@ function ParsedModelMesh({ scene, autoSpin = true, onMeasure }) {
   );
 }
 
-function LoadingFallbackMesh() {
-  const meshRef = useRef(null);
-  useFrame((_, delta) => {
-    if (meshRef.current) meshRef.current.rotation.y += delta * 1.4;
-  });
-  return (
-    <mesh ref={meshRef}>
-      <torusGeometry args={[0.45, 0.08, 16, 36]} />
-      <meshStandardMaterial color="#A8C2D6" wireframe />
-    </mesh>
-  );
-}
-
 /**
  * Interactive 3D perspective stage for uploaded showcase pictures.
  * Ensures the entire picture fits inside the frame cleanly with object-contain.
@@ -528,6 +516,16 @@ export default function CeramicScene3D({
   }
 
   const loadedScene = useUploadedGlb ? activeGlbMatch?.scene : null;
+  if (useUploadedGlb && !loadedScene) {
+    return (
+      <Scene3DLoader
+        compact={compact}
+        className={className}
+        label={productName ? `Loading ${productName} in 3D...` : 'Loading 3D ceramic...'}
+      />
+    );
+  }
+
   const cameraConfig =
     mode === 'trio'
       ? { position: [0, 1.15, 5.2], fov: 38 }
@@ -575,14 +573,10 @@ export default function CeramicScene3D({
               <CeramicVessel shape="bowl" color="#EBF2F7" scale={0.62} position={[-1.22, -0.72, 0.25]} />
               <CeramicVessel shape="teapot" color="#1C99ED" scale={0.64} position={[1.22, -0.72, 0.2]} />
             </Float>
-          ) : useUploadedGlb ? (
-            loadedScene ? (
-              <Float speed={1.1} rotationIntensity={0.08} floatIntensity={0.12}>
-                <ParsedModelMesh scene={loadedScene} onMeasure={setShadowY} />
-              </Float>
-            ) : (
-              <LoadingFallbackMesh />
-            )
+          ) : useUploadedGlb && loadedScene ? (
+            <Float speed={1.1} rotationIntensity={0.08} floatIntensity={0.12}>
+              <ParsedModelMesh scene={loadedScene} onMeasure={setShadowY} />
+            </Float>
           ) : (
             <Float speed={1.4} rotationIntensity={0.16} floatIntensity={0.22}>
               <CeramicVessel shape={shape} color={color} scale={1.0} position={[0, -0.75, 0]} />

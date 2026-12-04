@@ -4,7 +4,7 @@ import { Provider } from 'react-redux';
 import { BrowserRouter } from 'react-router-dom';
 import { store } from './app/store';
 import { hydrateMeetings } from './features/meetings/meetingsSlice';
-import { hydrateProducts } from './features/products/productsSlice';
+import { finishProductsHydration, hydrateProducts } from './features/products/productsSlice';
 import { hydrateSiteSettings } from './features/ui/uiSlice';
 import { idbGet, idbSet } from './utils/idbStore';
 import { STORAGE_KEYS } from './utils/localStorage';
@@ -88,6 +88,8 @@ async function hydrateInitialStores() {
     void idbSet(STORAGE_KEYS.PRODUCTS, finalProducts);
   } else if (Array.isArray(savedProducts)) {
     store.dispatch(hydrateProducts(savedProducts));
+  } else {
+    store.dispatch(finishProductsHydration());
   }
 
   if (finalSettings) {

@@ -7,7 +7,13 @@ export default function ProductCardSkeleton() {
       {/* Image / 3D Preview Placeholder */}
       <div className="relative aspect-[4/3] w-full bg-porcelain-light p-3">
         <div className="shimmer-porcelain h-full w-full rounded-xl" />
-        <div className="absolute right-3 top-3 h-8 w-8 rounded-full border border-slate-rim bg-porcelain-light/90" />
+        <div className="shimmer-porcelain absolute left-3 top-3 h-5 w-10 rounded-full border border-slate-rim/60" />
+        <div className="shimmer-porcelain absolute right-3 top-3 h-8 w-8 rounded-full border border-slate-rim/60" />
+        <div className="absolute bottom-2.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-slate-rim/50 bg-porcelain-light/90 px-2.5 py-1">
+          <span className="shimmer-porcelain h-1.5 w-4 rounded-full" />
+          <span className="shimmer-porcelain h-1.5 w-1.5 rounded-full" />
+          <span className="shimmer-porcelain h-1.5 w-1.5 rounded-full" />
+        </div>
       </div>
 
       {/* Metadata Placeholder */}

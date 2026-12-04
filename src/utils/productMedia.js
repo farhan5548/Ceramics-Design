@@ -6,20 +6,18 @@ export function isGlbModelUrl(url = '') {
 }
 
 /**
- * Returns an ordered, deduplicated list of product media items (max 10 total across
+ * Returns an ordered list of product media items (max 10 total across
  * images, .glb/.gltf 3D models, and 3D tilt images).
  */
 export function getProductMediaList(product) {
   if (!product || typeof product !== 'object') return [];
 
   if (Array.isArray(product.media) && product.media.length > 0) {
-    const seen = new Set();
     const list = [];
     for (let i = 0; i < product.media.length; i += 1) {
       const entry = product.media[i];
       const url = String(entry?.url || '').trim();
-      if (!url || seen.has(url)) continue;
-      seen.add(url);
+      if (!url) continue;
       const rawType = entry?.type;
       const type =
         rawType === 'glb' || rawType === 'image3d' || rawType === 'image'
@@ -38,26 +36,22 @@ export function getProductMediaList(product) {
   }
 
   const list = [];
-  const seen = new Set();
 
   if (Array.isArray(product.images)) {
     product.images.forEach((rawUrl, i) => {
       const url = String(rawUrl || '').trim();
-      if (!url || seen.has(url) || list.length >= MAX_PRODUCT_MEDIA) return;
-      seen.add(url);
+      if (!url || list.length >= MAX_PRODUCT_MEDIA) return;
       list.push({ id: `img-${i}`, type: 'image', url });
     });
   }
 
   const modelUrl = String(product.model3dUrl || '').trim();
-  if (modelUrl && !seen.has(modelUrl) && list.length < MAX_PRODUCT_MEDIA) {
-    seen.add(modelUrl);
+  if (modelUrl && list.length < MAX_PRODUCT_MEDIA) {
     list.push({ id: 'model-0', type: 'glb', url: modelUrl });
   }
 
   const img3dUrl = String(product.image3dUrl || '').trim();
-  if (img3dUrl && !seen.has(img3dUrl) && list.length < MAX_PRODUCT_MEDIA) {
-    seen.add(img3dUrl);
+  if (img3dUrl && list.length < MAX_PRODUCT_MEDIA) {
     list.push({ id: 'img3d-0', type: 'image3d', url: img3dUrl });
   }
 

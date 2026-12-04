@@ -2,9 +2,10 @@ export const STORAGE_KEYS = {
   PRODUCTS: 'products',
   FAVORITES: 'favorites',
   MEETINGS: 'meetings',
-  INQUIRIES: 'inquiries',
   ADMIN_PREFERENCES: 'adminPreferences',
   SITE_SETTINGS: 'siteSettings',
+  CUSTOM_CATEGORIES: 'customCategories',
+  HIDDEN_CATEGORIES: 'hiddenCategories',
 };
 
 /**

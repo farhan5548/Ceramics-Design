@@ -39,6 +39,7 @@ const productsSlice = createSlice({
     selectedCategory: 'All',
     searchQuery: '',
     storageError: null,
+    isHydrating: true,
   },
   reducers: {
     hydrateProducts(state, action) {
@@ -47,11 +48,16 @@ const productsSlice = createSlice({
         state.storageError = null;
         persistProducts(state.items);
       }
+      state.isHydrating = false;
+    },
+    finishProductsHydration(state) {
+      state.isHydrating = false;
     },
     setProducts(state, action) {
       state.items = Array.isArray(action.payload) ? action.payload : [];
       persistProducts(state.items);
       state.storageError = null;
+      state.isHydrating = false;
     },
     addProduct(state, action) {
       const incoming = action.payload;
@@ -126,6 +132,7 @@ const productsSlice = createSlice({
 
 export const {
   hydrateProducts,
+  finishProductsHydration,
   setProducts,
   addProduct,
   updateProduct,

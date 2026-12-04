@@ -1,6 +1,8 @@
 import { lazy, Suspense, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import Scene3DLoader from '../../components/common/Scene3DLoader';
+import ShimmerImage from '../../components/common/ShimmerImage';
 import ProductCard from '../../components/products/ProductCard';
 import { toggleFavorite } from '../../features/favorites/favoritesSlice';
 import { showToast } from '../../features/ui/uiSlice';
@@ -33,12 +35,35 @@ function ProductDetailsContent({ id }) {
   const dispatch = useDispatch();
 
   const products = useSelector((state) => state.products.items);
+  const isHydratingProducts = useSelector((state) => state.products.isHydrating);
   const favoriteIds = useSelector((state) => state.favorites.ids);
   const siteSettings = useSelector((state) => state.ui.siteSettings);
   const product = products.find((item) => item.id === id);
 
   const mediaList = getProductMediaList(product);
   const [selectedIdx, setSelectedIdx] = useState(0);
+
+  if (isHydratingProducts && !product) {
+    return (
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <Scene3DLoader className="aspect-[4/3] w-full rounded-3xl" label="Loading ceramic piece..." />
+          </div>
+          <div className="space-y-4 lg:col-span-5">
+            <div className="shimmer-porcelain h-6 w-28 rounded-full" />
+            <div className="shimmer-porcelain h-10 w-3/4 rounded-xl" />
+            <div className="shimmer-porcelain h-6 w-1/3 rounded-lg" />
+            <div className="space-y-2 pt-4">
+              <div className="shimmer-porcelain h-4 w-full rounded" />
+              <div className="shimmer-porcelain h-4 w-5/6 rounded" />
+              <div className="shimmer-porcelain h-4 w-2/3 rounded" />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (!product) {
     return (
@@ -136,9 +161,10 @@ function ProductDetailsContent({ id }) {
               <div className="rounded-3xl border border-slate-rim bg-porcelain p-2.5 sm:p-3">
                 <Suspense
                   fallback={
-                    <div className="flex h-[320px] w-full items-center justify-center rounded-2xl bg-porcelain-light text-xs text-cobalt-ink-muted sm:h-[440px]">
-                      Loading 3D studio view...
-                    </div>
+                    <Scene3DLoader
+                      className="h-[320px] w-full sm:h-[440px]"
+                      label={`Loading ${product.name} in 3D...`}
+                    />
                   }
                 >
                   <CeramicScene3D
@@ -155,10 +181,13 @@ function ProductDetailsContent({ id }) {
             ) : (
               <div className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-3xl border border-slate-rim bg-porcelain p-3 shadow-warm">
                 {activeMedia?.url ? (
-                  <img
+                  <ShimmerImage
                     src={activeMedia.url}
                     alt={`${product.name} view ${safeIdx + 1}`}
+                    loading="eager"
                     decoding="async"
+                    wrapperClassName="relative h-full w-full overflow-hidden rounded-2xl"
+                    shimmerClassName="rounded-2xl"
                     className="h-full w-full rounded-2xl object-contain"
                   />
                 ) : (
@@ -193,11 +222,12 @@ function ProductDetailsContent({ id }) {
                       </div>
                     ) : (
                       <>
-                        <img
+                        <ShimmerImage
                           src={item.url}
                           alt={`${product.name} thumbnail ${idx + 1}`}
                           loading="lazy"
                           decoding="async"
+                          wrapperClassName="relative h-full w-full overflow-hidden rounded-xl"
                           className="h-full w-full rounded-xl object-contain"
                         />
                         {item.type === 'image3d' && (
@@ -269,7 +299,7 @@ function ProductDetailsContent({ id }) {
             <button
               type="button"
               onClick={() => navigate(`/book-meeting?product=${encodeURIComponent(product.name)}`)}
-              className="flex-1 rounded-full bg-azure-glaze px-6 py-3.5 text-center text-sm font-semibold text-white shadow transition hover:bg-azure-glaze-hover"
+              className="btn-primary flex-1 py-3.5 text-center"
             >
               Book a Meeting
             </button>
@@ -277,7 +307,7 @@ function ProductDetailsContent({ id }) {
               href={whatsappInquiryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#15803D] px-6 py-3.5 text-center text-sm font-semibold text-porcelain-light shadow transition hover:bg-[#166534]"
+              className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#15803D] px-6 py-3.5 text-center text-sm font-semibold text-porcelain-light shadow transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#166534] hover:shadow-md active:translate-y-0 active:scale-[0.97]"
             >
               <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.609-.391.813-.391.203 0 .406 0 .594.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.469.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.141.484.219.563.344.078.125.078.734-.172 1.438z" />

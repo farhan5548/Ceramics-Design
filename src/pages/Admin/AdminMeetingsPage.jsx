@@ -12,14 +12,7 @@ import {
   useGetMeetingsQuery,
   useUpdateMeetingStatusMutation,
 } from '../../services/api';
-
-function formatTime12h(timeStr) {
-  if (!timeStr || !/^\d{2}:\d{2}$/.test(timeStr)) return timeStr || '';
-  const [hRaw, m] = timeStr.split(':').map(Number);
-  const period = hRaw >= 12 ? 'PM' : 'AM';
-  const h12 = hRaw % 12 || 12;
-  return `${h12}:${String(m).padStart(2, '0')} ${period}`;
-}
+import { formatTime12h } from '../../utils/time';
 
 const STATUS_OPTIONS = ['Pending', 'Confirmed', 'Completed', 'Cancelled'];
 const STATUS_FILTERS = ['All', ...STATUS_OPTIONS];

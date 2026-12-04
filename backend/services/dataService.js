@@ -200,16 +200,23 @@ export const dataService = {
     const s = getStore();
     const index = s.products.findIndex((item) => item.id === id);
     if (index === -1) return null;
+    const prevProduct = s.products[index];
+    const prevUrls = [
+      ...(Array.isArray(prevProduct.images) ? prevProduct.images : []),
+      ...(Array.isArray(prevProduct.media) ? prevProduct.media.map((m) => m?.url) : []),
+      prevProduct.model3dUrl,
+      prevProduct.image3dUrl,
+    ];
     const media = normalizeProductMedia(payload, id);
     const merged = {
-      ...s.products[index],
+      ...prevProduct,
       ...payload,
       ...media,
       id,
       price:
         payload.price !== undefined
           ? normalizePrice(payload.price)
-          : s.products[index].price,
+          : prevProduct.price,
     };
     delete merged.featured;
     const cleanModelUrl = (merged.model3dUrl || '').trim();
@@ -219,6 +226,7 @@ export const dataService = {
     merged.image3dUrl = cleanImage3dUrl;
     s.products[index] = merged;
     persistStore();
+    prevUrls.forEach((url) => removeUploadedFileIfUnused(url, s));
     return s.products[index];
   },
   deleteProduct: (id) => {
@@ -343,9 +351,18 @@ export const dataService = {
   getSettings: () => getStore().settings,
   updateSettings: (payload) => {
     const s = getStore();
+    const prevSettings = s.settings || {};
+    const prevUrls = [
+      prevSettings.ceoVideoUrl,
+      prevSettings.ceoPosterUrl,
+      ...(Array.isArray(prevSettings.heroSlides)
+        ? prevSettings.heroSlides.flatMap((slide) => [slide?.image, slide?.model3dUrl])
+        : []),
+    ];
     const normalized = normalizeSettingsMedia(payload);
-    s.settings = { ...s.settings, ...normalized };
+    s.settings = { ...prevSettings, ...normalized };
     persistStore();
+    prevUrls.forEach((url) => removeUploadedFileIfUnused(url, s));
     return s.settings;
   },
 };

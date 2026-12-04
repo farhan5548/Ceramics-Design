@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useSearchParams } from 'react-router-dom';
 import ProductCard from '../../components/products/ProductCard';
+import ProductCardSkeleton from '../../components/products/ProductCardSkeleton';
 import { setSearchQuery, setSelectedCategory } from '../../features/products/productsSlice';
 
 export default function ProductsPage() {
@@ -11,6 +12,7 @@ export default function ProductsPage() {
     searchParams.get('favorites') === '1' || searchParams.get('saved') === '1';
 
   const products = useSelector((state) => state.products.items);
+  const isHydratingProducts = useSelector((state) => state.products.isHydrating);
   const favoriteIds = useSelector((state) => state.favorites.ids);
   const selectedCategory = useSelector((state) => state.products.selectedCategory);
   const searchQuery = useSelector((state) => state.products.searchQuery);
@@ -98,7 +100,13 @@ export default function ProductsPage() {
         </div>
       </div>
 
-      {filteredProducts.length === 0 ? (
+      {isHydratingProducts ? (
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 6 }).map((_, idx) => (
+            <ProductCardSkeleton key={idx} />
+          ))}
+        </div>
+      ) : filteredProducts.length === 0 ? (
         <div className="my-14 rounded-3xl border border-dashed border-slate-rim bg-porcelain p-10 text-center">
           <p className="font-serif text-2xl text-cobalt-ink">
             {products.length === 0 ? 'No products uploaded yet' : 'No matching ceramic pieces found'}

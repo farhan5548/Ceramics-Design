@@ -8,6 +8,7 @@ import {
   useLazyTrackMeetingQuery,
   useSubmitMeetingMutation,
 } from '../../services/api';
+import { formatTime12h } from '../../utils/time';
 
 function getTodayLocalDateString() {
   const now = new Date();
@@ -22,14 +23,6 @@ function getCurrentLocalTimeString() {
   const hours = String(now.getHours()).padStart(2, '0');
   const minutes = String(now.getMinutes()).padStart(2, '0');
   return `${hours}:${minutes}`;
-}
-
-function formatTime12h(timeStr) {
-  if (!timeStr || !/^\d{2}:\d{2}$/.test(timeStr)) return timeStr || '';
-  const [hRaw, m] = timeStr.split(':').map(Number);
-  const period = hRaw >= 12 ? 'PM' : 'AM';
-  const h12 = hRaw % 12 || 12;
-  return `${h12}:${String(m).padStart(2, '0')} ${period}`;
 }
 
 function normalizePhone(phone) {
@@ -96,6 +89,7 @@ export default function BookMeetingPage() {
   const [confirmedRecord, setConfirmedRecord] = useState(null);
 
   const [trackInput, setTrackInput] = useState(initialTrackParam);
+  const [activeTab, setActiveTab] = useState(() => (initialTrackParam ? 'track' : 'book'));
   const [trackedResult, setTrackedResult] = useState(() => {
     const clean = initialTrackParam.trim().toUpperCase();
     if (!clean) return null;
@@ -367,235 +361,147 @@ export default function BookMeetingPage() {
         </p>
       </div>
 
-      {/* Track Your Meeting Card */}
-      <section className="mt-8 rounded-3xl border border-slate-rim bg-porcelain p-5 shadow-warm sm:p-6">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-azure-glaze">
-              Track Your Meeting
-            </p>
-            <h2 className="mt-0.5 font-serif text-xl font-semibold text-cobalt-ink sm:text-2xl">
-              Check Meeting Status by Tracking ID
-            </h2>
-          </div>
-
-          <form
-            onSubmit={handleTrackSubmit}
-            className="flex w-full flex-col gap-2 sm:flex-row md:w-auto md:min-w-[360px]"
+      {/* Centered Segmented Pill Toggle */}
+      <div className="mt-8 flex justify-center">
+        <div
+          role="tablist"
+          aria-label="Meeting options"
+          className="grid w-full max-w-md grid-cols-2 rounded-full border border-slate-rim bg-porcelain p-1.5 shadow-sm"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'book'}
+            onClick={() => setActiveTab('book')}
+            className={`rounded-full px-5 py-2.5 text-sm font-semibold transition ${
+              activeTab === 'book'
+                ? 'bg-azure-glaze text-white shadow-sm'
+                : 'bg-transparent text-cobalt-ink hover:bg-porcelain-light/60'
+            }`}
           >
-            <input
-              type="text"
-              value={trackInput}
-              onChange={(e) => {
-                setTrackInput(e.target.value);
-                setTrackError('');
-              }}
-              placeholder="Enter ID (e.g. MTG-7K3P9A)"
-              className="input-box flex-1 py-2.5 text-sm uppercase tracking-wider"
-            />
-            <button
-              type="submit"
-              disabled={isTracking}
-              className="shrink-0 rounded-full bg-azure-glaze px-6 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-azure-glaze-hover disabled:opacity-60"
-            >
-              {isTracking ? 'Checking...' : 'Track Meeting'}
-            </button>
-          </form>
+            Book a Meeting
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'track'}
+            onClick={() => setActiveTab('track')}
+            className={`rounded-full px-5 py-2.5 text-sm font-semibold transition ${
+              activeTab === 'track'
+                ? 'bg-azure-glaze text-white shadow-sm'
+                : 'bg-transparent text-cobalt-ink hover:bg-porcelain-light/60'
+            }`}
+          >
+            Track Meeting
+          </button>
         </div>
+      </div>
 
-        {trackError && (
-          <div className="mt-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700">
-            {trackError}
-          </div>
-        )}
+      {activeTab === 'book' ? (
+        <div key="tab-book" className="animate-tab-enter">
+          {confirmedRecord && (
+            <div className="mt-8 rounded-3xl border border-azure-glaze bg-porcelain p-6 text-cobalt-ink shadow-warm">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <p className="font-serif text-2xl font-semibold">Meeting Request Submitted</p>
+                  <p className="mt-1 text-sm text-cobalt-ink-soft">
+                    Thank you, <strong>{confirmedRecord.customerName}</strong>. Your consultation for{' '}
+                    <strong>
+                      {confirmedRecord.preferredDate}
+                      {confirmedRecord.preferredTime
+                        ? ` at ${formatTime12h(confirmedRecord.preferredTime)}`
+                        : ''}
+                    </strong>{' '}
+                    ({confirmedRecord.productInterest}) has been logged with status{' '}
+                    <strong>{confirmedRecord.status}</strong>.
+                  </p>
+                </div>
 
-        {liveTrackedResult && (
-          <div className="mt-5 rounded-2xl border border-slate-rim bg-porcelain-light p-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-rim/70 pb-4">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="rounded-full border border-slate-rim bg-porcelain px-3 py-1 font-mono text-xs font-bold tracking-wider text-cobalt-ink">
-                  {liveTrackedResult.trackingId || liveTrackedResult.id}
-                </span>
-                <span
-                  className={`rounded-full border px-3 py-1 text-xs font-semibold ${
-                    STATUS_BADGE_CLASSES[liveTrackedResult.status] ||
-                    'border-slate-rim bg-porcelain text-cobalt-ink'
-                  }`}
-                >
-                  {liveTrackedResult.status}
-                </span>
+                <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-rim bg-porcelain-light px-4 py-2.5">
+                  <div>
+                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-cobalt-ink-muted">
+                      Your Tracking ID
+                    </span>
+                    <span className="font-mono text-base font-bold tracking-wider text-azure-glaze">
+                      {confirmedRecord.trackingId || confirmedRecord.id}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleCopyTrackingId(confirmedRecord.trackingId || confirmedRecord.id)
+                    }
+                    className="rounded-full border border-slate-rim bg-porcelain px-3 py-1 text-xs font-semibold text-cobalt-ink hover:border-azure-glaze"
+                  >
+                    Copy ID
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const code = confirmedRecord.trackingId || confirmedRecord.id;
+                      setTrackInput(code);
+                      setActiveTab('track');
+                      handleTrackSubmit(null, code);
+                    }}
+                    className="rounded-full bg-azure-glaze px-3 py-1 text-xs font-semibold text-white hover:bg-azure-glaze-hover"
+                  >
+                    Track Status →
+                  </button>
+                </div>
               </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setTrackedResult(null);
-                  setTrackInput('');
-                  setTrackError('');
-                }}
-                className="text-xs font-medium text-cobalt-ink-muted hover:text-cobalt-ink"
-              >
-                Clear
-              </button>
-            </div>
-
-            {liveTrackedResult.status === 'Cancelled' ? (
-              <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700">
-                This meeting request was cancelled. You can submit a new booking below anytime.
-              </div>
-            ) : (
-              <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
-                {TRACK_STEPS.map((step, idx) => {
-                  const currentIdx = Math.max(0, TRACK_STEPS.indexOf(liveTrackedResult.status));
-                  const reached = idx <= currentIdx;
-                  return (
-                    <div
-                      key={step}
-                      className={`rounded-xl border px-3 py-2.5 text-center transition ${
-                        reached
-                          ? 'border-azure-glaze bg-porcelain text-cobalt-ink'
-                          : 'border-slate-rim/60 bg-porcelain-light text-cobalt-ink-muted opacity-70'
-                      }`}
-                    >
-                      <div
-                        className={`mx-auto mb-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ${
-                          reached
-                            ? 'bg-azure-glaze text-white'
-                            : 'border border-slate-rim bg-porcelain text-cobalt-ink-muted'
-                        }`}
-                      >
-                        {idx + 1}
-                      </div>
-                      <p className="text-[11px] font-semibold sm:text-xs">{step}</p>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-
-            <dl className="mt-4 grid gap-3 text-xs sm:grid-cols-2 md:grid-cols-4">
-              <div className="rounded-xl border border-slate-rim/60 bg-porcelain px-3 py-2.5">
-                <dt className="text-cobalt-ink-muted">Customer</dt>
-                <dd className="mt-0.5 font-semibold text-cobalt-ink">
-                  {liveTrackedResult.customerName}
-                </dd>
-              </div>
-              <div className="rounded-xl border border-slate-rim/60 bg-porcelain px-3 py-2.5">
-                <dt className="text-cobalt-ink-muted">Date &amp; Time</dt>
-                <dd className="mt-0.5 font-semibold text-cobalt-ink">
-                  {liveTrackedResult.preferredDate}
-                  {liveTrackedResult.preferredTime
-                    ? ` · ${formatTime12h(liveTrackedResult.preferredTime)}`
-                    : ''}
-                </dd>
-              </div>
-              <div className="rounded-xl border border-slate-rim/60 bg-porcelain px-3 py-2.5">
-                <dt className="text-cobalt-ink-muted">Interest</dt>
-                <dd className="mt-0.5 font-semibold text-cobalt-ink">
-                  {liveTrackedResult.productInterest || 'General Consultation'}
-                </dd>
-              </div>
-              <div className="rounded-xl border border-slate-rim/60 bg-porcelain px-3 py-2.5">
-                <dt className="text-cobalt-ink-muted">Contact</dt>
-                <dd className="mt-0.5 truncate font-semibold text-cobalt-ink">
-                  {liveTrackedResult.phone || liveTrackedResult.email}
-                </dd>
-              </div>
-            </dl>
-          </div>
-        )}
-      </section>
-
-      {confirmedRecord && (
-        <div className="mt-8 rounded-3xl border border-azure-glaze bg-porcelain p-6 text-cobalt-ink shadow-warm">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <p className="font-serif text-2xl font-semibold">Meeting Request Submitted</p>
-              <p className="mt-1 text-sm text-cobalt-ink-soft">
-                Thank you, <strong>{confirmedRecord.customerName}</strong>. Your consultation for{' '}
-                <strong>
-                  {confirmedRecord.preferredDate}
-                  {confirmedRecord.preferredTime
-                    ? ` at ${formatTime12h(confirmedRecord.preferredTime)}`
-                    : ''}
-                </strong>{' '}
-                ({confirmedRecord.productInterest}) has been logged with status{' '}
-                <strong>{confirmedRecord.status}</strong>.
+              <p className="mt-2 text-xs text-cobalt-ink-muted">
+                Save this Tracking ID to check your meeting status anytime under the Track Meeting tab.
               </p>
             </div>
+          )}
 
-            <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-rim bg-porcelain-light px-4 py-2.5">
-              <div>
-                <span className="block text-[10px] font-semibold uppercase tracking-wider text-cobalt-ink-muted">
-                  Your Tracking ID
-                </span>
-                <span className="font-mono text-base font-bold tracking-wider text-azure-glaze">
-                  {confirmedRecord.trackingId || confirmedRecord.id}
-                </span>
+          {displayConflict && (
+            <div
+              className={`mt-8 rounded-3xl border p-6 ${
+                conflictIsConfirmed
+                  ? 'border-emerald-300 bg-emerald-50 text-emerald-950'
+                  : 'border-amber-300 bg-amber-50 text-amber-950'
+              }`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="font-serif text-xl font-semibold">
+                  {conflictIsConfirmed
+                    ? 'Meeting is Already Confirmed with These Credentials'
+                    : 'Active Meeting Request Already Pending'}
+                </p>
+                {(displayConflict.trackingId || displayConflict.id) &&
+                  form.email.trim().toLowerCase() ===
+                    String(displayConflict.email || '').trim().toLowerCase() &&
+                  normalizePhone(form.phone) === normalizePhone(displayConflict.phone) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const code = displayConflict.trackingId || displayConflict.id;
+                        setTrackInput(code);
+                        setActiveTab('track');
+                        handleTrackSubmit(null, code);
+                      }}
+                      className="rounded-full border border-current/25 bg-porcelain-light px-3.5 py-1 text-xs font-semibold text-cobalt-ink hover:border-azure-glaze"
+                    >
+                      Track ID: {displayConflict.trackingId || displayConflict.id}
+                    </button>
+                  )}
               </div>
-              <button
-                type="button"
-                onClick={() =>
-                  handleCopyTrackingId(confirmedRecord.trackingId || confirmedRecord.id)
-                }
-                className="rounded-full border border-slate-rim bg-porcelain px-3 py-1 text-xs font-semibold text-cobalt-ink hover:border-azure-glaze"
-              >
-                Copy ID
-              </button>
+              <p className="mt-1 text-sm">
+                {conflictIsConfirmed
+                  ? `Your meeting is already confirmed for ${displayConflict.preferredDate}${
+                      displayConflict.preferredTime
+                        ? ` at ${formatTime12h(displayConflict.preferredTime)}`
+                        : ''
+                    }. You can book a new meeting once this session is completed or cancelled.`
+                  : `A meeting request is already pending for ${displayConflict.preferredDate}${
+                      displayConflict.preferredTime
+                        ? ` at ${formatTime12h(displayConflict.preferredTime)}`
+                        : ''
+                    }. Please wait until it is completed or cancelled before sending another request.`}
+              </p>
             </div>
-          </div>
-          <p className="mt-2 text-xs text-cobalt-ink-muted">
-            Save this Tracking ID to check your meeting status anytime on this page.
-          </p>
-        </div>
-      )}
-
-      {displayConflict && (
-        <div
-          className={`mt-8 rounded-3xl border p-6 ${
-            conflictIsConfirmed
-              ? 'border-emerald-300 bg-emerald-50 text-emerald-950'
-              : 'border-amber-300 bg-amber-50 text-amber-950'
-          }`}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="font-serif text-xl font-semibold">
-              {conflictIsConfirmed
-                ? 'Meeting is Already Confirmed with These Credentials'
-                : 'Active Meeting Request Already Pending'}
-            </p>
-            {(displayConflict.trackingId || displayConflict.id) &&
-              form.email.trim().toLowerCase() ===
-                String(displayConflict.email || '').trim().toLowerCase() &&
-              normalizePhone(form.phone) === normalizePhone(displayConflict.phone) && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    const code = displayConflict.trackingId || displayConflict.id;
-                    setTrackInput(code);
-                    handleTrackSubmit(null, code);
-                  }}
-                  className="rounded-full border border-current/25 bg-porcelain-light px-3.5 py-1 text-xs font-semibold text-cobalt-ink hover:border-azure-glaze"
-                >
-                  Track ID: {displayConflict.trackingId || displayConflict.id}
-                </button>
-              )}
-          </div>
-          <p className="mt-1 text-sm">
-            {conflictIsConfirmed
-              ? `Your meeting is already confirmed for ${displayConflict.preferredDate}${
-                  displayConflict.preferredTime
-                    ? ` at ${formatTime12h(displayConflict.preferredTime)}`
-                    : ''
-                }. You can book a new meeting once this session is completed or cancelled.`
-              : `A meeting request is already pending for ${displayConflict.preferredDate}${
-                  displayConflict.preferredTime
-                    ? ` at ${formatTime12h(displayConflict.preferredTime)}`
-                    : ''
-                }. Please wait until it is completed or cancelled before sending another request.`}
-          </p>
-        </div>
-      )}
+          )}
 
       <form onSubmit={handleSubmit} className="panel-card mt-10 space-y-5 sm:p-10">
         <div className="grid gap-5 sm:grid-cols-2">
@@ -748,6 +654,149 @@ export default function BookMeetingPage() {
           </button>
         </div>
       </form>
+        </div>
+      ) : (
+        <section
+          key="tab-track"
+          className="animate-tab-enter mx-auto mt-8 max-w-2xl rounded-3xl border border-slate-rim bg-porcelain p-6 shadow-warm sm:p-10"
+        >
+          <div className="text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-azure-glaze">
+              Track Your Meeting
+            </p>
+            <h2 className="mt-1.5 font-serif text-2xl font-bold text-cobalt-ink sm:text-3xl">
+              Check Meeting Status by Tracking ID
+            </h2>
+            <p className="mt-2 text-sm text-cobalt-ink/75">
+              Enter your unique tracking code to view confirmation progress and scheduled studio details.
+            </p>
+          </div>
+
+          <form
+            onSubmit={handleTrackSubmit}
+            className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center"
+          >
+            <input
+              type="text"
+              value={trackInput}
+              onChange={(e) => {
+                setTrackInput(e.target.value);
+                setTrackError('');
+              }}
+              placeholder="e.g. MTG-7K3P9"
+              className="input-box w-full flex-1 px-5 py-3 text-sm uppercase tracking-wider"
+              aria-label="Tracking ID"
+            />
+            <button
+              type="submit"
+              disabled={isTracking}
+              className="inline-flex shrink-0 items-center justify-center rounded-full bg-azure-glaze px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-azure-glaze-hover disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {isTracking ? 'Checking...' : 'Track Meeting'}
+            </button>
+          </form>
+
+          {trackError ? (
+            <p className="mt-3 text-center text-xs font-medium text-red-600">{trackError}</p>
+          ) : null}
+
+          {liveTrackedResult ? (
+            <div className="mt-6 rounded-2xl border border-slate-rim bg-porcelain-light p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-azure-glaze">
+                    Tracking ID: {liveTrackedResult.trackingId || liveTrackedResult.id}
+                  </p>
+                  <p className="mt-1 font-serif text-lg font-bold text-cobalt-ink">
+                    {liveTrackedResult.customerName} — {liveTrackedResult.productInterest}
+                  </p>
+                </div>
+                <span
+                  className={`rounded-full border px-3 py-1 text-xs font-semibold ${
+                    STATUS_BADGE_CLASSES[liveTrackedResult.status] ||
+                    'bg-mist-wall text-cobalt-ink border-slate-rim'
+                  }`}
+                >
+                  {liveTrackedResult.status}
+                </span>
+              </div>
+
+              {liveTrackedResult.status !== 'Cancelled' ? (
+                <div className="mt-4 grid grid-cols-3 gap-2">
+                  {TRACK_STEPS.map((step, index) => {
+                    const currentIdx = TRACK_STEPS.indexOf(liveTrackedResult.status);
+                    const reached = currentIdx >= index;
+                    return (
+                      <div key={step} className="flex flex-col gap-1.5">
+                        <div
+                          className={`h-2 rounded-full transition-colors ${
+                            reached ? 'bg-azure-glaze' : 'bg-mist-wall'
+                          }`}
+                        />
+                        <span
+                          className={`text-xs font-medium ${
+                            reached ? 'text-cobalt-ink' : 'text-cobalt-ink/50'
+                          }`}
+                        >
+                          {step}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <p className="mt-3 text-xs font-medium text-red-700">
+                  This meeting request was cancelled. You may submit a new consultation request at any time.
+                </p>
+              )}
+
+              <div className="mt-4 grid gap-3 border-t border-slate-rim/60 pt-4 text-xs text-cobalt-ink/80 sm:grid-cols-2">
+                <div>
+                  <span className="font-semibold text-cobalt-ink">Preferred Date &amp; Time:</span>{' '}
+                  {liveTrackedResult.preferredDate} at {formatTime12h(liveTrackedResult.preferredTime)}
+                </div>
+                <div>
+                  <span className="font-semibold text-cobalt-ink">Assigned Studio Rep:</span>{' '}
+                  {liveTrackedResult.assignedRep || 'Pending Assignment'}
+                </div>
+                {liveTrackedResult.meetingLink ? (
+                  <div className="sm:col-span-2">
+                    <span className="font-semibold text-cobalt-ink">Virtual Meeting Link:</span>{' '}
+                    <a
+                      href={liveTrackedResult.meetingLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-semibold text-azure-glaze underline"
+                    >
+                      {liveTrackedResult.meetingLink}
+                    </a>
+                  </div>
+                ) : null}
+                {liveTrackedResult.studioNotes ? (
+                  <div className="sm:col-span-2">
+                    <span className="font-semibold text-cobalt-ink">Studio Notes:</span>{' '}
+                    {liveTrackedResult.studioNotes}
+                  </div>
+                ) : null}
+              </div>
+
+              <div className="mt-4 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTrackedResult(null);
+                    setTrackInput('');
+                    setTrackError('');
+                  }}
+                  className="text-xs font-semibold text-cobalt-ink/60 hover:text-cobalt-ink"
+                >
+                  Clear Status
+                </button>
+              </div>
+            </div>
+          ) : null}
+        </section>
+      )}
     </div>
   );
 }

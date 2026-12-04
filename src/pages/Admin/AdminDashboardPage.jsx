@@ -2,6 +2,7 @@ import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { formatPKR, hasProductPrice } from '../../utils/currency';
 import { getProductMediaList } from '../../utils/productMedia';
+import { formatTime12h } from '../../utils/time';
 
 export default function AdminDashboardPage() {
   const products = useSelector((state) => state.products.items);
@@ -101,7 +102,7 @@ export default function AdminDashboardPage() {
                   <p className="truncate font-semibold text-cobalt-ink">{mtg.customerName}</p>
                   <p className="truncate text-xs text-cobalt-ink-muted">
                     {mtg.preferredDate}
-                    {mtg.preferredTime ? ` (${mtg.preferredTime})` : ''} · {mtg.productInterest}
+                    {mtg.preferredTime ? ` (${formatTime12h(mtg.preferredTime)})` : ''} · {mtg.productInterest}
                   </p>
                 </div>
                 <span className="shrink-0 rounded-full border border-slate-rim bg-porcelain px-2.5 py-1 text-[11px] font-semibold text-cobalt-ink sm:px-3 sm:text-xs">

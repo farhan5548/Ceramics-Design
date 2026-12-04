@@ -1,6 +1,120 @@
 {
   "products": [
     {
+      "name": "Azure Rim Artisanal Espresso Cup & Saucer",
+      "category": "Mugs & Cups",
+      "price": null,
+      "sku": "SC-MC-104",
+      "dimensions": "6.5 cm H × 7 cm Ø (110 ml)",
+      "material": "High-Fire Stoneware",
+      "glaze": "Speckled Stoneware with Sky Azure Interior Glaze",
+      "inStock": true,
+      "description": "Tactile, wheel-thrown espresso cup featuring a raw speckled clay exterior and a luminous sky-blue glazed interior paired with a matching raised-rim saucer. Holds heat evenly for morning espresso rituals.",
+      "details": "Fired at 1240°C using 100% lead-free, food-safe glazes. Microwave and top-rack dishwasher safe.",
+      "media": [
+        {
+          "id": "img-mx8u54c6-53j6",
+          "type": "image",
+          "url": "/uploads/images/img-4-1-mx8u54c4-95fm.webp"
+        },
+        {
+          "id": "img-mx8u54hr-15wm",
+          "type": "image",
+          "url": "/uploads/images/img-4-2-mx8u54he-1kto.webp"
+        },
+        {
+          "id": "img-mx8u54mh-6f3s",
+          "type": "image",
+          "url": "/uploads/images/img-4-3-mx8u54mg-48lf.webp"
+        }
+      ],
+      "images": [
+        "/uploads/images/img-4-1-mx8u54c4-95fm.webp",
+        "/uploads/images/img-4-2-mx8u54he-1kto.webp",
+        "/uploads/images/img-4-3-mx8u54mg-48lf.webp"
+      ],
+      "model3dUrl": "",
+      "image3dUrl": "",
+      "model3dType": "none",
+      "id": "azure-rim-artisanal-espresso-cup-saucer-mx8u56tt"
+    },
+    {
+      "name": "Mist Wall Fluted Bud Vase",
+      "category": "Vases & Vessels",
+      "price": null,
+      "sku": "SC-VV-103",
+      "dimensions": "15 cm H × 8.5 cm Ø",
+      "material": "High-Fire Stoneware",
+      "glaze": "Buff Stoneware with Soft Mist-Blue Satin Glaze",
+      "inStock": true,
+      "description": "Delicate vertically fluted bud vase finished in a calming pale mist-blue glaze that highlights every carved ridge. Designed for single-stem dried lavender, eucalyptus, or minimalist desk styling.",
+      "details": "Kiln-fired at 1220°C with an interior waterproof seal. Hand wash with warm mild soapy water.",
+      "media": [
+        {
+          "id": "img-mx8tfw2w-jd7a",
+          "type": "image",
+          "url": "/uploads/images/img-3-2-mx8tfw2v-0reb.webp"
+        },
+        {
+          "id": "img-mx8tfw6e-yj4s",
+          "type": "image",
+          "url": "/uploads/images/img-3-3-mx8tfw6d-970a.webp"
+        },
+        {
+          "id": "img-mx8tgodr-t4zy",
+          "type": "image",
+          "url": "/uploads/images/img-3-2-mx8tfw2v-0reb-mx8tgodp-va46.webp"
+        }
+      ],
+      "images": [
+        "/uploads/images/img-3-2-mx8tfw2v-0reb.webp",
+        "/uploads/images/img-3-3-mx8tfw6d-970a.webp",
+        "/uploads/images/img-3-2-mx8tfw2v-0reb-mx8tgodp-va46.webp"
+      ],
+      "model3dUrl": "",
+      "image3dUrl": "",
+      "model3dType": "none",
+      "id": "mist-wall-fluted-bud-vase-mx8th06t"
+    },
+    {
+      "name": "Cobalt Ink Geometric Amphora Vase",
+      "category": "Vases & Vessels",
+      "price": null,
+      "sku": "SC-VV-102",
+      "dimensions": "26 cm H × 16 cm Ø",
+      "material": "High-Fire Stoneware",
+      "glaze": "Fine Porcelaneous Stoneware with Matte Cobalt & Satin White Glaze",
+      "inStock": true,
+      "description": "Inspired by classic Multani kashi brushwork, this sculptural vase pairs hand-carved geometric cobalt ink motifs over a smooth satin porcelain body. Makes a striking centerpiece on console tables or open shelving.",
+      "details": "Reduction-fired at 1250°C with a fully glazed watertight interior. Wipe exterior with a soft damp cloth; avoid abrasive scrubbers on matte detailing.",
+      "media": [
+        {
+          "id": "img-mx8taptm-nmsp",
+          "type": "image",
+          "url": "/uploads/images/img-2-2-mx8taptj-9lvc.webp"
+        },
+        {
+          "id": "img-mx8taq2r-6bt3",
+          "type": "image",
+          "url": "/uploads/images/img-2-1-mx8taq2p-rm8v.webp"
+        },
+        {
+          "id": "img-mx8tbva4-4hhw",
+          "type": "image",
+          "url": "/uploads/images/img-2-3-mx8tapxx-8pa3-mx8tbva1-acb1.webp"
+        }
+      ],
+      "images": [
+        "/uploads/images/img-2-2-mx8taptj-9lvc.webp",
+        "/uploads/images/img-2-1-mx8taq2p-rm8v.webp",
+        "/uploads/images/img-2-3-mx8tapxx-8pa3-mx8tbva1-acb1.webp"
+      ],
+      "model3dUrl": "",
+      "image3dUrl": "",
+      "model3dType": "none",
+      "id": "cobalt-ink-geometric-amphora-vase-mx8tayxr"
+    },
+    {
       "name": "Solstice Azure Pitcher",
       "category": "Vases & Vessels",
       "price": null,
@@ -8,25 +122,33 @@
       "dimensions": "22 cm H × 14 cm Ø",
       "material": "High-Fire Stoneware",
       "glaze": "White Porcelain Clay with Glossy Azure Glaze",
-      "model3dUrl": "/uploads/models/soviet_mug-mx8ono41-2vpm.glb",
+      "model3dUrl": "",
       "image3dUrl": "",
-      "featured": true,
       "inStock": true,
       "description": "Hand-thrown porcelain pitcher dipped in our signature vibrant azure glaze with a raw stoneware base. Features a balanced ergonomic handle and precision pour spout, ideal for serving iced drinks or displaying fresh botanicals.",
       "details": "High-fired at 1240°C for complete vitrification and a watertight interior seal. Dishwasher and microwave safe; hand washing recommended to preserve glaze luster.",
-      "images": [],
-      "model3dType": "glb",
+      "images": [
+        "/uploads/images/img-1-1-mx8t6wej-2tmb.webp",
+        "/uploads/images/img-1-2-mx8t6wjs-mvnn.webp",
+        "/uploads/images/img-1-3-mx8t6wp2-iwpr.webp"
+      ],
+      "model3dType": "none",
       "id": "solstice-azure-pitcher-mx8o2p3z",
       "media": [
         {
-          "id": "glb-mx8ono47-feb6",
-          "type": "glb",
-          "url": "/uploads/models/soviet_mug-mx8ono41-2vpm.glb"
+          "id": "img-mx8t6wem-7xsc",
+          "type": "image",
+          "url": "/uploads/images/img-1-1-mx8t6wej-2tmb.webp"
         },
         {
-          "id": "glb-mx8ono5c-ntx7",
-          "type": "glb",
-          "url": "/uploads/models/spode_-_christmas_mug-mx8ono57-al9t.glb"
+          "id": "img-mx8t6wjv-1xj0",
+          "type": "image",
+          "url": "/uploads/images/img-1-2-mx8t6wjs-mvnn.webp"
+        },
+        {
+          "id": "img-mx8t6wp5-v646",
+          "type": "image",
+          "url": "/uploads/images/img-1-3-mx8t6wp2-iwpr.webp"
         }
       ]
     },
@@ -85,7 +207,7 @@
     "storyIntro": "Founded in 2014 in Lahore, Sunrise Ceramics began with two kick wheels, locally sourced Salt Range and Multan clay, and a belief that everyday vessels should hold warmth and permanence.",
     "storyExtended": "Every collection moves through seven pairs of hands—from raw clay wedging and wheel throwing to mineral glaze formulation and a 36-hour high-fire kiln cycle.",
     "email": "hello@mehmoodceramics.pk",
-    "phone": "+923477046025",
+    "phone": "03477046025",
     "whatsapp": "923477046025",
     "address": "G.T Road, Gujrat, Punjab, Pakistan",
     "hours": "Mon–Sat: 10:00 AM – 7:00 PM PKT",

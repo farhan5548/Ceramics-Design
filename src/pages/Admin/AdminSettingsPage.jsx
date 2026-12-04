@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import AdminPasswordModal from '../../components/common/AdminPasswordModal';
 import { DEFAULT_ADMIN_PREFERENCES, DEFAULT_SITE_SETTINGS } from '../../data/seedData';
 import { updateAdminPreferences } from '../../features/auth/authSlice';
 import { resetSiteSettings, showToast, updateSiteSettings } from '../../features/ui/uiSlice';
@@ -27,6 +28,7 @@ export default function AdminSettingsPage() {
   const [slideTitle, setSlideTitle] = useState('');
   const [slideUrlInput, setSlideUrlInput] = useState('');
   const [busyMedia, setBusyMedia] = useState(false);
+  const [resetModalOpen, setResetModalOpen] = useState(false);
 
   const MAX_HERO_SLIDES = 10;
 
@@ -181,7 +183,21 @@ export default function AdminSettingsPage() {
     dispatch(showToast({ message: 'Website settings and uploaded media saved!' }));
   };
 
-  const handleReset = async () => {
+  const handleDiscardChanges = () => {
+    setForm({
+      ...DEFAULT_SITE_SETTINGS,
+      ...siteSettings,
+      heroSlides: Array.isArray(siteSettings.heroSlides) ? siteSettings.heroSlides : [],
+    });
+    setPrefs({ ...DEFAULT_ADMIN_PREFERENCES, ...adminPrefs });
+    setSlideTitle('');
+    setSlideUrlInput('');
+    dispatch(showToast({ message: 'Unsaved changes cleared' }));
+  };
+
+  const openResetModal = () => setResetModalOpen(true);
+
+  const performReset = async () => {
     setForm(DEFAULT_SITE_SETTINGS);
     setPrefs(DEFAULT_ADMIN_PREFERENCES);
     dispatch(resetSiteSettings());
@@ -191,10 +207,12 @@ export default function AdminSettingsPage() {
     } catch {
       // Ignore if backend is offline
     }
+    setResetModalOpen(false);
     dispatch(showToast({ message: 'Site settings reset to clean defaults' }));
   };
 
   return (
+    <>
     <form onSubmit={handleSave} className="space-y-6">
       {settingsError && (
         <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-xs font-medium text-red-700">
@@ -211,8 +229,8 @@ export default function AdminSettingsPage() {
         </div>
         <button
           type="button"
-          onClick={handleReset}
-          className="rounded-full border border-slate-rim bg-porcelain-light px-4 py-2 text-xs font-semibold text-cobalt-ink hover:border-azure-glaze"
+          onClick={openResetModal}
+          className="rounded-full border border-slate-rim bg-porcelain-light px-4 py-2 text-xs font-semibold text-cobalt-ink hover:border-azure-glaze hover:text-azure-glaze"
         >
           Reset Defaults
         </button>
@@ -591,9 +609,38 @@ export default function AdminSettingsPage() {
         </label>
       </div>
 
-      <button type="submit" className="btn-primary w-full px-8 sm:w-auto">
-        Save All Settings
-      </button>
+      <div className="flex flex-col-reverse gap-3 border-t border-slate-rim/60 pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <button
+            type="button"
+            onClick={handleDiscardChanges}
+            className="btn-secondary w-full sm:w-auto"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            onClick={openResetModal}
+            className="btn-secondary w-full sm:w-auto"
+          >
+            Reset Defaults
+          </button>
+        </div>
+
+        <button type="submit" className="btn-primary w-full px-8 sm:w-auto">
+          Save All Settings
+        </button>
+      </div>
     </form>
+
+    <AdminPasswordModal
+      isOpen={resetModalOpen}
+      onClose={() => setResetModalOpen(false)}
+      onVerified={performReset}
+      title="Reset All Website Settings?"
+      description="This clears your custom studio copy, CEO video, hero slides, and admin preferences back to studio defaults."
+      confirmLabel="Confirm Reset Defaults"
+    />
+    </>
   );
 }

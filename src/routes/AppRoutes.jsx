@@ -7,6 +7,7 @@ import ToastBanner from '../components/common/ToastBanner';
 import WhatsAppButton from '../components/common/WhatsAppButton';
 import Footer from '../components/footer/Footer';
 import Navbar from '../components/navbar/Navbar';
+import ProductCardSkeleton from '../components/products/ProductCardSkeleton';
 
 const HomePage = lazy(() => import('../pages/Home/HomePage'));
 
@@ -24,8 +25,18 @@ const AdminSettingsPage = lazy(() => import('../pages/Admin/AdminSettingsPage'))
 
 function RouteLoader() {
   return (
-    <div className="flex min-h-[45vh] items-center justify-center bg-porcelain-light px-4 text-sm text-cobalt-ink-muted">
-      Loading studio view...
+    <div aria-busy="true" aria-label="Loading studio view" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="space-y-3 border-b border-slate-rim pb-8">
+        <div className="shimmer-porcelain h-3 w-36 rounded-full" />
+        <div className="shimmer-porcelain h-10 w-72 max-w-full rounded-xl sm:w-96" />
+        <div className="shimmer-porcelain h-4 w-full max-w-xl rounded" />
+      </div>
+
+      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }).map((_, idx) => (
+          <ProductCardSkeleton key={idx} />
+        ))}
+      </div>
     </div>
   );
 }

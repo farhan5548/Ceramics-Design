@@ -19,7 +19,7 @@ export default function ToastBanner() {
   return (
     <div className="fixed left-1/2 top-20 z-50 -translate-x-1/2 px-4">
       <div
-        className={`flex items-center gap-3 rounded-full px-5 py-2.5 text-sm font-medium shadow-xl ${
+        className={`animate-toast-pop flex items-center gap-3 rounded-full px-5 py-2.5 text-sm font-medium shadow-xl ${
           isError ? 'bg-red-700 text-porcelain-light' : 'bg-cobalt-ink text-porcelain-light'
         }`}
       >

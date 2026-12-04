@@ -1,12 +1,16 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
+import Scene3DLoader from '../../components/common/Scene3DLoader';
+import ShimmerImage from '../../components/common/ShimmerImage';
 import ProductCard from '../../components/products/ProductCard';
+import ProductCardSkeleton from '../../components/products/ProductCardSkeleton';
 
 const CeramicScene3D = lazy(() => import('../../components/common/CeramicScene3D'));
 
 export default function HomePage() {
   const products = useSelector((state) => state.products.items);
+  const isHydratingProducts = useSelector((state) => state.products.isHydrating);
   const settings = useSelector((state) => state.ui.siteSettings);
 
   const displayProducts = products.slice(0, 4);
@@ -47,13 +51,13 @@ export default function HomePage() {
             <div className="mt-8 flex flex-wrap gap-3.5">
               <Link
                 to="/products"
-                className="rounded-full bg-azure-glaze px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-azure-glaze-hover"
+                className="btn-primary px-7 py-3.5"
               >
                 Explore Products
               </Link>
               <Link
                 to="/book-meeting"
-                className="rounded-full border border-slate-rim bg-porcelain px-7 py-3.5 text-sm font-semibold text-cobalt-ink transition hover:border-azure-glaze hover:bg-porcelain-light"
+                className="btn-secondary px-7 py-3.5"
               >
                 Book a Studio Meeting
               </Link>
@@ -94,9 +98,10 @@ export default function HomePage() {
                     return (
                       <Suspense
                         fallback={
-                          <div className="flex h-[300px] w-full items-center justify-center rounded-2xl bg-porcelain-light text-xs text-cobalt-ink-muted sm:h-[400px]">
-                            Loading 3D studio view...
-                          </div>
+                          <Scene3DLoader
+                            className="h-[300px] w-full sm:h-[400px]"
+                            label="Loading 3D ceramic..."
+                          />
                         }
                       >
                         <CeramicScene3D
@@ -163,9 +168,10 @@ export default function HomePage() {
               ) : (
                 <Suspense
                   fallback={
-                    <div className="flex h-[300px] w-full items-center justify-center rounded-2xl bg-porcelain-light text-xs text-cobalt-ink-muted sm:h-[400px]">
-                      Loading 3D studio view...
-                    </div>
+                    <Scene3DLoader
+                      className="h-[300px] w-full sm:h-[400px]"
+                      label="Loading 3D studio..."
+                    />
                   }
                 >
                   <CeramicScene3D mode="trio" className="h-[300px] w-full sm:h-[400px]" />
@@ -198,7 +204,13 @@ export default function HomePage() {
             )}
           </div>
 
-          {displayProducts.length === 0 ? (
+          {isHydratingProducts ? (
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {Array.from({ length: 4 }).map((_, idx) => (
+                <ProductCardSkeleton key={idx} />
+              ))}
+            </div>
+          ) : displayProducts.length === 0 ? (
             <div className="mt-8 rounded-3xl border border-dashed border-slate-rim bg-porcelain p-10 text-center">
               <p className="font-serif text-2xl font-semibold text-cobalt-ink">
                 No Products Uploaded Yet
@@ -223,9 +235,12 @@ export default function HomePage() {
         <div className="grid items-center gap-8 rounded-3xl border border-slate-rim bg-porcelain p-6 shadow-warm sm:p-10 lg:grid-cols-12 lg:gap-10">
           {settings.ceoPosterUrl && (
             <div className="flex aspect-[4/3] min-w-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-rim bg-porcelain-light p-2.5 lg:col-span-6">
-              <img
+              <ShimmerImage
                 src={settings.ceoPosterUrl}
                 alt={`${settings.ceoName} in the ${settings.companyName} studio`}
+                loading="lazy"
+                decoding="async"
+                wrapperClassName="relative h-full w-full overflow-hidden rounded-xl"
                 className="h-full w-full rounded-xl object-contain"
               />
             </div>
