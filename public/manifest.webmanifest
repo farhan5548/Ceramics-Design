@@ -1,0 +1,30 @@
+{
+  "name": "Sunrise Ceramics — Kiln & Clay",
+  "short_name": "Sunrise Ceramics",
+  "description": "Handcrafted stoneware, architectural vases, tableware, and studio consultations.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F7FAFC",
+  "theme_color": "#1C99ED",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "404x404",
+      "type": "image/png"
+    }
+  ]
+}

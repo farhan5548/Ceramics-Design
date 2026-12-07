@@ -1,0 +1,610 @@
+{
+  "products": [
+    {
+      "name": "Aegean Drip Glaze Self-Draining",
+      "category": "Tableware",
+      "price": null,
+      "sku": "SC-TL-103",
+      "dimensions": "22 cm H × 14 cm Ø",
+      "material": "High-Fire Stoneware",
+      "glaze": "Raw Buff Stoneware with Reactive Azure Drip Glaze",
+      "inStock": true,
+      "description": "Cylindrical indoor planter finished with a reactive sky-azure glaze that cascades organically down unglazed textured stoneware, complete with a matching drainage saucer. Ideal for pothos, snake plants, or herbs.",
+      "details": "High-fired at 1220°C for frost and moisture resistance. Includes integrated drainage hole and glazed waterproof drip tray.",
+      "media": [
+        {
+          "id": "img-mx8wscxs-bsi3",
+          "type": "image",
+          "url": "/uploads/images/img-13-1-mx8wscxq-al1f.webp"
+        },
+        {
+          "id": "img-mx8wsd3c-qe3h",
+          "type": "image",
+          "url": "/uploads/images/img-13-2-mx8wsd39-y3do.webp"
+        },
+        {
+          "id": "img-mx8wsd8g-cjbk",
+          "type": "image",
+          "url": "/uploads/images/img-13-3-mx8wsd8e-4oza.webp"
+        }
+      ],
+      "images": [
+        "/uploads/images/img-13-1-mx8wscxq-al1f.webp",
+        "/uploads/images/img-13-2-mx8wsd39-y3do.webp",
+        "/uploads/images/img-13-3-mx8wsd8e-4oza.webp"
+      ],
+      "model3dUrl": "",
+      "image3dUrl": "",
+      "model3dType": "none",
+      "id": "aegean-drip-glaze-self-draining-mx8wsfyu"
+    },
+    {
+      "name": "Kashi Blue Pierced Incense & Tea Light Lantern",
+      "category": "Planters",
+      "price": null,
+      "sku": "SC-PP-100",
+      "dimensions": "14 cm H × 11 cm Ø",
+      "material": "High-Fire Stoneware",
+      "glaze": "White Porcelain Clay with Matte Cobalt & Azure Glaze",
+      "inStock": true,
+      "description": "Hand-pierced porcelain luminary inspired by traditional geometric latticework. Casts warm, dappled light patterns across walls when lit with a standard tea light or incense cone.",
+      "details": "Fired at 1250°C for high heat resistance. Allow ceramic body to cool completely before handling or wiping soot with a damp cloth.",
+      "media": [
+        {
+          "id": "img-mx8wo58s-m0ct",
+          "type": "image",
+          "url": "/uploads/images/img-12-1-mx8wo58q-kr8b.webp"
+        },
+        {
+          "id": "img-mx8wo5ed-l6e8",
+          "type": "image",
+          "url": "/uploads/images/img-12-2-mx8wo5eb-b8g0.webp"
+        },
+        {
+          "id": "img-mx8wo5is-wa80",
+          "type": "image",
+          "url": "/uploads/images/img-12-3-mx8wo5iq-1ypt.webp"
+        }
+      ],
+      "images": [
+        "/uploads/images/img-12-1-mx8wo58q-kr8b.webp",
+        "/uploads/images/img-12-2-mx8wo5eb-b8g0.webp",
+        "/uploads/images/img-12-3-mx8wo5iq-1ypt.webp"
+      ],
+      "model3dUrl": "",
+      "image3dUrl": "",
+      "model3dType": "none",
+      "id": "kashi-blue-pierced-incense-tea-light-lantern-mx8wo6mx"
+    },
+    {
+      "name": "Cobalt Brushstroke",
+      "category": "Tableware",
+      "price": null,
+      "sku": "SC-TL-100",
+      "dimensions": "2.5 cm H × 26.5 cm Ø",
+      "material": "High-Fire Stoneware",
+      "glaze": "Fine White Stoneware with Hand-Painted Cobalt Underglaze",
+      "inStock": true,
+      "description": "Pair of low-profile coupe dinner plates adorned with spontaneous sweeping cobalt-ink brushstrokes beneath a clear glossy glaze. Stacks neatly and elevates both casual meals and formal table settings.",
+      "details": "Fired at 1240°C with scratch-resistant clear glaze. Oven safe up to 220°C, microwave safe, and dishwasher safe.",
+      "media": [
+        {
+          "id": "img-mx8wlik7-f62l",
+          "type": "image",
+          "url": "/uploads/images/img-11-1-mx8wlik5-ssvs.webp"
+        },
+        {
+          "id": "img-mx8wlipa-kzqh",
+          "type": "image",
+          "url": "/uploads/images/img-11-2-mx8wlip8-fiq2.webp"
+        },
+        {
+          "id": "img-mx8wlivb-hwvq",
+          "type": "image",
+          "url": "/uploads/images/img-11-3-mx8wliv9-oopq.webp"
+        }
+      ],
+      "images": [
+        "/uploads/images/img-11-1-mx8wlik5-ssvs.webp",
+        "/uploads/images/img-11-2-mx8wlip8-fiq2.webp",
+        "/uploads/images/img-11-3-mx8wliv9-oopq.webp"
+      ],
+      "model3dUrl": "",
+      "image3dUrl": "",
+      "model3dType": "none",
+      "id": "cobalt-brushstroke-mx8wmlun"
+    },
+    {
+      "name": "Slate Rim Speckled Ramen",
+      "category": "Tea & Coffee",
+      "price": null,
+      "sku": "SC-TC-109",
+      "dimensions": "22 cm H × 14 cm Ø",
+      "material": "High-Fire Stoneware",
+      "glaze": "Warm Satin Clay",
+      "inStock": true,
+      "description": "Deep, generous serving bowl crafted from speckled stoneware clay and coated in a silky off-white porcelain glaze with a contrasting slate-blue rim. Ideal for ramen, grain bowls, or family-style salads.",
+      "details": "Vitrified at 1240°C for high durability against cutlery marks. Dishwasher and microwave safe.",
+      "media": [
+        {
+          "id": "img-mx8wjofp-o22b",
+          "type": "image",
+          "url": "/uploads/images/img-10-1-mx8wjofm-5y6s.webp"
+        },
+        {
+          "id": "img-mx8wjomu-71i4",
+          "type": "image",
+          "url": "/uploads/images/img-10-2-mx8wjols-j30t.webp"
+        },
+        {
+          "id": "img-mx8wjotw-n2eo",
+          "type": "image",
+          "url": "/uploads/images/img-10-3-mx8wjosu-loug.webp"
+        }
+      ],
+      "images": [
+        "/uploads/images/img-10-1-mx8wjofm-5y6s.webp",
+        "/uploads/images/img-10-2-mx8wjols-j30t.webp",
+        "/uploads/images/img-10-3-mx8wjosu-loug.webp"
+      ],
+      "model3dUrl": "",
+      "image3dUrl": "",
+      "model3dType": "none",
+      "id": "slate-rim-speckled-ramen-mx8wkoa4"
+    },
+    {
+      "name": "Tidal Wave Handled Pour",
+      "category": "Planters",
+      "price": null,
+      "sku": "SC-PL-100",
+      "dimensions": "10 cm H × 9 cm Ø (340 ml)",
+      "material": "High-Fire Stoneware",
+      "glaze": "White Stoneware with Slate Dip Glaze",
+      "inStock": true,
+      "description": "Everyday ceramic coffee mug dipped in overlapping coastal blue and slate-gray glazes, creating a unique organic wave line on every piece. Comfortable thumb-rest handle built for daily use.",
+      "details": "High-fired at 1230°C; chip-resistant rim. Safe for microwave, dishwasher, and hot beverages up to 100°C.",
+      "media": [
+        {
+          "id": "img-mx8wj3fa-04tc",
+          "type": "image",
+          "url": "/uploads/images/img-9-1-mx8wj3f8-5lbp.webp"
+        },
+        {
+          "id": "img-mx8wj3l4-o6w0",
+          "type": "image",
+          "url": "/uploads/images/img-9-2-mx8wj3l1-thyp.webp"
+        }
+      ],
+      "images": [
+        "/uploads/images/img-9-1-mx8wj3f8-5lbp.webp",
+        "/uploads/images/img-9-2-mx8wj3l1-thyp.webp"
+      ],
+      "model3dUrl": "",
+      "image3dUrl": "",
+      "model3dType": "none",
+      "id": "tidal-wave-handled-pour-mx8wj53w"
+    },
+    {
+      "name": "Mist Wall Fluted Bud Vase",
+      "category": "Vases & Vessels",
+      "price": null,
+      "sku": "SC-VV-103",
+      "dimensions": "15 cm H × 8.5 cm Ø",
+      "material": "High-Fire Stoneware",
+      "glaze": "Buff Stoneware with Soft Mist-Blue Satin Glaze",
+      "inStock": true,
+      "description": "Delicate vertically fluted bud vase finished in a calming pale mist-blue glaze that highlights every carved ridge. Designed for single-stem dried lavender, eucalyptus, or minimalist desk styling.",
+      "details": "Kiln-fired at 1220°C with an interior waterproof seal. Hand wash with warm mild soapy water.",
+      "media": [
+        {
+          "id": "img-mx8whgui-dw90",
+          "type": "image",
+          "url": "/uploads/images/img-8-1-mx8whgug-wigr.webp"
+        },
+        {
+          "id": "img-mx8whh02-9gqk",
+          "type": "image",
+          "url": "/uploads/images/img-8-2-mx8whh00-xjol.webp"
+        },
+        {
+          "id": "img-mx8whh5f-jl3n",
+          "type": "image",
+          "url": "/uploads/images/img-8-3-mx8whh5d-t18x.webp"
+        }
+      ],
+      "images": [
+        "/uploads/images/img-8-1-mx8whgug-wigr.webp",
+        "/uploads/images/img-8-2-mx8whh00-xjol.webp",
+        "/uploads/images/img-8-3-mx8whh5d-t18x.webp"
+      ],
+      "model3dUrl": "",
+      "image3dUrl": "",
+      "model3dType": "none",
+      "id": "mist-wall-fluted-bud-vase-mx8whick"
+    },
+    {
+      "name": "Tidal Wave Handled Pour-Over Mug",
+      "category": "Mugs & Cups",
+      "price": null,
+      "sku": "SC-MC-106",
+      "dimensions": "22 cm H × 14 cm Ø",
+      "material": "High-Fire Stoneware",
+      "glaze": "Speckled Stoneware with Sky Azure Interior Glaze",
+      "inStock": true,
+      "description": "Tactile, wheel-thrown espresso cup featuring a raw speckled clay exterior and a luminous sky-blue glazed interior paired with a matching raised-rim saucer. Holds heat evenly for morning espresso rituals.",
+      "details": "Fired at 1240°C using 100% lead-free, food-safe glazes. Microwave and top-rack dishwasher safe.",
+      "media": [
+        {
+          "id": "img-mx8we305-a5a2",
+          "type": "image",
+          "url": "/uploads/images/img-7-1-mx8we302-bk4q.webp"
+        },
+        {
+          "id": "img-mx8we36c-i8ac",
+          "type": "image",
+          "url": "/uploads/images/img-7-2-mx8we35b-a150.webp"
+        },
+        {
+          "id": "img-mx8we3bu-zxac",
+          "type": "image",
+          "url": "/uploads/images/img-7-3-mx8we3bs-ljwh.webp"
+        }
+      ],
+      "images": [
+        "/uploads/images/img-7-1-mx8we302-bk4q.webp",
+        "/uploads/images/img-7-2-mx8we35b-a150.webp",
+        "/uploads/images/img-7-3-mx8we3bs-ljwh.webp"
+      ],
+      "model3dUrl": "",
+      "image3dUrl": "",
+      "model3dType": "none",
+      "id": "tidal-wave-handled-pour-over-mug-mx8we4ib"
+    },
+    {
+      "name": "Porcelain Cloud Matcha Chawan Cup",
+      "category": "Tea & Coffee",
+      "price": null,
+      "sku": "SC-TC-106",
+      "dimensions": "10 cm H × 9 cm Ø (240 ml)",
+      "material": "High-Fire Stoneware",
+      "glaze": "Iron-Speckled Stoneware with Satin Porcelain Glaze",
+      "inStock": true,
+      "description": "Deep, generous serving bowl crafted from speckled stoneware clay and coated in a silky off-white porcelain glaze with a contrasting slate-blue rim. Ideal for ramen, grain bowls, or family-style salads.",
+      "details": "Vitrified at 1240°C for high durability against cutlery marks. Dishwasher and microwave safe.",
+      "media": [
+        {
+          "id": "img-mx8wasqz-sf9d",
+          "type": "image",
+          "url": "/uploads/images/img-6-1-mx8wasqy-s7sg.webp"
+        },
+        {
+          "id": "img-mx8wasxg-mh6s",
+          "type": "image",
+          "url": "/uploads/images/img-6-2-mx8wasxe-zo3i.webp"
+        },
+        {
+          "id": "img-mx8wat38-rm55",
+          "type": "image",
+          "url": "/uploads/images/img-6-3-mx8wat36-fbdo.webp"
+        }
+      ],
+      "images": [
+        "/uploads/images/img-6-1-mx8wasqy-s7sg.webp",
+        "/uploads/images/img-6-2-mx8wasxe-zo3i.webp",
+        "/uploads/images/img-6-3-mx8wat36-fbdo.webp"
+      ],
+      "model3dUrl": "",
+      "image3dUrl": "",
+      "model3dType": "none",
+      "id": "porcelain-cloud-matcha-chawan-cup-mx8wausj"
+    },
+    {
+      "name": "Tidal Wave Handled Pour-Over Mug",
+      "category": "Mugs & Cups",
+      "price": null,
+      "sku": "SC-MC-105",
+      "dimensions": "10 cm H × 9 cm Ø (340 ml)",
+      "material": "High-Fire Stoneware",
+      "glaze": "White Stoneware with Layered Azure & Slate Dip Glaze",
+      "inStock": true,
+      "description": "Everyday ceramic coffee mug dipped in overlapping coastal blue and slate-gray glazes, creating a unique organic wave line on every piece. Comfortable thumb-rest handle built for daily use.",
+      "details": "High-fired at 1230°C; chip-resistant rim. Safe for microwave, dishwasher, and hot beverages up to 100°C.",
+      "media": [
+        {
+          "id": "img-mx8w8swy-d78i",
+          "type": "image",
+          "url": "/uploads/images/img-5-1-mx8w8swv-sc9u.webp"
+        },
+        {
+          "id": "img-mx8w8t3c-eegy",
+          "type": "image",
+          "url": "/uploads/images/img-5-2-mx8w8t39-16p5.webp"
+        },
+        {
+          "id": "img-mx8w8t8y-os6u",
+          "type": "image",
+          "url": "/uploads/images/img-5-3-mx8w8t8w-xxlw.webp"
+        }
+      ],
+      "images": [
+        "/uploads/images/img-5-1-mx8w8swv-sc9u.webp",
+        "/uploads/images/img-5-2-mx8w8t39-16p5.webp",
+        "/uploads/images/img-5-3-mx8w8t8w-xxlw.webp"
+      ],
+      "model3dUrl": "",
+      "image3dUrl": "",
+      "model3dType": "none",
+      "id": "tidal-wave-handled-pour-over-mug-mx8w8v95"
+    },
+    {
+      "name": "Azure Rim Artisanal Espresso Cup & Saucer",
+      "category": "Mugs & Cups",
+      "price": null,
+      "sku": "SC-MC-104",
+      "dimensions": "6.5 cm H × 7 cm Ø (110 ml)",
+      "material": "High-Fire Stoneware",
+      "glaze": "Speckled Stoneware with Sky Azure Interior Glaze",
+      "inStock": true,
+      "description": "Tactile, wheel-thrown espresso cup featuring a raw speckled clay exterior and a luminous sky-blue glazed interior paired with a matching raised-rim saucer. Holds heat evenly for morning espresso rituals.",
+      "details": "Fired at 1240°C using 100% lead-free, food-safe glazes. Microwave and top-rack dishwasher safe.",
+      "media": [
+        {
+          "id": "img-mx8u54c6-53j6",
+          "type": "image",
+          "url": "/uploads/images/img-4-1-mx8u54c4-95fm.webp"
+        },
+        {
+          "id": "img-mx8u54hr-15wm",
+          "type": "image",
+          "url": "/uploads/images/img-4-2-mx8u54he-1kto.webp"
+        },
+        {
+          "id": "img-mx8u54mh-6f3s",
+          "type": "image",
+          "url": "/uploads/images/img-4-3-mx8u54mg-48lf.webp"
+        }
+      ],
+      "images": [
+        "/uploads/images/img-4-1-mx8u54c4-95fm.webp",
+        "/uploads/images/img-4-2-mx8u54he-1kto.webp",
+        "/uploads/images/img-4-3-mx8u54mg-48lf.webp"
+      ],
+      "model3dUrl": "",
+      "image3dUrl": "",
+      "model3dType": "none",
+      "id": "azure-rim-artisanal-espresso-cup-saucer-mx8u56tt"
+    },
+    {
+      "name": "Mist Wall Fluted Bud Vase",
+      "category": "Vases & Vessels",
+      "price": null,
+      "sku": "SC-VV-103",
+      "dimensions": "15 cm H × 8.5 cm Ø",
+      "material": "High-Fire Stoneware",
+      "glaze": "Buff Stoneware with Soft Mist-Blue Satin Glaze",
+      "inStock": true,
+      "description": "Delicate vertically fluted bud vase finished in a calming pale mist-blue glaze that highlights every carved ridge. Designed for single-stem dried lavender, eucalyptus, or minimalist desk styling.",
+      "details": "Kiln-fired at 1220°C with an interior waterproof seal. Hand wash with warm mild soapy water.",
+      "media": [
+        {
+          "id": "img-mx8tfw2w-jd7a",
+          "type": "image",
+          "url": "/uploads/images/img-3-2-mx8tfw2v-0reb.webp"
+        },
+        {
+          "id": "img-mx8tfw6e-yj4s",
+          "type": "image",
+          "url": "/uploads/images/img-3-3-mx8tfw6d-970a.webp"
+        },
+        {
+          "id": "img-mx8tgodr-t4zy",
+          "type": "image",
+          "url": "/uploads/images/img-3-2-mx8tfw2v-0reb-mx8tgodp-va46.webp"
+        }
+      ],
+      "images": [
+        "/uploads/images/img-3-2-mx8tfw2v-0reb.webp",
+        "/uploads/images/img-3-3-mx8tfw6d-970a.webp",
+        "/uploads/images/img-3-2-mx8tfw2v-0reb-mx8tgodp-va46.webp"
+      ],
+      "model3dUrl": "",
+      "image3dUrl": "",
+      "model3dType": "none",
+      "id": "mist-wall-fluted-bud-vase-mx8th06t"
+    },
+    {
+      "name": "Cobalt Ink Geometric Amphora Vase",
+      "category": "Vases & Vessels",
+      "price": null,
+      "sku": "SC-VV-102",
+      "dimensions": "26 cm H × 16 cm Ø",
+      "material": "High-Fire Stoneware",
+      "glaze": "Fine Porcelaneous Stoneware with Matte Cobalt & Satin White Glaze",
+      "inStock": true,
+      "description": "Inspired by classic Multani kashi brushwork, this sculptural vase pairs hand-carved geometric cobalt ink motifs over a smooth satin porcelain body. Makes a striking centerpiece on console tables or open shelving.",
+      "details": "Reduction-fired at 1250°C with a fully glazed watertight interior. Wipe exterior with a soft damp cloth; avoid abrasive scrubbers on matte detailing.",
+      "media": [
+        {
+          "id": "img-mx8taptm-nmsp",
+          "type": "image",
+          "url": "/uploads/images/img-2-2-mx8taptj-9lvc.webp"
+        },
+        {
+          "id": "img-mx8taq2r-6bt3",
+          "type": "image",
+          "url": "/uploads/images/img-2-1-mx8taq2p-rm8v.webp"
+        },
+        {
+          "id": "img-mx8tbva4-4hhw",
+          "type": "image",
+          "url": "/uploads/images/img-2-3-mx8tapxx-8pa3-mx8tbva1-acb1.webp"
+        }
+      ],
+      "images": [
+        "/uploads/images/img-2-2-mx8taptj-9lvc.webp",
+        "/uploads/images/img-2-1-mx8taq2p-rm8v.webp",
+        "/uploads/images/img-2-3-mx8tapxx-8pa3-mx8tbva1-acb1.webp"
+      ],
+      "model3dUrl": "",
+      "image3dUrl": "",
+      "model3dType": "none",
+      "id": "cobalt-ink-geometric-amphora-vase-mx8tayxr"
+    },
+    {
+      "name": "Solstice Azure Pitcher",
+      "category": "Vases & Vessels",
+      "price": null,
+      "sku": "SC-VV-101",
+      "dimensions": "22 cm H × 14 cm Ø",
+      "material": "High-Fire Stoneware",
+      "glaze": "White Porcelain Clay with Glossy Azure Glaze",
+      "model3dUrl": "",
+      "image3dUrl": "",
+      "inStock": true,
+      "description": "Hand-thrown porcelain pitcher dipped in our signature vibrant azure glaze with a raw stoneware base. Features a balanced ergonomic handle and precision pour spout, ideal for serving iced drinks or displaying fresh botanicals.",
+      "details": "High-fired at 1240°C for complete vitrification and a watertight interior seal. Dishwasher and microwave safe; hand washing recommended to preserve glaze luster.",
+      "images": [
+        "/uploads/images/img-1-1-mx8t6wej-2tmb.webp",
+        "/uploads/images/img-1-2-mx8t6wjs-mvnn.webp",
+        "/uploads/images/img-1-3-mx8t6wp2-iwpr.webp"
+      ],
+      "model3dType": "none",
+      "id": "solstice-azure-pitcher-mx8o2p3z",
+      "media": [
+        {
+          "id": "img-mx8t6wem-7xsc",
+          "type": "image",
+          "url": "/uploads/images/img-1-1-mx8t6wej-2tmb.webp"
+        },
+        {
+          "id": "img-mx8t6wjv-1xj0",
+          "type": "image",
+          "url": "/uploads/images/img-1-2-mx8t6wjs-mvnn.webp"
+        },
+        {
+          "id": "img-mx8t6wp5-v646",
+          "type": "image",
+          "url": "/uploads/images/img-1-3-mx8t6wp2-iwpr.webp"
+        }
+      ]
+    },
+    {
+      "name": "Shining Mug",
+      "category": "Tea & Coffee",
+      "price": null,
+      "sku": "SC-SM-100",
+      "dimensions": "22 cm H × 14 cm Ø",
+      "material": "High-Fire Stoneware",
+      "glaze": "Warm Satin Clay",
+      "model3dUrl": "/uploads/models/soviet_mug-mx8x3czf-t7gd.glb",
+      "image3dUrl": "",
+      "inStock": true,
+      "description": "Created with high quality material including shining clay that makes it more beautiful.",
+      "details": "",
+      "images": [],
+      "model3dType": "glb",
+      "id": "shining-mug-mx7q2duv",
+      "media": [
+        {
+          "id": "glb-mx8x3czi-axa8",
+          "type": "glb",
+          "url": "/uploads/models/soviet_mug-mx8x3czf-t7gd.glb"
+        },
+        {
+          "id": "glb-mx8x439b-aqfo",
+          "type": "glb",
+          "url": "/uploads/models/classic_red_coffee_mug-mx8x4397-leqo.glb"
+        },
+        {
+          "id": "glb-mx8x43ae-t59d",
+          "type": "glb",
+          "url": "/uploads/models/coffee_cup-mx8x43a9-0o5r.glb"
+        }
+      ]
+    }
+  ],
+  "meetings": [
+    {
+      "id": "MTG-P4T9N3",
+      "trackingId": "MTG-P4T9N3",
+      "customerName": "BATMAN",
+      "email": "thedeveloper840@gmail.com",
+      "phone": "03123456788",
+      "preferredDate": "2026-12-05",
+      "preferredTime": "12:00",
+      "productInterest": "Solstice Azure Pitcher",
+      "message": "",
+      "status": "Pending",
+      "createdAt": "2026-12-04T07:58:47.421Z"
+    },
+    {
+      "id": "mtg-mx8noxud",
+      "customerName": "Farhan",
+      "email": "farhan123@gmail.com",
+      "phone": "03123456789",
+      "preferredDate": "2026-12-05",
+      "preferredTime": "12:00",
+      "productInterest": "Shining Mug",
+      "message": "Sir i want to meet you kindly response me",
+      "status": "Pending",
+      "createdAt": "2026-12-04T07:22:31.381Z"
+    }
+  ],
+  "inquiries": [],
+  "settings": {
+    "companyName": "Mehmood Ceramics",
+    "tagline": "Earth, Fire & Quiet Form",
+    "heroHeadline": "Sculptural Stoneware Fired by Morning Light",
+    "heroSubheadline": "Small-batch architectural vases, heirloom tableware, and bespoke ceramic installations handcrafted in our Lahore kiln studio.",
+    "storyIntro": "Founded in 2014 in Lahore, Sunrise Ceramics began with two kick wheels, locally sourced Salt Range and Multan clay, and a belief that everyday vessels should hold warmth and permanence.",
+    "storyExtended": "Every collection moves through seven pairs of hands—from raw clay wedging and wheel throwing to mineral glaze formulation and a 36-hour high-fire kiln cycle.",
+    "email": "hello@mehmoodceramics.pk",
+    "phone": "03477046025",
+    "whatsapp": "923477046025",
+    "address": "G.T Road, Gujrat, Punjab, Pakistan",
+    "hours": "Mon–Sat: 10:00 AM – 7:00 PM PKT",
+    "ceoName": "Ch. Mehmood",
+    "ceoTitle": "Founder & Master Ceramicist",
+    "ceoQuote": "Clay remembers every touch. When you hold a handcrafted vessel, you feel the patience of the wheel and the stillness of fire.",
+    "ceoVideoUrl": "/uploads/videos/video-mx909pp8-fotb.mp4",
+    "ceoPosterUrl": "/uploads/images/whatsapp-image-2026-12-03-at-12-50-04-pm-mx7q3ofp-fbhd.jpg",
+    "heroSlides": [
+      {
+        "id": "slide-mx7q3amq-0",
+        "type": "glb",
+        "title": "classic_red_coffee_mug",
+        "model3dUrl": "/uploads/models/classic_red_coffee_mug-mx7q3amm-18al.glb",
+        "image": ""
+      },
+      {
+        "id": "slide-mx7q3ang-1",
+        "type": "glb",
+        "title": "coffee_cup",
+        "model3dUrl": "/uploads/models/coffee_cup-mx7q3anb-jgqe.glb",
+        "image": ""
+      },
+      {
+        "id": "slide-mx7q3as2-2",
+        "type": "glb",
+        "title": "cup",
+        "model3dUrl": "/uploads/models/cup-mx7q3arq-2ly8.glb",
+        "image": ""
+      },
+      {
+        "id": "slide-mx7q3ant-4",
+        "type": "glb",
+        "title": "soviet_mug",
+        "model3dUrl": "/uploads/models/soviet_mug-mx7q3ano-gmko.glb",
+        "image": ""
+      },
+      {
+        "id": "slide-mx7q3ao3-5",
+        "type": "glb",
+        "title": "spode_-_christmas_mug",
+        "model3dUrl": "/uploads/models/spode_-_christmas_mug-mx7q3ao0-18qr.glb",
+        "image": ""
+      }
+    ],
+    "heroSlideIntervalSec": 4
+  }
+}
